@@ -1,0 +1,39 @@
+---
+// Logos of the technology the app (uddokta-app) is built with. Only list what the app really uses.
+// Logos come from simple-icons (CC0) at build time; nothing extra ships to the browser.
+import {
+  siReact, siTypescript, siVite, siReactrouter, siRadixui, siCodemirror,
+  siNodedotjs, siHono, siPostgresql, siDrizzle, siSharp, siDocker,
+  siCloudflare, siRailway, siFlydotio, siCaddy, siMeta, siTiktok,
+} from "simple-icons";
+import type { Lang } from "../site";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const t = {
+  bn: { eyebrow: "প্রযুক্তি", title: "আধুনিক, প্রমাণিত প্রযুক্তিতে বানানো" },
+  en: { eyebrow: "Technology", title: "Built with modern, proven technology" },
+}[lang];
+
+const logos = [
+  siReact, siTypescript, siVite, siReactrouter, siRadixui, siCodemirror,
+  siNodedotjs, siHono, siPostgresql, siDrizzle, siSharp, siDocker,
+  siCloudflare, siRailway, siFlydotio, siCaddy, siMeta, siTiktok,
+];
+---
+
+<section id="tech" class="pb-16 sm:pb-24">
+  <div class="section">
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h2 class="section-title mt-2">{t.title}</h2>
+    <ul class="mt-10 grid gap-3 grid-cols-2 sm:grid-cols-4 lg:grid-cols-6">
+      {logos.map((l) => (
+        <li class="card group flex items-center gap-3 px-4 h-14" style={`--brand:#${l.hex}`}>
+          <svg viewBox="0 0 24 24" width="22" height="22" class="shrink-0 fill-current text-ink-2 transition-colors group-hover:text-[var(--brand)]" aria-hidden="true"><path d={l.path} /></svg>
+          <span class="text-[14px] font-medium text-ink truncate">{l.title}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -3,6 +3,7 @@
 import Layout from "../layouts/Layout.astro";
 import Icon from "./Icon.astro";
 import DashboardMock from "./DashboardMock.astro";
+import TechStack from "./TechStack.astro";
 import { SIGNUP_URL, WHATSAPP_URL, BRAND, type Lang } from "../site";
 
 interface Props { lang: Lang }
@@ -483,6 +484,8 @@ const flowCls = ["badge-new", "badge-ok", "badge-plain", "badge-warn", "badge-ok
       </div>
     </div>
   </section>
+
+  <TechStack lang={lang} />
 
   <!-- FAQ -->
   <section id="faq" class="py-16 sm:py-24 bg-paper-2 border-y border-rule">
