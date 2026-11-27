@@ -1,0 +1,11 @@
+---
+// A phone with a real storefront screenshot inside. `scroll` lets the motion script scroll the screen as the page scrolls.
+import { Image } from "astro:assets";
+interface Props { src: ImageMetadata; alt: string; class?: string; scroll?: boolean }
+const { src, alt, class: cls = "", scroll = false } = Astro.props;
+---
+<div class={`phone ${cls}`}>
+  <div class="phone-screen">
+    <Image src={src} alt={alt} widths={[390, 780]} sizes="300px" loading="lazy" class="block w-full h-auto" data-phone-scroll={scroll ? "" : undefined} />
+  </div>
+</div>

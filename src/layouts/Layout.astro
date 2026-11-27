@@ -5,7 +5,8 @@ import "../styles/global.css";
 import { WHATSAPP_URL, BRAND, type Lang } from "../site";
 
 // `alternates` maps each language to this page's address in it; pages without a translation leave it out.
-interface Props { title: string; description?: string; lang?: Lang; alternates?: Partial<Record<Lang, string>> }
+// `motion` turns on the scroll animations (src/scripts/motion.ts); `dark` gives the header the dark frame colour.
+interface Props { title: string; description?: string; lang?: Lang; alternates?: Partial<Record<Lang, string>>; motion?: boolean; dark?: boolean }
 const t = {
   bn: {
     description: "উদ্যোক্তা কমার্স: ফেসবুক আর ক্যাশ অন ডেলিভারিতে বিক্রি করা সেলারদের জন্য ল্যান্ডিং পেজ, অর্ডার, ভুয়া অর্ডার সুরক্ষা, কুরিয়ার বুকিং আর লাভের হিসাব, বাংলায়।",
@@ -22,7 +23,7 @@ const t = {
     locale: "en_US",
   },
 };
-const { lang = "bn", alternates = {} } = Astro.props;
+const { lang = "bn", alternates = {}, motion = false, dark = false } = Astro.props;
 const { title, description = t[lang].description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -31,6 +32,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {motion && (
+      <script is:inline>
+        // Hide animated elements only when motion will run; show them again if the script never starts.
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("motion");
+          setTimeout(() => { if (!window.__motion) document.documentElement.classList.remove("motion"); }, 3000);
+        }
+      </script>
+    )}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <title>{title}</title>
@@ -55,7 +65,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Noto+Sans+Bengali:wght@400..700&display=swap" rel="stylesheet" />
   </head>
   <body class="min-h-screen flex flex-col">
-    <Header lang={lang} alternates={alternates} />
+    <Header lang={lang} alternates={alternates} dark={dark} />
     <main class="flex-grow"><slot /></main>
     <Footer lang={lang} />
     <a

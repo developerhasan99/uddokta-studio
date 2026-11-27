@@ -69,7 +69,47 @@ body {
   .badge-plain { background: var(--color-paper-3); color: var(--color-ink-2); }
   .badge-soon { background: var(--color-ink-2); color: var(--color-paper); }
 
+  /* Landing page type: big, tight display headings and small monospace labels. Bangla keeps open spacing. */
+  .display { @apply text-[38px] sm:text-[60px] lg:text-[76px] leading-[1.04] font-semibold tracking-[-0.035em]; }
+  .display-sm { @apply text-[30px] sm:text-[44px] lg:text-[52px] leading-[1.08] font-semibold tracking-[-0.03em]; }
+  :lang(bn) .display, :lang(bn) .display-sm { line-height: 1.28; letter-spacing: -0.005em; }
+  .kicker { @apply inline-flex items-center gap-2.5 font-mono text-[11.5px] uppercase tracking-[.14em] text-muted; }
+  .kicker::before { content: ""; @apply w-1.5 h-1.5 rounded-full bg-primary; }
+  :lang(bn) .kicker { @apply font-sans text-[13.5px] normal-case tracking-normal; }
+
+  /* Screenshot frames: a thin tray around the image, light or dark. */
+  .shot { @apply p-1.5 rounded-[16px] border border-rule-strong; background: var(--color-paper-2); box-shadow: 0 30px 60px -30px oklch(20% 0.02 155 / 0.25); }
+  .shot-dark { border-color: var(--color-frame-3); background: color-mix(in oklab, var(--color-frame-2) 60%, transparent); box-shadow: 0 40px 120px -40px oklch(60% 0.15 155 / 0.35); }
+  .phone { @apply relative w-[260px] sm:w-[290px] rounded-[44px] p-2.5; background: var(--color-frame); box-shadow: 0 0 0 1px var(--color-frame-3), 0 40px 80px -30px oklch(0% 0 0 / 0.5); }
+  .phone-screen { @apply relative overflow-hidden rounded-[34px] bg-paper aspect-[390/844]; }
+
   .field { @apply h-8 rounded-control border border-rule-strong bg-paper px-2.5 text-[12px] text-muted flex items-center; }
+}
+
+/* Landing page motion (src/scripts/motion.ts). */
+.motion [data-reveal], .motion [data-split], .motion [data-words], .motion [data-tilt] { visibility: hidden; }
+.split-line-mask { padding-bottom: .16em; margin-bottom: -.16em; }
+.site-header { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.site-header.is-hidden { transform: translateY(-100%); }
+
+/* Hero: a faint dot grid, lit around the pointer. */
+.spot { --mx: 50%; --my: 30%; }
+.dots { background-image: radial-gradient(oklch(100% 0 0 / .14) 1px, transparent 1px); background-size: 26px 26px; mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%); }
+.spot-light { background: radial-gradient(420px circle at var(--mx) var(--my), oklch(80% 0.15 155 / .14), transparent 70%); }
+.sheen { background: linear-gradient(105deg, transparent 40%, oklch(100% 0 0 / .1) 50%, transparent 60%) no-repeat; background-size: 250% 100%; }
+
+/* How it works: a grid, or one sliding row on wide screens when motion runs. */
+@media (min-width: 1024px) {
+  .motion .hs-track { display: flex; width: max-content; max-width: none; margin-inline: 0; padding-left: max(1.5rem, calc((100vw - 1200px) / 2 + 1.5rem)); padding-right: 10vw; }
+  .motion .hs-card { width: min(54vw, 72vh); }
+}
+
+/* Feature showcase: the sticky screenshot that matches the text in view. */
+[data-stack] > * { opacity: 0; transform: translateY(18px) scale(.985); transition: opacity .25s ease, transform .4s ease; }
+[data-stack] > .is-active { opacity: 1; transform: none; transition: opacity .5s ease .18s, transform .8s cubic-bezier(.2,.7,.2,1) .18s; }
+@media (min-width: 1024px) {
+  [data-feature] { opacity: .3; transition: opacity .5s ease; }
+  [data-feature].is-active { opacity: 1; }
 }
 
 /* Blog article text */
@@ -85,3 +125,6 @@ body {
 .article strong { @apply text-ink font-semibold; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Hero ribbon: quiet but readable grey on the dark band. */
+.marquee-word { color: oklch(62% 0 0); }

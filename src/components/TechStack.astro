@@ -23,17 +23,19 @@ const logos = [
 ];
 ---
 
-<section id="tech" class="pb-16 sm:pb-24">
-  <div class="section">
-    <p class="eyebrow">{t.eyebrow}</p>
-    <h2 class="section-title mt-2">{t.title}</h2>
-    <ul class="mt-10 grid gap-3 grid-cols-2 sm:grid-cols-4 lg:grid-cols-6">
-      {logos.map((l) => (
-        <li class="card group flex items-center gap-3 px-4 h-14" style={`--brand:#${l.hex}`}>
-          <svg viewBox="0 0 24 24" width="22" height="22" class="shrink-0 fill-current text-ink-2 transition-colors group-hover:text-[var(--brand)]" aria-hidden="true"><path d={l.path} /></svg>
-          <span class="text-[14px] font-medium text-ink truncate">{l.title}</span>
+<section id="tech" class="py-16 sm:py-20 border-y border-rule overflow-hidden">
+  <div class="section flex flex-wrap items-baseline justify-between gap-3">
+    <p class="kicker">{t.eyebrow}</p>
+    <h2 class="text-[15px] font-medium text-ink-2">{t.title}</h2>
+  </div>
+  <div class="mt-10 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+    <ul class="flex w-max" data-marquee="55">
+      {[0, 1].map((copy) => logos.map((l) => (
+        <li class="group flex items-center gap-3 pr-14 shrink-0" style={`--brand:#${l.hex}`} aria-hidden={copy ? "true" : undefined}>
+          <svg viewBox="0 0 24 24" width="26" height="26" class="shrink-0 fill-current text-muted transition-colors group-hover:text-[var(--brand)]" aria-hidden="true"><path d={l.path} /></svg>
+          <span class="text-[17px] font-medium text-ink-2 whitespace-nowrap">{l.title}</span>
         </li>
-      ))}
+      )))}
     </ul>
   </div>
 </section>

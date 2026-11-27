@@ -1,124 +1,73 @@
 ---
 // The landing page. src/pages/index.astro renders it in Bangla, src/pages/en/index.astro in English.
+// Screenshots are real captures of the dashboard's demo store (src/assets/screens/<lang>/), the phones show its storefront.
+// Motion lives in src/scripts/motion.ts; every animated element is plain content without it.
 import Layout from "../layouts/Layout.astro";
 import Icon from "./Icon.astro";
-import DashboardMock from "./DashboardMock.astro";
+import Shot from "./Shot.astro";
+import Phone from "./Phone.astro";
 import TechStack from "./TechStack.astro";
+import phoneOrder from "../assets/screens/phone-order.png";
+import phoneStore from "../assets/screens/phone-store.png";
 import { SIGNUP_URL, WHATSAPP_URL, BRAND, type Lang } from "../site";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
+const screens = import.meta.glob<{ default: ImageMetadata }>("../assets/screens/*/*.png", { eager: true });
+const screen = (name: string) => screens[`../assets/screens/${lang}/${name}.png`].default;
+
 const copy = {
   bn: {
     title: `${BRAND.bn} | ফেসবুক সেলারদের জন্য ল্যান্ডিং পেজ, অর্ডার আর কুরিয়ার`,
-    facts: ["পুরো ড্যাশবোর্ড বাংলায়", "ক্যাশ অন ডেলিভারির জন্য বানানো", "Steadfast কুরিয়ার যুক্ত", "Meta ও TikTok পিক্সেল"],
     heroEyebrow: "ফেসবুক আর ক্যাশ অন ডেলিভারি সেলারদের জন্য",
-    heroA: "ল্যান্ডিং পেজ থেকে ডেলিভারি,", heroB: "পুরো ব্যবসা", heroC: "এক জায়গায়।",
-    heroLead: "কয়েক মিনিটে পণ্যের ল্যান্ডিং পেজ বানান, অর্ডার নিন, ভুয়া অর্ডার আটকান আর এক ক্লিকে কুরিয়ার বুক করুন। বাংলাদেশের অনলাইন সেলারদের জন্য বাংলায় বানানো।",
-    signup: "অ্যাকাউন্ট খুলুন", how: "কীভাবে কাজ করে",
-    howTitle: "বিজ্ঞাপন থেকে টাকা হাতে আসা পর্যন্ত চার ধাপ",
-    howLead: "আলাদা আলাদা অ্যাপ, শিট আর খাতার দরকার নেই। প্রতিটি ধাপ একই ড্যাশবোর্ডে।",
+    heroA: "বিজ্ঞাপনের ক্লিক থেকে", heroB: "টাকা হাতে পাওয়া পর্যন্ত।",
+    heroLead: "কয়েক মিনিটে পণ্যের ল্যান্ডিং পেজ বানান, অর্ডার নিন, ভুয়া অর্ডার আটকান আর এক ক্লিকে কুরিয়ার বুক করুন। সব এক ড্যাশবোর্ডে, বাংলায়।",
+    signup: "ফ্রিতে শুরু করুন", how: "কীভাবে কাজ করে",
+    heroNote: "ফ্রি প্ল্যান আছে · প্রতি অর্ডারে কোনো কমিশন নেই",
+    heroAlt: "উদ্যোক্তা কমার্সের ড্যাশবোর্ড: যে অর্ডারগুলোতে কাজ বাকি, গত ১৪ দিনের বিক্রি আর অর্ডারের অবস্থা",
+    marquee: ["ল্যান্ডিং পেজ", "অর্ডার ফর্ম", "ভুয়া অর্ডার সুরক্ষা", "Steadfast বুকিং", "অসম্পূর্ণ অর্ডার", "লাভের হিসাব", "Meta ও TikTok পিক্সেল", "নিজের ডোমেইন", "পুরো বাংলায়"],
+    statementEyebrow: "বাংলাদেশের জন্য বানানো",
+    statement: `বেশিরভাগ বিদেশি প্ল্যাটফর্ম বানানো কার্ড পেমেন্টের জন্য। এখানে ক্রেতা ফেসবুক বিজ্ঞাপন দেখে অর্ডার করেন, ফোনে নিশ্চিত করেন, আর টাকা দেন পণ্য হাতে পেয়ে। ${BRAND.bn} সেই পথ ধরেই বানানো।`,
+    bd: [
+      ["বাংলা আগে", "প্রতিটি লেখা আর বোতাম আগে বাংলায়। চাইলে ইংরেজিতেও চলে।"],
+      ["টাকায় সঠিক হিসাব", "দাম, ডেলিভারি চার্জ আর কুপন সিস্টেম নিজেই হিসাব করে।"],
+      ["ফোনেই চলে", "ড্যাশবোর্ড আর দোকান দুটোই ফোনের জন্য গোছানো।"],
+      ["তথ্য আলাদা ও সুরক্ষিত", "প্রতিটি দোকানের তথ্য আলাদা, কুরিয়ারের লগইন এনক্রিপ্ট করা।"],
+    ],
+    howTitle: "বিজ্ঞাপন থেকে ডেলিভারি, চার ধাপে",
     steps: [
-      { title: "পণ্য যোগ করুন", body: "ছবি, দাম, সাইজ-রঙের ভ্যারিয়েন্ট আর স্টক। একবার ছবি আপলোড করলে সব পেজে ব্যবহার করা যায়।" },
-      { title: "ল্যান্ডিং পেজ বানান", body: "খালি পাতায় সেকশন আর উপাদান টেনে সাজান, প্রকাশ করুন। লিংকটি ফেসবুক বিজ্ঞাপনে বসিয়ে দিন।" },
-      { title: "অর্ডার আসুক", body: "ক্রেতা নাম, মোবাইল, ঠিকানা দিয়ে ডেলিভারি অপশন বেছে অর্ডার করেন। দাম, ছাড় আর ডেলিভারি চার্জ সিস্টেম নিজেই হিসাব করে।" },
-      { title: "নিশ্চিত করে পাঠান", body: "ফোনে নিশ্চিত করুন, এক ক্লিকে কুরিয়ার বুক করুন। ডেলিভারি হলে আসল লাভ দেখুন।" },
+      { title: "পণ্য যোগ করুন", body: "ছবি, দাম, সাইজ-রঙের ভ্যারিয়েন্ট আর স্টক। একবার ছবি আপলোড করলে সব পেজে ব্যবহার করা যায়।", img: "products", alt: "পণ্যের তালিকা" },
+      { title: "ল্যান্ডিং পেজ বানান", body: "খালি পাতায় সেকশন টেনে সাজান, প্রকাশ করুন। লিংকটি ফেসবুক বিজ্ঞাপনে বসিয়ে দিন।", img: "builder", alt: "ল্যান্ডিং পেজ এডিটরে অর্ডার ফর্ম" },
+      { title: "অর্ডার আসুক", body: "ক্রেতা প্যাকেজ বেছে নাম, মোবাইল আর ঠিকানা দেন। দাম, ছাড় আর ডেলিভারি চার্জ সিস্টেম নিজেই হিসাব করে।", img: "phone", alt: "ফোনে ল্যান্ডিং পেজের অর্ডার ফর্ম" },
+      { title: "নিশ্চিত করে পাঠান", body: "ফোনে নিশ্চিত করুন, এক ক্লিকে কুরিয়ার বুক করুন। ডেলিভারি হলে আসল লাভ দেখুন।", img: "order", alt: "একটি অর্ডারের বিবরণ" },
     ],
     featuresEyebrow: "ফিচার",
     featuresTitle: "একটি পণ্য বিক্রির জন্য যা যা লাগে",
-    featuresLead: "এখন আমাদের মূল নজর ল্যান্ডিং পেজ দিয়ে ক্যাশ অন ডেলিভারি বিক্রিতে, তাই এই অংশগুলো সবচেয়ে গোছানো।",
-    sample: "নমুনা",
-    lp: {
-      title: "অর্ডার ফর্মসহ ল্যান্ডিং পেজ",
-      body: "একটি পণ্যের জন্য এক পাতার পেজ, যা ফোনে দ্রুত খোলে আর সরাসরি অর্ডার নেয়। বিজ্ঞাপনের লিংক এখানেই দিন।",
-      points: [
-        "খালি পাতায় গ্রিড, লেখা, ছবি, বোতাম আর ভিডিও টেনে সাজান, পাশেই লাইভ প্রিভিউ",
-        "অর্ডার ফর্ম, রিভিউ আর প্রশ্নোত্তরের মতো তৈরি ব্লক যেকোনো জায়গায় বসান",
-        "পেজেই ক্লিক করে লেখা বদলান; ফোন, ডেস্কটপ আর হোভারের জন্য আলাদা স্টাইল",
-        "বাংলা ও ইংরেজি ফন্ট, কাস্টম CSS আর কাস্টম HTML, যখন দরকার",
-        "খসড়া সেভ হয়, লাইভ পেজ বদলায় শুধু প্রকাশ করলে",
-        "এক ক্লিকে কপি বানিয়ে নতুন অফার পরীক্ষা করুন, অথবা ফাইলে এক্সপোর্ট-ইমপোর্ট",
-      ],
-      label: "ফোনে একটি ল্যান্ডিং পেজ, অর্ডার ফর্মসহ, নমুনা",
-      oldPrice: "৳২,২০০", product: "কটন থ্রি-পিস, হাতের কাজ", price: "৳১,৮৫০",
-      fields: ["আপনার নাম", "মোবাইল নম্বর", "পুরো ঠিকানা"], inside: "ঢাকার ভেতরে", outside: "ঢাকার বাইরে",
-      total: "মোট", totalValue: "৳১,৯২০", order: "অর্ডার করুন",
-    },
-    orders: {
-      title: "নতুন থেকে ডেলিভারি পর্যন্ত সব অর্ডার",
-      body: "পেজ থেকে আসা আর ফোনে নেওয়া অর্ডার একই তালিকায়। প্রতিটি অর্ডার কোন ধাপে আছে, এক নজরে দেখুন।",
-      points: [
-        "অর্ডারের সাথে সাথে স্টক কমে, বাতিল বা ফেরত হলে ফিরে আসে",
-        "Steadfast-এ এক ক্লিকে বুকিং (দুবার চাপলেও একবারই), অথবা নিজের লোক দিয়ে ডেলিভারি",
-        "নাম, নম্বর, তারিখ দিয়ে খুঁজুন; পছন্দের ফিল্টার সেভ করে রাখুন",
-        "ট্যাগ, নোট আর কে কখন কী বদলেছেন তার হিসাব",
-        "দরকার হলে সব অর্ডার CSV ফাইলে নামিয়ে নিন",
-      ],
-      label: "অর্ডারের ধাপ আর একটি অর্ডারের বিবরণ, নমুনা",
-      status: "অর্ডারের অবস্থা",
-      flow: ["নতুন", "নিশ্চিত", "প্যাক করা", "কুরিয়ারে", "ডেলিভারি হয়েছে"],
-      no: "অর্ডার #১০৪১", confirmed: "নিশ্চিত",
-      item: "লেদার ওয়ালেট × ১", itemPrice: "৳৯৯০", delivery: "ডেলিভারি, ঢাকার ভেতরে", deliveryPrice: "৳৭০",
-      collect: "ক্রেতার কাছ থেকে নেবেন", collectValue: "৳১,০৬০",
-      book: "কুরিয়ারে বুক করুন", packed: "প্যাক হয়েছে",
-    },
-    protect: {
-      title: "ভুয়া অর্ডার কমান, হারানো অর্ডার ফেরান",
-      body: "ক্যাশ অন ডেলিভারিতে বড় ক্ষতি হয় ফেরত আসা পার্সেলে। কে আসল ক্রেতা, তা অর্ডারের সময়েই বোঝার ব্যবস্থা।",
-      points: [
-        "সমস্যার নম্বর ব্লক করুন, সেই নম্বর থেকে পেজে আর অর্ডার আসবে না",
-        "এক নম্বর থেকে ঘণ্টায় পাঁচটির বেশি অর্ডার নয়, সাথে বট আটকানোর ব্যবস্থা",
-        "২৪ ঘণ্টার মধ্যে একই পণ্যের দ্বিতীয় অর্ডারে আলাদা চিহ্ন",
-        "ফোন নম্বর দিয়েও যারা অর্ডার শেষ করেননি, তাদের তালিকা; ফোন করে অর্ডার ফিরিয়ে আনুন",
-      ],
-      label: "অসম্পূর্ণ অর্ডারের তালিকা, নমুনা",
-      listTitle: "অসম্পূর্ণ অর্ডার",
-      rows: [
-        { name: "মাহমুদা আক্তার", item: "হিজাব সেট", when: "১২ মিনিট আগে" },
-        { name: "আরিফ হোসেন", item: "স্মার্ট ওয়াচ", when: "১ ঘণ্টা আগে" },
-        { name: "শারমিন নাহার", item: "কটন থ্রি-পিস", when: "৩ ঘণ্টা আগে" },
-      ],
-      call: "ফোন করুন", blocked: "একটি নম্বর ব্লক করা আছে: আগের ৩টি পার্সেল নেননি",
-    },
+    features: [
+      { title: "অর্ডার নেয় এমন ল্যান্ডিং পেজ", body: "প্রতিটি পণ্যের জন্য এক পাতার পেজ, খালি পাতায় সেকশন টেনে বানানো। বিজ্ঞাপন থেকে ফোনে দ্রুত খোলে, সেখানেই অর্ডার নেয়।", points: ["অর্ডার ফর্ম, প্যাকেজ আর অফার তৈরি থাকে", "ফোন আর ডেস্কটপের জন্য আলাদা স্টাইল", "খসড়া সেভ হয়, লাইভ পেজ বদলায় শুধু প্রকাশ করলে"], img: "builder", alt: "ল্যান্ডিং পেজ এডিটর" },
+      { title: "নতুন থেকে ডেলিভারি, সব অর্ডার", body: "পেজ থেকে আসা আর ফোনে নেওয়া অর্ডার একই তালিকায়। কোন অর্ডার কোন ধাপে আছে, এক নজরে।", points: ["Steadfast-এ এক ক্লিকে বুকিং", "বাতিল বা ফেরত হলে স্টক নিজেই ফিরে আসে", "সেভ করা ফিল্টার, ট্যাগ, নোট আর পরিবর্তনের হিসাব"], img: "orders", alt: "অর্ডারের তালিকা" },
+      { title: "ভুয়া অর্ডার কমান", body: "ক্যাশ অন ডেলিভারিতে বড় ক্ষতি ফেরত আসা পার্সেলে। কে আসল ক্রেতা, তা অর্ডারের সময়েই বোঝার ব্যবস্থা।", points: ["সমস্যার নম্বর ব্লক করুন, সেখান থেকে আর অর্ডার আসবে না", "এক নম্বর থেকে ঘণ্টায় পাঁচটির বেশি অর্ডার নয়", "২৪ ঘণ্টায় একই পণ্যের দ্বিতীয় অর্ডারে আলাদা চিহ্ন"], img: "protection", alt: "ব্লক করা নম্বরের তালিকা" },
+      { title: "হারানো অর্ডার ফিরিয়ে আনুন", body: "যারা ফোন নম্বর দিয়েও অর্ডার শেষ করেননি, তারা একটি কলের তালিকায় চলে আসেন। একটি ফোনেই অনেক সময় বিক্রি হয়ে যায়।", points: ["এক চাপে ফোন বা মেসেজ", "এক ক্লিকে অর্ডার তৈরি", "তালিকা CSV ফাইলে নামিয়ে নিন"], img: "incomplete", alt: "অসম্পূর্ণ অর্ডারের তালিকা" },
+      { title: "শুধু বিক্রি নয়, আসল লাভ", body: "ডেলিভারি হওয়া অর্ডার থেকে কেনা দাম বাদ দিয়ে লাভ। পাশে ফেরতের হার আর বেশি বিক্রি হওয়া পণ্য।", points: ["শুধু মালিক আর অ্যাডমিন দেখতে পান", "স্টাফের কাছে কেনা দাম লুকানো", "যেকোনো সময়ের হিসাব"], img: "analytics", alt: "লাভ-ক্ষতির হিসাব" },
+      { title: "দরকার হলে পুরো অনলাইন দোকান", body: "ল্যান্ডিং পেজের পাশাপাশি কালেকশন, মেনু, দোকানের পেজ আর এক ক্লিকে স্টাইল বদল। শুরুতে yourshop.uddokta.live, চাইলে নিজের ডোমেইন।", points: ["প্রতিটি পেজের জন্য টেমপ্লেট", "বাংলা বা ইংরেজি দোকান", "Meta আর TikTok পিক্সেল"], img: "store", alt: "অনলাইন স্টোরের সেটিংস" },
+    ],
+    phoneEyebrow: "ফোনের জন্য আগে",
+    phoneTitle: "ফোনে দ্রুত খোলে, সেখানেই অর্ডার নেয়",
+    phoneLead: "বেশিরভাগ ক্রেতা আসেন ফোনে, ফেসবুক বিজ্ঞাপন থেকে। তাই প্রতিটি পেজ আর পুরো দোকান আগে ফোনের পর্দার জন্য বানানো।",
+    phoneStoreAlt: "ফোনে একটি দোকানের হোম পেজ",
     moreEyebrow: "আরও যা আছে",
     moreTitle: "দোকান চালানোর বাকি কাজও এখানেই",
     tools: [
-      { title: "স্টক ও ওয়্যারহাউস", body: "সব পণ্যের স্টক এক তালিকায়, স্প্রেডশিটের মতো এডিট করুন। একাধিক গুদামের হিসাব আলাদা রাখুন।" },
-      { title: "কুপন ও অফার", body: "কুপন কোড বা নিজে থেকে চালু অফার: টাকা বা শতাংশ ছাড়, একটা কিনলে আরেকটা ফ্রি, ফ্রি ডেলিভারি। তারিখ আর ব্যবহারের সীমা ঠিক করুন।" },
-      { title: "ডেলিভারি অপশন", body: "যত খুশি ডেলিভারি অপশন, ক্রেতা অর্ডারের সময় বেছে নেন। নির্দিষ্ট দাম বা পরিমাণের বেশি কিনলে ডেলিভারি ফ্রি।" },
-      { title: "রিপিট সেল", body: "যাদের অর্ডার ডেলিভারি হয়েছে কিন্তু আর কেনেননি, তাদের ফোন করার তালিকা নিজে থেকেই তৈরি হয়।" },
-      { title: "লাভের হিসাব", body: "ডেলিভারি হওয়া অর্ডার থেকে কেনা দাম বাদ দিয়ে আসল লাভ। শুধু মালিক আর অ্যাডমিন দেখতে পান।" },
+      { title: "স্টক ও ওয়্যারহাউস", body: "সব পণ্যের স্টক এক তালিকায়, স্প্রেডশিটের মতো এডিট করুন। একাধিক গুদামের হিসাব আলাদা।" },
+      { title: "কুপন ও অফার", body: "টাকা বা শতাংশ ছাড়, একটা কিনলে আরেকটা ফ্রি, ফ্রি ডেলিভারি। তারিখ আর ব্যবহারের সীমাসহ।" },
+      { title: "ডেলিভারি অপশন", body: "যত খুশি অপশন, ক্রেতা অর্ডারের সময় বেছে নেন। নির্দিষ্ট দামের বেশি কিনলে ফ্রি।" },
+      { title: "রিপিট সেল", body: "যাদের অর্ডার ডেলিভারি হয়েছে কিন্তু আর কেনেননি, তাদের ফোন করার তালিকা নিজে থেকেই তৈরি।" },
       { title: "মিডিয়া গ্যালারি", body: "ছবি আপলোডের সময় নিজে থেকে ছোট হয়। কোন ছবি কোথায় ব্যবহার হচ্ছে দেখা যায়।" },
       { title: "টিম ও অনুমতি", body: "হোয়াটসঅ্যাপে আমন্ত্রণ লিংক পাঠিয়ে স্টাফ যোগ করুন। স্টাফ কেনা দাম দেখতে পান না।" },
-      { title: "অনলাইন স্টোর", body: "ল্যান্ডিং পেজের পাশাপাশি পুরো দোকান: কালেকশন, মেনু আর এক ক্লিকে স্টাইল বদল।" },
-      { title: "নিজের ডোমেইন", body: "শুরুতে আপনার দোকানের ঠিকানা yourshop.uddokta.live। চাইলে নিজের ডোমেইনও যুক্ত করুন।" },
-      { title: "পিক্সেল ও ট্র্যাকিং", body: "Meta আর TikTok পিক্সেল আইডি বসিয়ে দিন, বিজ্ঞাপন থেকে কতটা বিক্রি আসছে বুঝুন।" },
       { title: "নোটিফিকেশন", body: "নতুন অর্ডার এলে ড্যাশবোর্ডের বেলে খবর, চাইলে ব্রাউজারে পপ-আপ আর শব্দ।" },
-      { title: "ইনভয়েস প্রিন্ট", body: "দোকানের নাম, লোগো আর ঠিকানাসহ অর্ডারের ইনভয়েস প্রিন্ট করুন।" },
-    ],
-    bd: {
-      eyebrow: "বাংলাদেশের জন্য বানানো",
-      title: "বিদেশি সফটওয়্যার মানিয়ে নেওয়া নয়, শুরু থেকেই এখানকার বিক্রির ধরনে",
-      body: `বেশিরভাগ বিদেশি প্ল্যাটফর্ম বানানো কার্ড পেমেন্টের জন্য। এখানে বিক্রি হয় ফেসবুক বিজ্ঞাপন, ফোনে নিশ্চিত করা আর ক্যাশ অন ডেলিভারিতে। ${BRAND.bn} সেই পথ ধরেই সাজানো।`,
-      points: [
-        ["বাংলা আগে", "প্রতিটি লেখা আর বোতাম আগে বাংলায়। চাইলে ইংরেজিতেও ব্যবহার করা যায়।"],
-        ["টাকায় সঠিক হিসাব", "দাম, ডেলিভারি চার্জ আর কুপন সিস্টেম নিজে হিসাব করে, হাতে যোগ-বিয়োগের ভুল নেই।"],
-        ["ফোনেই চলে", "ড্যাশবোর্ড আর দোকান দুটোই ফোনের জন্য গোছানো।"],
-        ["তথ্য আলাদা ও সুরক্ষিত", "প্রতিটি দোকানের তথ্য ডেটাবেসেই আলাদা, কুরিয়ারের লগইন এনক্রিপ্ট করা।"],
-      ],
-    },
-    soonEyebrow: "সামনে যা আসছে",
-    soonTitle: "যা নিয়ে এখন কাজ চলছে",
-    soonLead: "এগুলো ড্যাশবোর্ডে \"আসছে\" লেখা অবস্থায় দেখা যায়। চালু হলে আলাদা কিছু ইনস্টল করতে হবে না।",
-    soonBadge: "আসছে",
-    soon: [
-      { title: "ইনবক্স", body: "ফেসবুক পেজের সব মেসেজ এক জায়গায়।" },
-      { title: "AI সেলসম্যান", body: "সাধারণ প্রশ্নের উত্তর আর অর্ডার নেওয়ায় সাহায্য।" },
-      { title: "SMS", body: "অর্ডার নিশ্চিত আর ডেলিভারির খবর ক্রেতার ফোনে।" },
-      { title: "অনলাইন পেমেন্ট", body: "ক্যাশ অন ডেলিভারির পাশাপাশি অগ্রিম পেমেন্ট।" },
-      { title: "Pathao কুরিয়ার", body: "Steadfast-এর পর আরও কুরিয়ার।" },
-      { title: "কাস্টমার সেগমেন্ট", body: "কেনার ধরন অনুযায়ী কাস্টমার ভাগ করুন।" },
+      { title: "ইনভয়েস প্রিন্ট", body: "দোকানের নাম, লোগো আর ঠিকানাসহ অর্ডারের ইনভয়েস।" },
+      { title: "CSV এক্সপোর্ট", body: "অর্ডার আর তালিকা যখন দরকার CSV ফাইলে নামিয়ে নিন।" },
     ],
     faqEyebrow: "প্রশ্ন ও উত্তর",
     faqTitle: "সেলাররা যা সবচেয়ে বেশি জানতে চান",
@@ -138,113 +87,54 @@ const copy = {
   },
   en: {
     title: `${BRAND.en} | Landing pages, orders and couriers for Facebook sellers`,
-    facts: ["Full dashboard in Bangla", "Built for cash on delivery", "Steadfast courier connected", "Meta and TikTok pixels"],
     heroEyebrow: "For Facebook and cash-on-delivery sellers",
-    heroA: "From landing page to delivery,", heroB: "your whole business", heroC: "in one place.",
-    heroLead: "Build a product landing page in minutes, take orders, stop fake orders and book a courier in one click. Made for online sellers in Bangladesh.",
-    signup: "Sign up", how: "How it works",
-    howTitle: "Four steps from ad to cash in hand",
-    howLead: "No more separate apps, sheets and notebooks. Every step lives in the same dashboard.",
+    heroA: "From ad click", heroB: "to cash in hand.",
+    heroLead: "Build a product landing page in minutes, take orders, stop fake orders and book a courier in one click. One dashboard, made for online sellers in Bangladesh.",
+    signup: "Start for free", how: "How it works",
+    heroNote: "Free plan available · No commission on orders",
+    heroAlt: "The Uddokta Commerce dashboard: orders needing attention, the last 14 days of sales and order status",
+    marquee: ["Landing pages", "Order forms", "Fake-order protection", "Steadfast booking", "Incomplete orders", "Profit tracking", "Meta & TikTok pixels", "Your own domain", "Fully in Bangla"],
+    statementEyebrow: "Made for Bangladesh",
+    statement: `Most platforms are built for card payments. Here, buyers order from a Facebook ad, confirm on the phone and pay when the parcel arrives. ${BRAND.en} is built for exactly that.`,
+    bd: [
+      ["Bangla first", "Every label and button is in Bangla first. English is there too."],
+      ["Accurate taka totals", "Prices, delivery charges and coupons are calculated for you."],
+      ["Works on your phone", "Both the dashboard and the shop are designed for phones."],
+      ["Separate, secure data", "Each shop's data is isolated; courier logins are encrypted."],
+    ],
+    howTitle: "From ad to delivery, in four steps",
     steps: [
-      { title: "Add products", body: "Photos, prices, size and colour variants, and stock. Upload a photo once and use it on every page." },
-      { title: "Build a landing page", body: "Drag sections and elements onto a blank page, then publish. Drop the link into your Facebook ad." },
-      { title: "Orders come in", body: "Buyers enter their name, phone and address and pick a delivery option. The system works out the price, discount and delivery charge." },
-      { title: "Confirm and ship", body: "Confirm by phone, book the courier in one click. See your real profit once it's delivered." },
+      { title: "Add products", body: "Photos, prices, size and colour variants, and stock. Upload a photo once and use it on every page.", img: "products", alt: "The product list" },
+      { title: "Build a landing page", body: "Drag sections onto a blank page, then publish. Drop the link into your Facebook ad.", img: "builder", alt: "An order form in the landing page editor" },
+      { title: "Orders come in", body: "Buyers pick a package and enter their name, phone and address. Price, discount and delivery are worked out for you.", img: "phone", alt: "A landing page order form on a phone" },
+      { title: "Confirm and ship", body: "Confirm by phone, book the courier in one click. See your real profit once it's delivered.", img: "order", alt: "One order's details" },
     ],
     featuresEyebrow: "Features",
     featuresTitle: "Everything it takes to sell one product",
-    featuresLead: "Our main focus right now is cash-on-delivery selling through landing pages, so these parts are the most polished.",
-    sample: "Sample",
-    lp: {
-      title: "Landing pages with an order form",
-      body: "A one-page site for a single product that opens fast on phones and takes orders directly. Point your ad link here.",
-      points: [
-        "Drag grids, text, images, buttons and video onto a blank page, with a live preview alongside",
-        "Drop in ready-made blocks like the order form, reviews and FAQ anywhere",
-        "Click to edit text on the page; separate styles for phone, desktop and hover",
-        "Bangla and English fonts, custom CSS and custom HTML when you need them",
-        "Drafts are saved; the live page changes only when you publish",
-        "Duplicate a page in one click to test a new offer, or export and import it as a file",
-      ],
-      label: "A landing page with an order form on a phone, sample",
-      oldPrice: "৳2,200", product: "Cotton three-piece, hand-embroidered", price: "৳1,850",
-      fields: ["Your name", "Mobile number", "Full address"], inside: "Inside Dhaka", outside: "Outside Dhaka",
-      total: "Total", totalValue: "৳1,920", order: "Place order",
-    },
-    orders: {
-      title: "Every order, from new to delivered",
-      body: "Orders from your pages and orders taken by phone sit in one list. See which stage each order is at, at a glance.",
-      points: [
-        "Stock goes down with each order and comes back on cancellation or return",
-        "One-click Steadfast booking (a double click never books twice), or deliver with your own people",
-        "Search by name, number or date, and save the filters you use",
-        "Tags, notes and a record of who changed what, and when",
-        "Download all your orders as a CSV file when you need to",
-      ],
-      label: "Order stages and one order's details, sample",
-      status: "Order status",
-      flow: ["New", "Confirmed", "Packed", "With courier", "Delivered"],
-      no: "Order #1041", confirmed: "Confirmed",
-      item: "Leather wallet × 1", itemPrice: "৳990", delivery: "Delivery, inside Dhaka", deliveryPrice: "৳70",
-      collect: "Collect from buyer", collectValue: "৳1,060",
-      book: "Book courier", packed: "Mark packed",
-    },
-    protect: {
-      title: "Cut fake orders, win back lost ones",
-      body: "With cash on delivery, returned parcels cost the most. Spot who's a real buyer at the moment they order.",
-      points: [
-        "Block problem numbers so they can't order from your pages again",
-        "No more than five orders an hour from one number, plus bot protection",
-        "A second order for the same product within 24 hours gets flagged",
-        "A list of people who entered their phone but didn't finish ordering; call them and recover the sale",
-      ],
-      label: "List of incomplete orders, sample",
-      listTitle: "Incomplete orders",
-      rows: [
-        { name: "Mahmuda Akter", item: "Hijab set", when: "12 minutes ago" },
-        { name: "Arif Hossain", item: "Smart watch", when: "1 hour ago" },
-        { name: "Sharmin Nahar", item: "Cotton three-piece", when: "3 hours ago" },
-      ],
-      call: "Call", blocked: "One number is blocked: refused the last 3 parcels",
-    },
+    features: [
+      { title: "Landing pages that take the order", body: "A one-page site for each product, built by dragging sections onto a blank page. Opens fast from an ad and takes the order right there.", points: ["Order form, packages and offers built in", "Separate styles for phone and desktop", "Drafts are saved; the live page changes only when you publish"], img: "builder", alt: "The landing page editor" },
+      { title: "Every order, new to delivered", body: "Orders from your pages and orders taken by phone sit in one list. See which stage each one is at, at a glance.", points: ["One-click Steadfast booking", "Stock comes back on cancellation or return", "Saved filters, tags, notes and change history"], img: "orders", alt: "The order list" },
+      { title: "Fewer fake orders", body: "With cash on delivery, returned parcels cost the most. Spot who's a real buyer at the moment they order.", points: ["Block problem numbers from ordering again", "No more than five orders an hour per number", "Repeat orders within 24 hours get flagged"], img: "protection", alt: "The list of blocked numbers" },
+      { title: "Win back abandoned orders", body: "Everyone who entered a phone number but didn't finish lands on a call list. One call often saves the sale.", points: ["Call or message in one tap", "Turn it into an order in one click", "Download the list as CSV"], img: "incomplete", alt: "The incomplete orders list" },
+      { title: "Real profit, not just sales", body: "Profit from delivered orders, after cost price. Return rate and best sellers right next to it.", points: ["Only owners and admins can see it", "Cost prices hidden from staff", "Any date range"], img: "analytics", alt: "Profit and loss" },
+      { title: "A full online shop, when you need one", body: "Alongside your landing pages: collections, menus, store pages and one-click style changes. Starts at yourshop.uddokta.live, or your own domain.", points: ["Templates for every page", "Bangla or English storefront", "Meta and TikTok pixels"], img: "store", alt: "Online store settings" },
+    ],
+    phoneEyebrow: "Phone first",
+    phoneTitle: "Fast on a phone. Takes the order right there.",
+    phoneLead: "Most buyers arrive on a phone, from a Facebook ad. So every page and the whole shop are designed for that screen first.",
+    phoneStoreAlt: "A shop's home page on a phone",
     moreEyebrow: "And more",
     moreTitle: "The rest of running a shop, here too",
     tools: [
-      { title: "Stock and warehouses", body: "Stock for every product in one list, editable like a spreadsheet. Keep separate counts for each warehouse." },
-      { title: "Coupons and offers", body: "Coupon codes or automatic offers: amount or percent off, buy one get one, free delivery. Set dates and usage limits." },
-      { title: "Delivery options", body: "As many delivery options as you like, chosen by the buyer at checkout. Free delivery above a set amount or quantity." },
-      { title: "Repeat sales", body: "A call list of customers whose orders were delivered but haven't bought again, built automatically." },
-      { title: "Profit tracking", body: "Real profit from delivered orders, after cost price. Only owners and admins can see it." },
-      { title: "Media gallery", body: "Photos are resized automatically on upload. See where each photo is being used." },
-      { title: "Team and permissions", body: "Add staff by sending an invite link on WhatsApp. Staff can't see cost prices." },
-      { title: "Online store", body: "A full shop alongside your landing pages: collections, menus and one-click style changes." },
-      { title: "Your own domain", body: "Your shop starts at yourshop.uddokta.live. Connect your own domain whenever you like." },
-      { title: "Pixels and tracking", body: "Add your Meta and TikTok pixel IDs and see how many sales your ads bring in." },
-      { title: "Notifications", body: "A bell in the dashboard for new orders, plus optional browser pop-ups and sound." },
-      { title: "Printed invoices", body: "Print order invoices with your shop's name, logo and address." },
-    ],
-    bd: {
-      eyebrow: "Made for Bangladesh",
-      title: "Not foreign software adapted, but built for how selling works here",
-      body: `Most foreign platforms are built for card payments. Here, sales happen through Facebook ads, phone confirmation and cash on delivery. ${BRAND.en} is built around exactly that.`,
-      points: [
-        ["Bangla first", "Every label and button is in Bangla first. English is there if you prefer it."],
-        ["Accurate taka totals", "Prices, delivery charges and coupons are calculated for you, with no manual arithmetic errors."],
-        ["Works on your phone", "Both the dashboard and the shop are designed for phones."],
-        ["Separate, secure data", "Each shop's data is isolated in the database, and courier logins are encrypted."],
-      ],
-    },
-    soonEyebrow: "Coming soon",
-    soonTitle: "What we're working on now",
-    soonLead: "These appear in the dashboard marked \"Coming soon\". When they launch, there's nothing extra to install.",
-    soonBadge: "Soon",
-    soon: [
-      { title: "Inbox", body: "All your Facebook page messages in one place." },
-      { title: "AI salesperson", body: "Answers common questions and helps take orders." },
-      { title: "SMS", body: "Order confirmations and delivery updates on the buyer's phone." },
-      { title: "Online payments", body: "Advance payments alongside cash on delivery." },
-      { title: "Pathao courier", body: "More couriers after Steadfast." },
-      { title: "Customer segments", body: "Group customers by how they buy." },
+      { title: "Stock and warehouses", body: "Stock for every product in one list, editable like a spreadsheet. Separate counts per warehouse." },
+      { title: "Coupons and offers", body: "Amount or percent off, buy one get one, free delivery. With dates and usage limits." },
+      { title: "Delivery options", body: "As many as you like, chosen by the buyer at checkout. Free above a set amount." },
+      { title: "Repeat sales", body: "A call list of delivered customers who haven't bought again, built automatically." },
+      { title: "Media gallery", body: "Photos are resized on upload. See where each photo is being used." },
+      { title: "Team and permissions", body: "Invite staff with a WhatsApp link. Staff can't see cost prices." },
+      { title: "Notifications", body: "A bell for new orders, plus optional browser pop-ups and sound." },
+      { title: "Printed invoices", body: "Order invoices with your shop's name, logo and address." },
+      { title: "CSV export", body: "Download orders and lists as CSV whenever you need them." },
     ],
     faqEyebrow: "FAQ",
     faqTitle: "What sellers ask most",
@@ -264,260 +154,212 @@ const copy = {
   },
 };
 const t = copy[lang];
-const num = (n: number) => n.toLocaleString(lang === "en" ? "en-US" : "bn-BD");
-const flowCls = ["badge-new", "badge-ok", "badge-plain", "badge-warn", "badge-ok"];
+const num = (n: number) => String(n).padStart(2, "0").replace(/\d/g, (d) => (lang === "bn" ? "০১২৩৪৫৬৭৮৯"[+d] : d));
 ---
 
-<Layout title={t.title} lang={lang} alternates={{ bn: "/", en: "/en/" }}>
-  <!-- Hero -->
-  <section class="relative overflow-hidden">
-    <div class="section pt-14 sm:pt-20 text-center">
-      <p class="eyebrow justify-center">{t.heroEyebrow}</p>
-      <h1 class="mt-4 mx-auto max-w-4xl text-[32px] sm:text-[54px] leading-[1.2] font-bold tracking-tight text-ink">
-        {t.heroA}<br class="hidden sm:block" /> {t.heroB} <span class="text-primary">{t.heroC}</span>
+<Layout title={t.title} lang={lang} alternates={{ bn: "/", en: "/en/" }} motion dark>
+  <!-- Hero: dark, like the dashboard's frame -->
+  <section class="relative overflow-hidden bg-frame text-frame-ink">
+    <div class="spot relative">
+    <div class="dots absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+    <div class="spot-light absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+    <div class="section relative pt-20 sm:pt-28">
+      <p class="kicker !text-frame-muted" data-reveal>{t.heroEyebrow}</p>
+      <h1 class="display mt-6 max-w-5xl" data-split data-split-now>
+        {t.heroA}<br /><span class="text-frame-active">{t.heroB}</span>
       </h1>
-      <p class="mt-5 mx-auto max-w-2xl text-[15px] sm:text-[17px] text-muted leading-relaxed">{t.heroLead}</p>
-      <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-        <a href={SIGNUP_URL} class="btn btn-primary">{t.signup} <Icon name="arrow" size={16} /></a>
-        <a href="#how" class="btn">{t.how}</a>
+      <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
+        <p class="lg:col-span-6 text-[16px] sm:text-[18px] leading-relaxed text-frame-muted" data-reveal>{t.heroLead}</p>
+        <div class="lg:col-span-6 flex flex-col gap-3 lg:items-end" data-reveal>
+          <div class="flex flex-wrap gap-3">
+            <a href={SIGNUP_URL} class="btn btn-primary h-12 px-6 text-[15px]" data-magnetic>{t.signup} <Icon name="arrow" size={16} /></a>
+            <a href="#how" class="btn h-12 px-6 text-[15px] !bg-transparent !text-frame-ink !shadow-[inset_0_0_0_1px_var(--color-frame-3)] hover:!bg-frame-2" data-magnetic>{t.how}</a>
+          </div>
+          <p class="text-[13px] text-frame-muted">{t.heroNote}</p>
+        </div>
       </div>
-      <ul class="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] text-ink-2">
-        {t.facts.map((f) => <li class="inline-flex items-center gap-1.5"><Icon name="check" size={15} class="text-primary" />{f}</li>)}
-      </ul>
     </div>
-    <div class="relative mt-12 sm:mt-16">
-      <div class="absolute inset-x-0 bottom-0 top-1/3 bg-paper-2 border-t border-rule"></div>
-      <div class="section relative pb-14 sm:pb-20">
-        <DashboardMock lang={lang} />
+    <div class="section relative mt-16 sm:mt-20 pb-20 sm:pb-28 [perspective:1800px]">
+      <div class="relative origin-top" data-tilt>
+        <Shot src={screen("home")} alt={t.heroAlt} dark eager />
+        <div class="sheen absolute inset-0 rounded-[16px] pointer-events-none" aria-hidden="true"></div>
+      </div>
+    </div>
+    </div>
+
+    <!-- What's inside, drifting -->
+    <div class="relative bg-frame border-t border-frame-2 py-7 sm:py-9 overflow-hidden" aria-hidden="true">
+      <div class="flex w-max" data-marquee="45">
+        {[0, 1].map(() => (
+          <div class="flex shrink-0 items-center">
+            {t.marquee.map((m) => (
+              <span class="flex items-center gap-8 pr-8 text-[28px] sm:text-[44px] font-semibold tracking-tight whitespace-nowrap marquee-word">{m}<span class="text-primary text-[16px]">✦</span></span>
+            ))}
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- How it works -->
-  <section id="how" class="py-16 sm:py-24">
+  <!-- Statement -->
+  <section class="pt-24 pb-20 sm:pt-32 sm:pb-28">
     <div class="section">
-      <p class="eyebrow">{t.how}</p>
-      <h2 class="section-title mt-2">{t.howTitle}</h2>
-      <p class="section-lead">{t.howLead}</p>
-      <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {t.steps.map((s, i) => (
-          <li class="card p-5">
-            <span class="inline-flex w-8 h-8 items-center justify-center rounded-control bg-primary text-white text-sm font-bold">{num(i + 1)}</span>
-            <h3 class="mt-4 text-[17px] font-semibold text-ink">{s.title}</h3>
-            <p class="mt-2 text-sm text-muted leading-relaxed">{s.body}</p>
+      <p class="kicker">{t.statementEyebrow}</p>
+      <p class="mt-8 max-w-5xl text-[26px] sm:text-[40px] lg:text-[46px] leading-[1.3] font-medium tracking-[-0.02em] text-ink" data-words>{t.statement}</p>
+      <ul class="mt-16 sm:mt-20 grid sm:grid-cols-2 lg:grid-cols-4 border-t border-rule">
+        {t.bd.map(([title, body], i) => (
+          <li class="pt-6 pb-8 sm:pr-8 border-b border-rule lg:border-b-0 lg:px-6 lg:first:pl-0 lg:[&:not(:first-child)]:border-l" data-reveal>
+            <span class="font-mono text-[12px] text-muted">{num(i + 1)}</span>
+            <h3 class="mt-3 text-[16px] font-semibold text-ink">{title}</h3>
+            <p class="mt-1.5 text-[14px] text-muted leading-relaxed">{body}</p>
           </li>
         ))}
-      </ol>
+      </ul>
     </div>
   </section>
 
-  <!-- Feature spotlights -->
-  <section id="features" class="py-16 sm:py-24 bg-paper-2 border-y border-rule">
+  <!-- How it works: slides sideways on wide screens -->
+  <section id="how" class="bg-paper-2 border-y border-rule overflow-hidden lg:min-h-screen lg:flex lg:flex-col lg:justify-center py-20 sm:py-24 lg:pt-20 lg:pb-8" data-hscroll>
+    <div class="section w-full">
+      <div>
+        <p class="kicker">{t.how}</p>
+        <h2 class="display-sm mt-4 text-ink" data-split>{t.howTitle}</h2>
+      </div>
+    </div>
+    <ol class="hs-track section mt-8 lg:mt-10 grid gap-5 sm:grid-cols-2" data-hscroll-track>
+      {t.steps.map((s, i) => (
+        <li class="hs-card flex flex-col rounded-[20px] bg-paper border border-rule p-3 sm:p-4" data-reveal>
+          <div class="relative aspect-[16/10] overflow-hidden rounded-[12px] bg-paper-2 border border-rule">
+            {s.img === "phone"
+              ? <Phone src={phoneOrder} alt={s.alt} class="absolute left-1/2 top-[8%] -translate-x-1/2 !w-[46%] sm:!w-[42%]" />
+              : <Shot src={screen(s.img)} alt={s.alt} class="!p-0 !border-0 !shadow-none !bg-transparent absolute inset-0" imgClass="!rounded-none !h-full object-cover object-left-top" sizes="(min-width: 1024px) 58vw, (min-width: 640px) 48vw, 96vw" />}
+          </div>
+          <div class="flex gap-5 px-2 pt-5 pb-2">
+            <span class="font-mono text-[13px] text-primary pt-1">{num(i + 1)}</span>
+            <div>
+              <h3 class="text-[19px] sm:text-[22px] font-semibold tracking-tight text-ink">{s.title}</h3>
+              <p class="mt-1.5 text-[14.5px] text-muted leading-relaxed max-w-xl">{s.body}</p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="section w-full mt-10 hidden lg:block" aria-hidden="true">
+      <div class="h-px bg-rule-strong"><div class="h-px bg-ink origin-left scale-x-0" data-hscroll-bar></div></div>
+    </div>
+  </section>
+
+  <!-- Features: text on the left, the matching real screen sticks on the right -->
+  <section id="features" class="py-24 sm:py-32">
     <div class="section">
-      <p class="eyebrow">{t.featuresEyebrow}</p>
-      <h2 class="section-title mt-2">{t.featuresTitle}</h2>
-      <p class="section-lead">{t.featuresLead}</p>
-
-      <!-- Landing pages -->
-      <div class="mt-12 grid gap-10 lg:grid-cols-2 items-center">
-        <div>
-          <h3 class="text-[22px] sm:text-[26px] font-bold text-ink leading-snug">{t.lp.title}</h3>
-          <p class="mt-3 text-muted leading-relaxed">{t.lp.body}</p>
-          <ul class="mt-5 space-y-2.5 text-[14px] text-ink-2">
-            {t.lp.points.map((p) => <li class="flex gap-2.5"><Icon name="check" class="text-primary shrink-0 mt-0.5" />{p}</li>)}
-          </ul>
+      <p class="kicker">{t.featuresEyebrow}</p>
+      <h2 class="display-sm mt-4 max-w-3xl text-ink" data-split>{t.featuresTitle}</h2>
+      <div class="mt-12 lg:mt-4 grid gap-16 lg:gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          {t.features.map((f, i) => (
+            <article class={`lg:min-h-[78vh] flex flex-col justify-center ${i === 0 ? "is-active" : ""}`} data-feature>
+              <span class="font-mono text-[13px] text-primary">{num(i + 1)} / {num(t.features.length)}</span>
+              <h3 class="mt-4 text-[26px] sm:text-[34px] leading-[1.15] font-semibold tracking-[-0.025em] text-ink">{f.title}</h3>
+              <p class="mt-4 text-[16px] text-muted leading-relaxed">{f.body}</p>
+              <ul class="mt-6 border-t border-rule">
+                {f.points.map((p) => <li class="flex items-start gap-3 py-3 border-b border-rule text-[14.5px] text-ink-2"><Icon name="check" size={16} class="text-primary shrink-0 mt-1" />{p}</li>)}
+              </ul>
+              <Shot src={screen(f.img)} alt={f.alt} class="mt-8 lg:hidden" sizes="96vw" />
+            </article>
+          ))}
         </div>
-        <div class="flex justify-center" role="img" aria-label={t.lp.label}>
-          <div class="w-[280px] rounded-[34px] bg-frame p-2.5 shadow-[0_24px_50px_-20px_oklch(0%_0_0/0.45)]" aria-hidden="true">
-            <div class="rounded-[26px] bg-paper overflow-hidden">
-              <div class="h-[150px] bg-paper-3 flex items-center justify-center text-muted"><Icon name="image" size={36} /></div>
-              <div class="p-4">
-                <div class="flex items-center justify-between">
-                  <span class="badge badge-plain">{t.sample}</span>
-                  <span class="text-[12px] text-muted line-through">{t.lp.oldPrice}</span>
-                </div>
-                <div class="mt-2 text-[16px] font-bold text-ink leading-snug">{t.lp.product}</div>
-                <div class="text-[20px] font-bold text-primary">{t.lp.price}</div>
-                <div class="mt-3 space-y-2">
-                  {t.lp.fields.map((f) => <div class="field">{f}</div>)}
-                  <div class="grid grid-cols-2 gap-2">
-                    <div class="field !border-primary text-ink">{t.lp.inside}</div>
-                    <div class="field">{t.lp.outside}</div>
-                  </div>
-                </div>
-                <div class="mt-3 flex justify-between text-[12.5px]"><span class="text-muted">{t.lp.total}</span><span class="font-bold text-ink">{t.lp.totalValue}</span></div>
-                <div class="mt-2 btn btn-sm btn-primary w-full">{t.lp.order}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Orders -->
-      <div class="mt-20 grid gap-10 lg:grid-cols-2 items-center">
-        <div class="lg:order-2">
-          <h3 class="text-[22px] sm:text-[26px] font-bold text-ink leading-snug">{t.orders.title}</h3>
-          <p class="mt-3 text-muted leading-relaxed">{t.orders.body}</p>
-          <ul class="mt-5 space-y-2.5 text-[14px] text-ink-2">
-            {t.orders.points.map((p) => <li class="flex gap-2.5"><Icon name="check" class="text-primary shrink-0 mt-0.5" />{p}</li>)}
-          </ul>
-        </div>
-        <div class="lg:order-1 card p-4 sm:p-5" role="img" aria-label={t.orders.label}>
-          <div aria-hidden="true">
-            <div class="flex items-center justify-between">
-              <div class="text-[14px] font-semibold">{t.orders.status}</div>
-              <span class="badge badge-plain">{t.sample}</span>
-            </div>
-            <div class="mt-4 flex flex-wrap items-center gap-1.5">
-              {t.orders.flow.map((f, i) => (
-                <Fragment>
-                  {i > 0 && <Icon name="arrow" size={13} class="text-muted" />}
-                  <span class={`badge ${flowCls[i]}`}>{f}</span>
-                </Fragment>
-              ))}
-            </div>
-            <div class="mt-5 rounded-card border border-rule">
-              <div class="flex items-center justify-between px-4 h-11 border-b border-rule">
-                <div class="text-[13px] font-semibold">{t.orders.no}</div>
-                <span class="badge badge-ok">{t.orders.confirmed}</span>
-              </div>
-              <div class="px-4 py-3 text-[13px] space-y-2">
-                <div class="flex justify-between"><span class="text-muted">{t.orders.item}</span><span>{t.orders.itemPrice}</span></div>
-                <div class="flex justify-between"><span class="text-muted">{t.orders.delivery}</span><span>{t.orders.deliveryPrice}</span></div>
-                <div class="flex justify-between font-semibold border-t border-rule pt-2"><span>{t.orders.collect}</span><span>{t.orders.collectValue}</span></div>
-              </div>
-              <div class="flex flex-wrap gap-2 px-4 pb-4">
-                <span class="btn btn-sm btn-primary pointer-events-none"><Icon name="truck" size={15} /> {t.orders.book}</span>
-                <span class="btn btn-sm pointer-events-none">{t.orders.packed}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Protection and incomplete orders -->
-      <div class="mt-20 grid gap-10 lg:grid-cols-2 items-center">
-        <div>
-          <h3 class="text-[22px] sm:text-[26px] font-bold text-ink leading-snug">{t.protect.title}</h3>
-          <p class="mt-3 text-muted leading-relaxed">{t.protect.body}</p>
-          <ul class="mt-5 space-y-2.5 text-[14px] text-ink-2">
-            {t.protect.points.map((p) => <li class="flex gap-2.5"><Icon name="check" class="text-primary shrink-0 mt-0.5" />{p}</li>)}
-          </ul>
-        </div>
-        <div class="card overflow-hidden" role="img" aria-label={t.protect.label}>
-          <div aria-hidden="true">
-            <div class="flex items-center justify-between px-4 h-12 border-b border-rule">
-              <div class="text-[14px] font-semibold">{t.protect.listTitle}</div>
-              <span class="badge badge-plain">{t.sample}</span>
-            </div>
-            {t.protect.rows.map((r) => (
-              <div class="flex items-center gap-3 px-4 h-14 border-b border-rule">
-                <div class="min-w-0 flex-1">
-                  <div class="text-[13px] font-medium text-ink truncate">{r.name}</div>
-                  <div class="text-[12px] text-muted truncate">{r.item} · {r.when}</div>
-                </div>
-                <span class="btn btn-sm pointer-events-none"><Icon name="phone" size={14} /> {t.protect.call}</span>
+        <div class="hidden lg:block lg:col-span-7">
+          <div class="sticky top-[14vh] h-[72vh]" data-stack>
+            {t.features.map((f, i) => (
+              <div class={`absolute inset-0 flex items-center ${i === 0 ? "is-active" : ""}`}>
+                <Shot src={screen(f.img)} alt={f.alt} class="w-full" sizes="(min-width: 1240px) 700px, 58vw" />
               </div>
             ))}
-            <div class="flex items-center gap-3 px-4 py-3 bg-error-soft">
-              <Icon name="shield" class="text-error shrink-0" />
-              <div class="text-[12.5px] text-ink-2">{t.protect.blocked}</div>
-            </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phones: the real storefront -->
+  <section class="relative overflow-hidden bg-frame text-frame-ink py-24 sm:py-32">
+    <div class="dots absolute inset-0 pointer-events-none opacity-60" aria-hidden="true"></div>
+    <div class="section relative grid gap-16 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-5">
+        <p class="kicker !text-frame-muted">{t.phoneEyebrow}</p>
+        <h2 class="display-sm mt-4" data-split>{t.phoneTitle}</h2>
+        <p class="mt-6 text-[16px] sm:text-[17px] text-frame-muted leading-relaxed max-w-md" data-reveal>{t.phoneLead}</p>
+      </div>
+      <div class="lg:col-span-7 flex justify-center gap-6 sm:gap-10">
+        <div data-parallax="6"><Phone src={phoneStore} alt={t.phoneStoreAlt} scroll /></div>
+        <div class="hidden sm:block mt-24" data-parallax="-6"><Phone src={phoneOrder} alt={t.steps[2].alt} /></div>
       </div>
     </div>
   </section>
 
   <!-- More tools -->
-  <section class="py-16 sm:py-24">
+  <section class="py-24 sm:py-32">
     <div class="section">
-      <p class="eyebrow">{t.moreEyebrow}</p>
-      <h2 class="section-title mt-2">{t.moreTitle}</h2>
-      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {t.tools.map((tool) => (
-          <div class="card p-5">
-            <h3 class="text-[16px] font-semibold text-ink">{tool.title}</h3>
-            <p class="mt-1.5 text-sm text-muted leading-relaxed">{tool.body}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Built for Bangladesh -->
-  <section class="pb-16 sm:pb-24">
-    <div class="section">
-      <div class="rounded-panel bg-frame text-frame-ink p-6 sm:p-10 grid gap-8 lg:grid-cols-2">
-        <div>
-          <p class="text-[13px] font-semibold text-frame-active">{t.bd.eyebrow}</p>
-          <h2 class="mt-2 text-[24px] sm:text-[32px] font-bold leading-snug">{t.bd.title}</h2>
-          <p class="mt-3 text-frame-muted leading-relaxed">{t.bd.body}</p>
-        </div>
-        <ul class="grid gap-3 sm:grid-cols-2 self-center">
-          {t.bd.points.map(([title, body]) => (
-            <li class="rounded-card border border-frame-rule p-4">
-              <div class="flex items-center gap-2 font-semibold text-[15px]"><Icon name="check" size={16} class="text-frame-active" />{title}</div>
-              <p class="mt-1.5 text-[13px] text-frame-muted leading-relaxed">{body}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Coming soon -->
-  <section class="pb-16 sm:pb-24">
-    <div class="section">
-      <p class="eyebrow">{t.soonEyebrow}</p>
-      <h2 class="section-title mt-2">{t.soonTitle}</h2>
-      <p class="section-lead">{t.soonLead}</p>
-      <div class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {t.soon.map((s) => (
-          <div class="flex gap-3 rounded-card border border-dashed border-rule-strong p-4">
-            <div>
-              <div class="flex items-center gap-2"><h3 class="text-[15px] font-semibold text-ink">{s.title}</h3><span class="badge badge-soon">{t.soonBadge}</span></div>
-              <p class="mt-1 text-[13px] text-muted">{s.body}</p>
+      <p class="kicker">{t.moreEyebrow}</p>
+      <h2 class="display-sm mt-4 max-w-3xl text-ink" data-split>{t.moreTitle}</h2>
+      <ul class="mt-14 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+        {t.tools.map((tool, i) => (
+          <li class="border-t border-rule py-6" data-reveal>
+            <div class="flex items-baseline gap-4">
+              <span class="font-mono text-[12px] text-muted">{num(i + 1)}</span>
+              <div>
+                <h3 class="text-[16px] font-semibold text-ink">{tool.title}</h3>
+                <p class="mt-1.5 text-[14px] text-muted leading-relaxed">{tool.body}</p>
+              </div>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
+
 
   <TechStack lang={lang} />
 
   <!-- FAQ -->
-  <section id="faq" class="py-16 sm:py-24 bg-paper-2 border-y border-rule">
+  <section id="faq" class="py-24 sm:py-32">
     <div class="section grid gap-10 lg:grid-cols-12">
       <div class="lg:col-span-4">
-        <p class="eyebrow">{t.faqEyebrow}</p>
-        <h2 class="section-title mt-2">{t.faqTitle}</h2>
-        <p class="section-lead">{t.faqLeadA}<a href={WHATSAPP_URL} class="text-primary underline">{t.faqLeadLink}</a>{t.faqLeadB}</p>
+        <p class="kicker">{t.faqEyebrow}</p>
+        <h2 class="mt-4 text-[26px] sm:text-[32px] leading-[1.2] font-semibold tracking-[-0.02em] text-ink" data-split>{t.faqTitle}</h2>
+        <p class="mt-4 text-[15px] text-muted">{t.faqLeadA}<a href={WHATSAPP_URL} class="text-primary underline">{t.faqLeadLink}</a>{t.faqLeadB}</p>
       </div>
-      <div class="lg:col-span-8 card divide-y divide-rule">
+      <div class="lg:col-span-8 border-t border-rule">
         {t.faqs.map((f) => (
-          <details class="group px-5">
-            <summary class="list-none [&::-webkit-details-marker]:hidden flex items-center justify-between gap-4 py-4 cursor-pointer text-[15px] font-semibold text-ink">
+          <details class="group border-b border-rule" data-reveal>
+            <summary class="list-none [&::-webkit-details-marker]:hidden flex items-center justify-between gap-6 py-5 cursor-pointer text-[16px] font-medium text-ink">
               {f.q}
-              <span class="shrink-0 text-muted transition-transform group-open:rotate-45"><Icon name="close" size={16} class="rotate-45" /></span>
+              <span class="shrink-0 grid place-items-center w-8 h-8 rounded-full border border-rule-strong text-muted transition-transform duration-300 group-open:rotate-45"><Icon name="close" size={14} class="rotate-45" /></span>
             </summary>
-            <p class="pb-5 -mt-1 text-[14px] text-muted leading-relaxed">{f.a}</p>
+            <p class="pb-6 pr-14 text-[15px] text-muted leading-relaxed">{f.a}</p>
           </details>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Final call to action -->
-  <section class="py-16 sm:py-24">
-    <div class="section text-center">
-      <h2 class="section-title mx-auto max-w-2xl">{t.ctaTitle}</h2>
-      <p class="section-lead mx-auto">{t.ctaLead}</p>
-      <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-        <a href={SIGNUP_URL} class="btn btn-primary">{t.signup} <Icon name="arrow" size={16} /></a>
-        <a href={WHATSAPP_URL} class="btn"><Icon name="message" size={16} /> {t.ctaWhatsapp}</a>
+  <!-- Closing call to action, flowing into the dark footer -->
+  <section class="relative overflow-hidden bg-frame text-frame-ink pt-24 sm:pt-36">
+    <div class="spot-light absolute inset-0 pointer-events-none" style="--mx: 50%; --my: 40%" aria-hidden="true"></div>
+    <div class="section relative text-center">
+      <h2 class="display mx-auto max-w-4xl" data-split>{t.ctaTitle}</h2>
+      <p class="mt-6 mx-auto max-w-xl text-[16px] sm:text-[18px] text-frame-muted" data-reveal>{t.ctaLead}</p>
+      <div class="mt-10 flex flex-col sm:flex-row gap-3 justify-center" data-reveal>
+        <a href={SIGNUP_URL} class="btn btn-primary h-12 px-6 text-[15px]" data-magnetic>{t.signup} <Icon name="arrow" size={16} /></a>
+        <a href={WHATSAPP_URL} class="btn h-12 px-6 text-[15px] !bg-transparent !text-frame-ink !shadow-[inset_0_0_0_1px_var(--color-frame-3)] hover:!bg-frame-2" data-magnetic><Icon name="message" size={16} /> {t.ctaWhatsapp}</a>
       </div>
     </div>
+    <p class="relative mt-20 sm:mt-28 flex justify-center gap-[0.25em] whitespace-nowrap font-semibold leading-[1.15] tracking-[-0.04em] text-frame-2 text-[12.5vw] lg:text-[11vw] select-none pb-[2vw]" aria-hidden="true" data-wordmark>
+      {BRAND[lang].split(" ").map((w) => <span class="inline-block">{w}</span>)}
+    </p>
   </section>
 </Layout>
+
+<script>
+  import "../scripts/motion";
+</script>

@@ -1,0 +1,17 @@
+---
+// A real screenshot of the app (src/assets/screens), in a thin frame. Astro turns it into sized WebP files at build.
+import { Image } from "astro:assets";
+interface Props { src: ImageMetadata; alt: string; class?: string; imgClass?: string; eager?: boolean; sizes?: string; dark?: boolean }
+const { src, alt, class: cls = "", imgClass = "", eager = false, dark = false, sizes = "(min-width: 1240px) 1160px, 96vw" } = Astro.props;
+---
+<div class={`shot ${dark ? "shot-dark" : ""} ${cls}`}>
+  <Image
+    src={src}
+    alt={alt}
+    widths={[640, 1100, 1600, 2200]}
+    sizes={sizes}
+    loading={eager ? "eager" : "lazy"}
+    fetchpriority={eager ? "high" : "auto"}
+    class={`block w-full h-auto rounded-[10px] ${imgClass}`}
+  />
+</div>
