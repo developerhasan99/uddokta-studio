@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import PageHero from "./PageHero.astro";
 import { legal, legalNames, legalPath, LEGAL_UPDATED, type LegalKey } from "../legal";
 import { BRAND, EMAIL, PHONE, PHONE_TEL, WHATSAPP_URL, type Lang } from "../site";
 
@@ -17,16 +18,15 @@ const keys = Object.keys(legal) as LegalKey[];
   lang={lang}
   alternates={{ bn: legalPath(doc, "bn"), en: legalPath(doc, "en") }}
 >
-  <article class="max-w-3xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16">
-    <nav class="flex flex-wrap gap-2" aria-label={lang === "bn" ? "আইনি পাতা" : "Legal pages"}>
+  <PageHero kicker={`${t.updated}: ${LEGAL_UPDATED[lang]}`} title={d.title} lead={d.lead} small>
+    <nav class="mt-10 flex flex-wrap gap-2" aria-label={lang === "bn" ? "আইনি পাতা" : "Legal pages"} data-reveal>
       {keys.map((k) => (
-        <a href={legalPath(k, lang)} class={`inline-flex items-center h-8 px-3.5 rounded-control border text-[13px] font-medium no-underline ${k === doc ? "bg-primary border-primary text-white" : "border-rule-strong text-ink-2 hover:text-ink"}`} aria-current={k === doc ? "page" : undefined}>{legalNames[k][lang]}</a>
+        <a href={legalPath(k, lang)} class={`inline-flex items-center h-9 px-4 rounded-control text-[13px] font-medium no-underline transition-colors ${k === doc ? "bg-paper text-ink" : "text-frame-muted shadow-[inset_0_0_0_1px_var(--color-frame-3)] hover:text-frame-ink hover:bg-frame-2"}`} aria-current={k === doc ? "page" : undefined}>{legalNames[k][lang]}</a>
       ))}
     </nav>
-    <h1 class="mt-6 text-[28px] sm:text-[40px] font-bold tracking-tight text-ink leading-[1.25]">{d.title}</h1>
-    <p class="mt-2 text-[13px] text-muted">{t.updated}: {LEGAL_UPDATED[lang]}</p>
-    <p class="mt-5 text-[16px] text-ink-2 leading-[1.85]">{d.lead}</p>
-    <div class="article mt-4 text-[16px]">
+  </PageHero>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <div class="article text-[16px] [&>h2:first-child]:mt-0">
       {d.sections.map((s) => (<><h2>{s.h}</h2><Fragment set:html={s.body} /></>))}
       <h2>{t.contact}</h2>
       <p>{t.ask}</p>

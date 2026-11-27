@@ -1,0 +1,26 @@
+---
+// Questions and answers: heading on the left (the slot adds a line under it), hairline accordion on the right.
+import Icon from "./Icon.astro";
+interface Props { kicker: string; title: string; faqs: { q: string; a: string }[]; id?: string }
+const { kicker, title, faqs, id } = Astro.props;
+---
+<section id={id} class="py-24 sm:py-32">
+  <div class="section grid gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <p class="kicker">{kicker}</p>
+      <h2 class="mt-4 text-[26px] sm:text-[32px] leading-[1.2] font-semibold tracking-[-0.02em] text-ink" data-split>{title}</h2>
+      <slot />
+    </div>
+    <div class="lg:col-span-8 border-t border-rule">
+      {faqs.map((f) => (
+        <details class="group border-b border-rule" data-reveal>
+          <summary class="list-none [&::-webkit-details-marker]:hidden flex items-center justify-between gap-6 py-5 cursor-pointer text-[16px] font-medium text-ink">
+            {f.q}
+            <span class="shrink-0 grid place-items-center w-8 h-8 rounded-full border border-rule-strong text-muted transition-transform duration-300 group-open:rotate-45"><Icon name="close" size={14} class="rotate-45" /></span>
+          </summary>
+          <p class="pb-6 pr-14 text-[15px] text-muted leading-relaxed">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

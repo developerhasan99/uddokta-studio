@@ -1,15 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
 ---
 
 <Layout title="পাতাটি পাওয়া যায়নি | উদ্যোক্তা কমার্স">
-  <section class="section py-24 sm:py-32 text-center">
-    <p class="eyebrow justify-center">৪০৪</p>
-    <h1 class="mt-3 text-[28px] sm:text-[40px] font-bold tracking-tight text-ink">এই পাতাটি খুঁজে পাওয়া যায়নি</h1>
-    <p class="section-lead mx-auto">লিংকটি হয়তো ভুল, অথবা পাতাটি সরিয়ে ফেলা হয়েছে। হোমপেজ থেকে আবার শুরু করুন।</p>
-    <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-      <a href="/" class="btn btn-primary">হোমপেজে যান</a>
-      <a href="/blog" class="btn">ব্লগ পড়ুন</a>
+  <PageHero kicker="৪০৪" title="এই পাতাটি" accent="খুঁজে পাওয়া যায়নি" lead="লিংকটি হয়তো ভুল, অথবা পাতাটি সরিয়ে ফেলা হয়েছে। হোমপেজ থেকে আবার শুরু করুন।" class="pb-32 sm:pb-44">
+    <div class="mt-10 flex flex-col sm:flex-row gap-3" data-reveal>
+      <a href="/" class="btn btn-primary h-12 px-6 text-[15px]" data-magnetic>হোমপেজে যান</a>
+      <a href="/blog" class="btn btn-ghost-dark h-12 px-6 text-[15px]" data-magnetic>ব্লগ পড়ুন</a>
     </div>
-  </section>
+  </PageHero>
 </Layout>

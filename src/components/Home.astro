@@ -7,6 +7,8 @@ import Icon from "./Icon.astro";
 import Shot from "./Shot.astro";
 import Phone from "./Phone.astro";
 import TechStack from "./TechStack.astro";
+import Faq from "./Faq.astro";
+import Cta from "./Cta.astro";
 import phoneOrder from "../assets/screens/phone-order.png";
 import phoneStore from "../assets/screens/phone-store.png";
 import { SIGNUP_URL, WHATSAPP_URL, BRAND, type Lang } from "../site";
@@ -83,7 +85,6 @@ const copy = {
     ],
     ctaTitle: "আজই প্রথম ল্যান্ডিং পেজ চালু করুন",
     ctaLead: "অ্যাকাউন্ট খুলুন, দোকানের নাম দিন, একটি পণ্য যোগ করুন। তারপর খালি পাতায় প্রথম পেজ সাজান।",
-    ctaWhatsapp: "হোয়াটসঅ্যাপে কথা বলুন",
   },
   en: {
     title: `${BRAND.en} | Landing pages, orders and couriers for Facebook sellers`,
@@ -150,14 +151,13 @@ const copy = {
     ],
     ctaTitle: "Launch your first landing page today",
     ctaLead: "Sign up, name your shop, add a product. Then lay out your first page.",
-    ctaWhatsapp: "Chat on WhatsApp",
   },
 };
 const t = copy[lang];
 const num = (n: number) => String(n).padStart(2, "0").replace(/\d/g, (d) => (lang === "bn" ? "০১২৩৪৫৬৭৮৯"[+d] : d));
 ---
 
-<Layout title={t.title} lang={lang} alternates={{ bn: "/", en: "/en/" }} motion dark>
+<Layout title={t.title} lang={lang} alternates={{ bn: "/", en: "/en/" }}>
   <!-- Hero: dark, like the dashboard's frame -->
   <section class="relative overflow-hidden bg-frame text-frame-ink">
     <div class="spot relative">
@@ -173,7 +173,7 @@ const num = (n: number) => String(n).padStart(2, "0").replace(/\d/g, (d) => (lan
         <div class="lg:col-span-6 flex flex-col gap-3 lg:items-end" data-reveal>
           <div class="flex flex-wrap gap-3">
             <a href={SIGNUP_URL} class="btn btn-primary h-12 px-6 text-[15px]" data-magnetic>{t.signup} <Icon name="arrow" size={16} /></a>
-            <a href="#how" class="btn h-12 px-6 text-[15px] !bg-transparent !text-frame-ink !shadow-[inset_0_0_0_1px_var(--color-frame-3)] hover:!bg-frame-2" data-magnetic>{t.how}</a>
+            <a href="#how" class="btn btn-ghost-dark h-12 px-6 text-[15px]" data-magnetic>{t.how}</a>
           </div>
           <p class="text-[13px] text-frame-muted">{t.heroNote}</p>
         </div>
@@ -321,45 +321,10 @@ const num = (n: number) => String(n).padStart(2, "0").replace(/\d/g, (d) => (lan
 
   <TechStack lang={lang} />
 
-  <!-- FAQ -->
-  <section id="faq" class="py-24 sm:py-32">
-    <div class="section grid gap-10 lg:grid-cols-12">
-      <div class="lg:col-span-4">
-        <p class="kicker">{t.faqEyebrow}</p>
-        <h2 class="mt-4 text-[26px] sm:text-[32px] leading-[1.2] font-semibold tracking-[-0.02em] text-ink" data-split>{t.faqTitle}</h2>
-        <p class="mt-4 text-[15px] text-muted">{t.faqLeadA}<a href={WHATSAPP_URL} class="text-primary underline">{t.faqLeadLink}</a>{t.faqLeadB}</p>
-      </div>
-      <div class="lg:col-span-8 border-t border-rule">
-        {t.faqs.map((f) => (
-          <details class="group border-b border-rule" data-reveal>
-            <summary class="list-none [&::-webkit-details-marker]:hidden flex items-center justify-between gap-6 py-5 cursor-pointer text-[16px] font-medium text-ink">
-              {f.q}
-              <span class="shrink-0 grid place-items-center w-8 h-8 rounded-full border border-rule-strong text-muted transition-transform duration-300 group-open:rotate-45"><Icon name="close" size={14} class="rotate-45" /></span>
-            </summary>
-            <p class="pb-6 pr-14 text-[15px] text-muted leading-relaxed">{f.a}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
+  <Faq id="faq" kicker={t.faqEyebrow} title={t.faqTitle} faqs={t.faqs}>
+    <p class="mt-4 text-[15px] text-muted">{t.faqLeadA}<a href={WHATSAPP_URL} class="text-primary underline">{t.faqLeadLink}</a>{t.faqLeadB}</p>
+  </Faq>
 
-  <!-- Closing call to action, flowing into the dark footer -->
-  <section class="relative overflow-hidden bg-frame text-frame-ink pt-24 sm:pt-36">
-    <div class="spot-light absolute inset-0 pointer-events-none" style="--mx: 50%; --my: 40%" aria-hidden="true"></div>
-    <div class="section relative text-center">
-      <h2 class="display mx-auto max-w-4xl" data-split>{t.ctaTitle}</h2>
-      <p class="mt-6 mx-auto max-w-xl text-[16px] sm:text-[18px] text-frame-muted" data-reveal>{t.ctaLead}</p>
-      <div class="mt-10 flex flex-col sm:flex-row gap-3 justify-center" data-reveal>
-        <a href={SIGNUP_URL} class="btn btn-primary h-12 px-6 text-[15px]" data-magnetic>{t.signup} <Icon name="arrow" size={16} /></a>
-        <a href={WHATSAPP_URL} class="btn h-12 px-6 text-[15px] !bg-transparent !text-frame-ink !shadow-[inset_0_0_0_1px_var(--color-frame-3)] hover:!bg-frame-2" data-magnetic><Icon name="message" size={16} /> {t.ctaWhatsapp}</a>
-      </div>
-    </div>
-    <p class="relative mt-20 sm:mt-28 flex justify-center gap-[0.25em] whitespace-nowrap font-semibold leading-[1.15] tracking-[-0.04em] text-frame-2 text-[12.5vw] lg:text-[11vw] select-none pb-[2vw]" aria-hidden="true" data-wordmark>
-      {BRAND[lang].split(" ").map((w) => <span class="inline-block">{w}</span>)}
-    </p>
-  </section>
+  <Cta lang={lang} title={t.ctaTitle} lead={t.ctaLead} />
 </Layout>
 
-<script>
-  import "../scripts/motion";
-</script>

@@ -51,6 +51,8 @@ body {
   .btn-primary { color: #fff; background: linear-gradient(180deg, oklch(56% 0.15 155) 0%, oklch(46% 0.14 155) 55%, oklch(40% 0.12 155) 100%); }
   .btn-primary:hover { background: linear-gradient(180deg, oklch(59% 0.15 155) 0%, oklch(49% 0.14 155) 55%, oklch(42% 0.12 155) 100%); }
   .btn-primary:active { background: linear-gradient(180deg, oklch(40% 0.12 155) 0%, oklch(45% 0.13 155) 100%); box-shadow: var(--shadow-btn-fill-pressed); }
+  .btn-ghost-dark { background: transparent; color: var(--color-frame-ink); box-shadow: inset 0 0 0 1px var(--color-frame-3); }
+  .btn-ghost-dark:hover { background: var(--color-frame-2); }
   .btn-sm { @apply h-8 px-3 text-[13px]; }
 
   .card { @apply rounded-card border border-rule bg-paper; box-shadow: var(--shadow-card); }

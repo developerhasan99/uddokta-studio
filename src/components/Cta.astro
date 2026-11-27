@@ -1,0 +1,22 @@
+---
+// Closing call to action on a dark band that runs into the footer, with the brand name set huge underneath.
+import Icon from "./Icon.astro";
+import { SIGNUP_URL, WHATSAPP_URL, BRAND, type Lang } from "../site";
+interface Props { lang: Lang; title: string; lead: string }
+const { lang, title, lead } = Astro.props;
+const t = { bn: { signup: "ফ্রিতে শুরু করুন", whatsapp: "হোয়াটসঅ্যাপে কথা বলুন" }, en: { signup: "Start for free", whatsapp: "Chat on WhatsApp" } }[lang];
+---
+<section class="relative overflow-hidden bg-frame text-frame-ink pt-24 sm:pt-36">
+  <div class="spot-light absolute inset-0 pointer-events-none" style="--mx: 50%; --my: 40%" aria-hidden="true"></div>
+  <div class="section relative text-center">
+    <h2 class="display mx-auto max-w-4xl" data-split>{title}</h2>
+    <p class="mt-6 mx-auto max-w-xl text-[16px] sm:text-[18px] text-frame-muted" data-reveal>{lead}</p>
+    <div class="mt-10 flex flex-col sm:flex-row gap-3 justify-center" data-reveal>
+      <a href={SIGNUP_URL} class="btn btn-primary h-12 px-6 text-[15px]" data-magnetic>{t.signup} <Icon name="arrow" size={16} /></a>
+      <a href={WHATSAPP_URL} class="btn btn-ghost-dark h-12 px-6 text-[15px]" data-magnetic><Icon name="message" size={16} /> {t.whatsapp}</a>
+    </div>
+  </div>
+  <p class="relative mt-20 sm:mt-28 flex justify-center gap-[0.25em] whitespace-nowrap font-semibold leading-[1.15] tracking-[-0.04em] text-frame-2 text-[11.5vw] lg:text-[10vw] select-none pb-[2vw]" aria-hidden="true" data-wordmark>
+    {BRAND[lang].split(" ").map((w) => <span class="inline-block">{w}</span>)}
+  </p>
+</section>

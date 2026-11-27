@@ -1,32 +1,32 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/PageHero.astro";
+import Cta from "../../components/Cta.astro";
 import { getCollection } from "astro:content";
 
 const posts = await getCollection("blog");
 ---
 
 <Layout title="ব্লগ | উদ্যোক্তা কমার্স" description="অনলাইন সেলারদের জন্য বিক্রি, ডিজাইন আর ব্যবসা চালানোর লেখা।">
-  <section class="section pt-14 sm:pt-20 pb-10">
-    <p class="eyebrow">ব্লগ</p>
-    <h1 class="mt-2 text-[32px] sm:text-[44px] font-bold tracking-tight text-ink leading-tight">সেলারদের জন্য লেখা</h1>
-    <p class="section-lead">অনলাইনে বিক্রি, পেজ ডিজাইন আর ব্যবসা চালানো নিয়ে কাজের কথা।</p>
-  </section>
-  <section class="section pb-20">
-    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  <PageHero kicker="ব্লগ" title="সেলারদের জন্য লেখা" lead="অনলাইনে বিক্রি, পেজ ডিজাইন আর ব্যবসা চালানো নিয়ে কাজের কথা।" />
+  <section class="section py-20 sm:py-28">
+    <div class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
       {posts.map((post) => (
-        <a href={`/blog/${post.slug}`} class="card overflow-hidden no-underline group flex flex-col">
-          <img src={post.data.image} alt="" loading="lazy" class="aspect-[16/10] w-full object-cover bg-paper-3" />
-          <div class="p-5 flex flex-col flex-1">
-            <div class="flex items-center gap-2 text-[12px] text-muted">
-              <span class="badge badge-plain">{post.data.category}</span>
-              <span>{post.data.readTime}</span>
-            </div>
-            <h2 class="mt-3 text-[17px] font-semibold text-ink leading-snug group-hover:text-primary">{post.data.title}</h2>
-            <p class="mt-2 text-sm text-muted leading-relaxed line-clamp-3">{post.data.description}</p>
-            <p class="mt-auto pt-4 text-[12px] text-muted">{post.data.pubDate}</p>
+        <a href={`/blog/${post.slug}`} class="group flex flex-col no-underline" data-reveal>
+          <div class="overflow-hidden rounded-[16px] border border-rule bg-paper-3">
+            <img src={post.data.image} alt="" loading="lazy" class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
           </div>
+          <div class="mt-5 flex items-center gap-3 text-[13px] text-muted">
+            <span class="text-primary font-medium">{post.data.category}</span>
+            <span>·</span>
+            <span>{post.data.readTime}</span>
+          </div>
+          <h2 class="mt-2 text-[19px] font-semibold tracking-tight text-ink leading-snug group-hover:text-primary transition-colors">{post.data.title}</h2>
+          <p class="mt-2 text-[14.5px] text-muted leading-relaxed line-clamp-3">{post.data.description}</p>
+          <p class="mt-4 text-[13px] text-muted">{post.data.pubDate}</p>
         </a>
       ))}
     </div>
   </section>
+  <Cta lang="bn" title="আজই প্রথম ল্যান্ডিং পেজ চালু করুন" lead="অ্যাকাউন্ট খুলুন, দোকানের নাম দিন, একটি পণ্য যোগ করুন। তারপর খালি পাতায় প্রথম পেজ সাজান।" />
 </Layout>
