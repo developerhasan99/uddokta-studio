@@ -12,6 +12,8 @@ export type Plan = {
   name: Pair;
   tagline: Pair;
   price: number; // taka per month, 0 = free
+  // What 3, 6 and 12 months cost together (console: Plans › Longer billing periods). Left out = monthly × months.
+  periods?: { 3: number; 6: number; 12: number };
   products: number | null; // null = unlimited
   landingPages: number | null;
   team: number | null;
@@ -32,14 +34,14 @@ export const plans: Plan[] = [
     id: "starter",
     name: { bn: "স্টার্টার", en: "Starter" },
     tagline: { bn: "নিয়মিত অর্ডার আসা নতুন ব্যবসার জন্য", en: "For new businesses with regular orders" },
-    price: 499, products: 200, landingPages: 15, team: 3, storageMb: 2048,
+    price: 499, periods: { 3: 1419, 6: 2699, 12: 4999 }, products: 200, landingPages: 15, team: 3, storageMb: 2048,
     tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "adTracking"],
   },
   {
     id: "growth",
     name: { bn: "গ্রোথ", en: "Growth" },
     tagline: { bn: "টিম আর নিজের ব্র্যান্ড নিয়ে বাড়তে থাকা ব্যবসার জন্য", en: "For growing brands with a team" },
-    price: 999, products: 1000, landingPages: 50, team: 6, storageMb: 10240,
+    price: 999, periods: { 3: 2849, 6: 5399, 12: 9999 }, products: 1000, landingPages: 50, team: 6, storageMb: 10240,
     tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking"],
     popular: true,
   },
@@ -47,7 +49,7 @@ export const plans: Plan[] = [
     id: "pro",
     name: { bn: "প্রো", en: "Pro" },
     tagline: { bn: "অনেক পণ্য আর বড় টিমের জন্য", en: "For large catalogues and bigger teams" },
-    price: 1999, products: null, landingPages: null, team: 15, storageMb: 30720,
+    price: 1999, periods: { 3: 5699, 6: 10799, 12: 19999 }, products: null, landingPages: null, team: 15, storageMb: 30720,
     tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking"],
   },
 ];
@@ -81,3 +83,10 @@ export const num = (n: number, lang: Lang) => {
   return lang === "bn" ? bnDigits(s) : s;
 };
 export const storage = (mb: number, lang: Lang) => (mb >= 1024 ? `${num(mb / 1024, lang)} GB` : `${num(mb, lang)} MB`);
+
+// Billing periods on the pricing page, with the saving against paying monthly (whole percent). Yearly at about two
+// months' price off reads as "2 months free", as on the dashboard's Billing page.
+export const periods = [1, 3, 6, 12] as const;
+export type Period = (typeof periods)[number];
+export const periodTotal = (p: Plan, m: Period) => (m === 1 ? p.price : p.periods?.[m] ?? p.price * m);
+export const periodSaving = (p: Plan, m: Period) => (p.price ? Math.max(0, Math.round((1 - periodTotal(p, m) / (p.price * m)) * 100)) : 0);

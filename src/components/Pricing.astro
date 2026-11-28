@@ -7,7 +7,7 @@ import PageHero from "./PageHero.astro";
 import Faq from "./Faq.astro";
 import Cta from "./Cta.astro";
 import { SIGNUP_URL, BRAND, type Lang } from "../site";
-import { plans, tools, included, num, storage } from "../pricing";
+import { plans, tools, included, num, storage, periods, periodTotal, periodSaving } from "../pricing";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -19,7 +19,9 @@ const t = {
     description: "ফ্রিতে শুরু করুন, ব্যবসা বাড়লে প্ল্যান বাড়ান। প্রতি অর্ডারে কোনো কমিশন নেই। বিকাশ, নগদ বা ব্যাংকে মাসিক পেমেন্ট।",
     eyebrow: "দাম ও প্ল্যান",
     heroA: "ফ্রিতে শুরু করুন,", heroB: "ব্যবসা বাড়লে প্ল্যান বাড়ান।",
-    lead: "প্রতি অর্ডারে কোনো কমিশন নেই, লুকানো খরচ নেই। বিকাশ, নগদ বা ব্যাংকে মাসে মাসে পেমেন্ট করুন, যখন খুশি প্ল্যান বদলান।",
+    lead: "প্রতি অর্ডারে কোনো কমিশন নেই, লুকানো খরচ নেই। বিকাশ, নগদ বা ব্যাংকে মাসে মাসে পেমেন্ট করুন, অথবা ৩, ৬ বা ১২ মাসের জন্য একসাথে দিয়ে কম খরচে নিন।",
+    period: "পেমেন্টের মেয়াদ", periodNames: { 1: "মাসিক", 3: "৩ মাস", 6: "৬ মাস", 12: "বার্ষিক" }, save: (n: string) => `${n}% ছাড়`, twoFree: "২ মাস ফ্রি", yearlyPerks: "ফ্রি সেটআপ আর অগ্রাধিকার সাপোর্টসহ",
+    billedEvery: (total: string, m: string) => `${m} মাসে একসাথে ${total}`, payMonthly: "মাসে মাসে পেমেন্ট",
     perMonth: "/ মাস", free: "ফ্রি", forever: "সবসময় ফ্রি",
     startFree: "ফ্রিতে শুরু করুন", start: "শুরু করুন", popular: "সবচেয়ে জনপ্রিয়",
     startNote: "ফ্রিতে অ্যাকাউন্ট খুলুন, পরে ড্যাশবোর্ডের বিলিং থেকে প্ল্যান নিন।",
@@ -41,6 +43,7 @@ const t = {
     faqs: [
       { q: "প্রতি অর্ডারে কি কমিশন বা চার্জ কাটা হয়?", a: "না। যত অর্ডারই আসুক, শুধু প্ল্যানের মাসিক দাম। অর্ডারের টাকা কুরিয়ার থেকে সরাসরি আপনার কাছে যায়।" },
       { q: "পেমেন্ট না করলে কী হয়?", a: "মেয়াদ শেষে দোকান ফ্রি প্ল্যানে চলে যায়। কোনো তথ্য মুছে যায় না: পণ্য, অর্ডার, পেজ সব থাকে। ল্যান্ডিং পেজ অর্ডার নিতেই থাকে, শুধু ফ্রিতে না থাকা টুলগুলো আবার পেমেন্ট না করা পর্যন্ত বন্ধ থাকে।" },
+      { q: "৩, ৬ বা ১২ মাসের জন্য একসাথে দিলে কী পাব?", a: "কম দাম: ৩ মাসে প্রায় ৫% আর ৬ মাসে ১০% ছাড়, আর বার্ষিক প্ল্যানে প্রায় ২ মাস ফ্রি। বার্ষিক প্ল্যানে দোকান সাজিয়ে দেওয়ার ফ্রি সেটআপ আর অগ্রাধিকার সাপোর্টও পাবেন।" },
       { q: "কীভাবে পেমেন্ট করব?", a: "বিকাশ, নগদ বা ব্যাংক ট্রান্সফারে। পুরো তথ্য ড্যাশবোর্ডের সেটিংস › বিলিং-এ আছে। কার্ড লাগবে না।" },
       { q: "পরে কি প্ল্যান বদলানো যাবে?", a: "হ্যাঁ, যখন খুশি। বড় প্ল্যানে গেলে নতুন সীমা আর টুল সঙ্গে সঙ্গে চালু হয়। ছোট প্ল্যানে গেলে তথ্য থাকে, শুধু সীমার বেশি নতুন কিছু যোগ করা যায় না।" },
       { q: "ফ্রি প্ল্যান কি সত্যিই ফ্রি?", a: "হ্যাঁ, কোনো সময়সীমা নেই। ল্যান্ডিং পেজ, অর্ডার আর ভুয়া অর্ডার সুরক্ষা দিয়ে বিক্রি শুরু করুন, প্রস্তুত হলে প্ল্যান নিন।" },
@@ -53,7 +56,9 @@ const t = {
     description: "Start free, upgrade as your business grows. No commission on orders. Pay monthly by bKash, Nagad or bank.",
     eyebrow: "Pricing and plans",
     heroA: "Start free,", heroB: "upgrade as you grow.",
-    lead: "No commission on orders and no hidden costs. Pay month by month by bKash, Nagad or bank transfer, and change plan whenever you like.",
+    lead: "No commission on orders and no hidden costs. Pay month by month by bKash, Nagad or bank transfer, or pay for 3, 6 or 12 months at once and pay less.",
+    period: "Billing period", periodNames: { 1: "Monthly", 3: "3 months", 6: "6 months", 12: "Yearly" }, save: (n: string) => `Save ${n}%`, twoFree: "2 months free", yearlyPerks: "Free setup and priority support included",
+    billedEvery: (total: string, m: string) => `${total} billed every ${m} months`, payMonthly: "Pay monthly",
     perMonth: "/ month", free: "Free", forever: "Free forever",
     startFree: "Start free", start: "Get started", popular: "Most popular",
     startNote: "Open a free account, then pick a plan from Billing in your dashboard.",
@@ -75,6 +80,7 @@ const t = {
     faqs: [
       { q: "Do you take a commission or fee per order?", a: "No. However many orders you get, you pay only the plan's monthly price. Order money goes from the courier straight to you." },
       { q: "What if I don't renew?", a: "When a paid plan ends, the store moves to the Free plan. Nothing is deleted: products, orders and pages all stay. Landing pages keep taking orders; only tools outside Free pause until you pay again." },
+      { q: "What do I get for paying 3, 6 or 12 months at once?", a: "A lower price: about 5% off for 3 months, 10% for 6, and about 2 months free on a yearly plan. Yearly plans also include free setup of your store and priority support." },
       { q: "How do I pay?", a: "By bKash, Nagad or bank transfer. The details are in Settings › Billing in your dashboard. No card needed." },
       { q: "Can I change plan later?", a: "Yes, any time. Moving up turns the new limits and tools on at once. Moving down keeps your data; you just can't add more than the new limits." },
       { q: "Is the Free plan really free?", a: "Yes, with no time limit. Start selling with landing pages, orders and fake-order protection, and take a plan when you're ready." },
@@ -86,12 +92,31 @@ const t = {
 
 const price = (n: number) => (n ? `৳${num(n, lang)}` : t.free);
 const limit = (n: number | null) => (n === null ? t.unlimited : num(n, lang));
+// "Save 5%", or "2 months free" for a year at about two months off; "" when there is no saving.
+const savingText = (p: (typeof plans)[number], m: (typeof periods)[number]) => {
+  const n = periodSaving(p, m);
+  return !n ? "" : m === 12 && n >= 15 ? t.twoFree : t.save(num(n, lang));
+};
+// The period switch's labels use the Growth plan's savings (the same for every plan, give or take rounding).
+const reference = plans.find((p) => p.popular) ?? plans[plans.length - 1];
 ---
 <Layout title={t.title} description={t.description} lang={lang} alternates={{ bn: "/pricing", en: "/en/pricing" }}>
   <PageHero kicker={t.eyebrow} title={t.heroA} accent={t.heroB} lead={t.lead} class="pb-48 sm:pb-56" />
 
   <!-- Plans: pulled up over the dark band; the popular plan is the dark card -->
-  <section class="relative -mt-32 sm:-mt-40 pb-6" aria-label={t.eyebrow}>
+  <section class="relative -mt-32 sm:-mt-40 pb-6 period-switch" aria-label={t.eyebrow}>
+    <!-- Billing period: radios and CSS (global.css, .period-switch), no script. Monthly is chosen until the buyer picks. -->
+    <fieldset class="section mb-5 flex justify-center">
+      <legend class="sr-only">{t.period}</legend>
+      <div class="period-tabs">
+        {periods.map((m) => (
+          <label>
+            <input type="radio" name="period" value={m} checked={m === 1} data-period-input={m} />
+            <span>{t.periodNames[m]}{savingText(reference, m) && <small>{savingText(reference, m)}</small>}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
     <div class="section grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {plans.map((p) => {
         const dark = !!p.popular;
@@ -102,10 +127,25 @@ const limit = (n: number | null) => (n === null ? t.unlimited : num(n, lang));
               {p.popular && <span class="badge badge-ok">{t.popular}</span>}
             </div>
             <p class={`mt-1.5 text-[13.5px] leading-[1.6] min-h-[3.2em] ${dark ? "text-frame-muted" : "text-muted"}`}>{L(p.tagline)}</p>
-            <p class="mt-6 flex items-baseline gap-1.5">
-              <span class="text-[40px] font-semibold tracking-[-0.03em] leading-none">{price(p.price)}</span>
-              <span class={`text-sm ${dark ? "text-frame-muted" : "text-muted"}`}>{p.price ? t.perMonth : t.forever}</span>
-            </p>
+            {periods.map((m) => (
+              <div class="mt-6" data-period={m}>
+                <p class="flex items-baseline gap-1.5">
+                  <span class="text-[40px] font-semibold tracking-[-0.03em] leading-none">{price(Math.round(periodTotal(p, m) / m))}</span>
+                  <span class={`text-sm ${dark ? "text-frame-muted" : "text-muted"}`}>{p.price ? t.perMonth : t.forever}</span>
+                </p>
+                {p.price > 0 && (
+                  <p class={`mt-2 flex flex-wrap items-center gap-2 text-[13px] min-h-[20px] ${dark ? "text-frame-muted" : "text-muted"}`}>
+                    <span>{m === 1 ? t.payMonthly : t.billedEvery(price(periodTotal(p, m)), num(m, lang))}</span>
+                    {savingText(p, m) && <span class="badge badge-ok">{savingText(p, m)}</span>}
+                  </p>
+                )}
+                {p.price > 0 && m === 12 && (
+                  <p class={`mt-2 flex items-center gap-1.5 text-[13px] font-medium ${dark ? "text-frame-active" : "text-primary"}`}>
+                    <Icon name="check" size={14} class="shrink-0" />{t.yearlyPerks}
+                  </p>
+                )}
+              </div>
+            ))}
             <a href={SIGNUP_URL} class={`btn mt-6 w-full ${dark ? "btn-primary" : ""}`}>{p.price ? t.start : t.startFree}</a>
             <dl class={`mt-6 text-[13.5px] border-t ${dark ? "border-frame-3" : "border-rule"}`}>
               {[[t.products, limit(p.products)], [t.landingPages, limit(p.landingPages)], [t.team, limit(p.team)], [t.storage, storage(p.storageMb, lang)]].map(([k, v]) => (

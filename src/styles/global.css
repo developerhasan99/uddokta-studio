@@ -130,3 +130,19 @@ body {
 
 /* Hero ribbon: quiet but readable grey on the dark band. */
 .marquee-word { color: oklch(62% 0 0); }
+
+/* Pricing: the billing period switch (Pricing.astro). One price block per period in each card; the checked radio
+   shows its own, with no script. Monthly shows when nothing else is checked. */
+.period-tabs { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 2px; padding: 3px; border-radius: 999px; background: color-mix(in oklab, var(--color-frame-2) 85%, transparent); box-shadow: inset 0 0 0 1px var(--color-frame-3); }
+.period-tabs label { position: relative; }
+.period-tabs input { position: absolute; opacity: 0; pointer-events: none; }
+.period-tabs span { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; color: var(--color-frame-muted); font-size: 13.5px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.period-tabs small { color: var(--color-frame-active); font-size: 11.5px; font-weight: 600; }
+.period-tabs input:checked + span { background: var(--color-paper); color: var(--color-ink); }
+.period-tabs input:checked + span small { color: var(--color-primary); }
+.period-tabs input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.period-switch [data-period] { display: none; }
+.period-switch:has([data-period-input="1"]:checked) [data-period="1"],
+.period-switch:has([data-period-input="3"]:checked) [data-period="3"],
+.period-switch:has([data-period-input="6"]:checked) [data-period="6"],
+.period-switch:has([data-period-input="12"]:checked) [data-period="12"] { display: block; }
