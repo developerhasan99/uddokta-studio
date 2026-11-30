@@ -12,7 +12,7 @@ const posts = await getCollection("blog");
   <section class="section py-20 sm:py-28">
     <div class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
       {posts.map((post) => (
-        <a href={`/blog/${post.slug}`} class="group flex flex-col no-underline" data-reveal>
+        <a href={`/blog/${post.slug}/`} class="group flex flex-col no-underline" data-reveal>
           <div class="overflow-hidden rounded-[16px] border border-rule bg-paper-3">
             <img src={post.data.image} alt="" loading="lazy" class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
           </div>

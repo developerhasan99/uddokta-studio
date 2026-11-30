@@ -2,7 +2,7 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
-import { WHATSAPP_URL, BRAND, type Lang } from "../site";
+import { WHATSAPP_URL, BRAND, EMAIL, PHONE_TEL, SOCIAL, type Lang } from "../site";
 
 // `alternates` maps each language to this page's address in it; pages without a translation leave it out.
 interface Props { title: string; description?: string; lang?: Lang; alternates?: Partial<Record<Lang, string>>; image?: { src: string; width: number; height: number } }
@@ -25,6 +25,17 @@ const t = {
 const { lang = "bn", alternates = {}, image = { src: "/og.png", width: 1200, height: 630 } } = Astro.props;
 const { title, description = t[lang].description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Who runs the site, in the page's own language (search engines use it for the brand's knowledge panel).
+const org = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: BRAND[lang],
+  url: new URL(lang === "en" ? "/en/" : "/", Astro.site).href,
+  logo: new URL("/favicon.png", Astro.site).href,
+  email: EMAIL,
+  sameAs: SOCIAL,
+  contactPoint: { "@type": "ContactPoint", telephone: PHONE_TEL, contactType: "customer support", areaServed: "BD", availableLanguage: ["bn", "en"] },
+};
 ---
 <!doctype html>
 <html lang={lang}>
@@ -57,6 +68,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#0a8a55" />
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Noto+Sans+Bengali:wght@400..700&display=swap" rel="stylesheet" />

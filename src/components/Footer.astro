@@ -16,7 +16,7 @@ const t = {
   en: {
     about: "Commerce software built for online sellers in Bangladesh. Landing pages, cash-on-delivery orders, couriers and profit tracking, all in one place.",
     features: "Features", how: "How it works", pricing: "Pricing", faq: "FAQ", blog: "Blog", login: "Log in", signup: "Sign up",
-    contact: "Contact", whatsapp: "Message us on WhatsApp", phone: "+880 1724-694718",
+    contact: "Contact", whatsapp: "Message us on WhatsApp", phone: "+880 1643-286470",
     copyright: `© 2026 ${BRAND.en}. All rights reserved.`,
   },
 }[lang];
@@ -33,9 +33,9 @@ const home = lang === "en" ? "/en/" : "/";
       <ul class="space-y-2.5 text-sm">
         <li><a href={`${home}#features`} class="hover:text-frame-ink no-underline">{t.features}</a></li>
         <li><a href={`${home}#how`} class="hover:text-frame-ink no-underline">{t.how}</a></li>
-        <li><a href={lang === "en" ? "/en/pricing" : "/pricing"} class="hover:text-frame-ink no-underline">{t.pricing}</a></li>
+        <li><a href={lang === "en" ? "/en/pricing/" : "/pricing/"} class="hover:text-frame-ink no-underline">{t.pricing}</a></li>
         <li><a href={`${home}#faq`} class="hover:text-frame-ink no-underline">{t.faq}</a></li>
-        <li><a href="/blog" class="hover:text-frame-ink no-underline">{t.blog}</a></li>
+        <li><a href="/blog/" class="hover:text-frame-ink no-underline">{t.blog}</a></li>
         <li><a href={LOGIN_URL} class="hover:text-frame-ink no-underline">{t.login}</a></li>
         <li><a href={SIGNUP_URL} class="hover:text-frame-ink no-underline">{t.signup}</a></li>
       </ul>

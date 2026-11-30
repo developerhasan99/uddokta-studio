@@ -3,7 +3,14 @@
 import Icon from "./Icon.astro";
 interface Props { kicker: string; title: string; faqs: { q: string; a: string }[]; id?: string }
 const { kicker, title, faqs, id } = Astro.props;
+// The same questions as FAQPage structured data, so search results can show them.
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
 ---
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
 <section id={id} class="py-24 sm:py-32">
   <div class="section grid gap-10 lg:grid-cols-12">
     <div class="lg:col-span-4">

@@ -17,7 +17,7 @@ const { Content } = await render(entry);
 <Layout image={{ src: "/social-poster.png", width: 1731, height: 909 }} title={`${entry.data.title} | উদ্যোক্তা কমার্স`} description={entry.data.description}>
   <PageHero kicker={`${entry.data.category} · ${entry.data.pubDate} · পড়তে ${entry.data.readTime}`} title={entry.data.title} small class="pb-40 sm:pb-52">
     <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[14px] text-frame-muted" data-reveal>
-      <a href="/blog" class="inline-flex items-center gap-1.5 font-medium text-frame-muted hover:text-frame-ink no-underline"><Icon name="back" size={15} /> সব লেখা</a>
+      <a href="/blog/" class="inline-flex items-center gap-1.5 font-medium text-frame-muted hover:text-frame-ink no-underline"><Icon name="back" size={15} /> সব লেখা</a>
       <span>লিখেছেন {entry.data.author}</span>
     </div>
   </PageHero>

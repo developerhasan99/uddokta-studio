@@ -100,7 +100,7 @@ const savingText = (p: (typeof plans)[number], m: (typeof periods)[number]) => {
 // The period switch's labels use the Growth plan's savings (the same for every plan, give or take rounding).
 const reference = plans.find((p) => p.popular) ?? plans[plans.length - 1];
 ---
-<Layout title={t.title} description={t.description} lang={lang} alternates={{ bn: "/pricing", en: "/en/pricing" }}>
+<Layout title={t.title} description={t.description} lang={lang} alternates={{ bn: "/pricing/", en: "/en/pricing/" }}>
   <PageHero kicker={t.eyebrow} title={t.heroA} accent={t.heroB} lead={t.lead} class="pb-48 sm:pb-56" />
 
   <!-- Plans: pulled up over the dark band; the popular plan is the dark card -->

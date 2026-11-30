@@ -12,6 +12,7 @@ import Cta from "./Cta.astro";
 import phoneOrder from "../assets/screens/phone-order.png";
 import phoneStore from "../assets/screens/phone-store.png";
 import { SIGNUP_URL, WHATSAPP_URL, BRAND, type Lang } from "../site";
+import { plans } from "../pricing";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -22,7 +23,7 @@ const screen = (name: string) => screens[`../assets/screens/${lang}/${name}.png`
 const copy = {
   bn: {
     title: `${BRAND.bn} | ফেসবুক সেলারদের জন্য ল্যান্ডিং পেজ, অর্ডার আর কুরিয়ার`,
-    heroEyebrow: "ফেসবুক আর ক্যাশ অন ডেলিভারি সেলারদের জন্য",
+    heroEyebrow: `${BRAND.bn}: ফেসবুক আর ক্যাশ অন ডেলিভারি সেলারদের জন্য`,
     heroA: "বিজ্ঞাপনের ক্লিক থেকে", heroB: "টাকা হাতে পাওয়া পর্যন্ত।",
     heroLead: "কয়েক মিনিটে পণ্যের ল্যান্ডিং পেজ বানান, অর্ডার নিন, ভুয়া অর্ডার আটকান আর এক ক্লিকে কুরিয়ার বুক করুন। সব এক ড্যাশবোর্ডে, বাংলায়।",
     signup: "ফ্রিতে শুরু করুন", how: "কীভাবে কাজ করে",
@@ -88,7 +89,7 @@ const copy = {
   },
   en: {
     title: `${BRAND.en} | Landing pages, orders and couriers for Facebook sellers`,
-    heroEyebrow: "For Facebook and cash-on-delivery sellers",
+    heroEyebrow: `${BRAND.en}: for Facebook and cash-on-delivery sellers`,
     heroA: "From ad click", heroB: "to cash in hand.",
     heroLead: "Build a product landing page in minutes, take orders, stop fake orders and book a courier in one click. One dashboard, made for online sellers in Bangladesh.",
     signup: "Start for free", how: "How it works",
@@ -154,10 +155,23 @@ const copy = {
   },
 };
 const t = copy[lang];
+// The product as SoftwareApplication structured data, with every plan's monthly price from src/pricing.ts.
+const app = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: BRAND[lang],
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  url: new URL(lang === "en" ? "/en/" : "/", Astro.site).href,
+  description: t.heroLead,
+  inLanguage: lang,
+  offers: plans.map((p) => ({ "@type": "Offer", name: p.name[lang], price: p.price, priceCurrency: "BDT" })),
+};
 const num = (n: number) => String(n).padStart(2, "0").replace(/\d/g, (d) => (lang === "bn" ? "০১২৩৪৫৬৭৮৯"[+d] : d));
 ---
 
 <Layout title={t.title} lang={lang} alternates={{ bn: "/", en: "/en/" }}>
+  <script type="application/ld+json" set:html={JSON.stringify(app)} />
   <!-- Hero: dark, like the dashboard's frame -->
   <section class="relative overflow-hidden bg-frame text-frame-ink">
     <div class="spot relative">

@@ -6,7 +6,7 @@ export type LegalKey = "terms" | "privacy" | "refund";
 type Doc = { title: string; lead: string; sections: { h: string; body: string }[] };
 
 export const LEGAL_UPDATED = { bn: "২০ নভেম্বর ২০২৬", en: "20 November 2026" };
-export const legalPath = (key: LegalKey, lang: Lang) => (lang === "en" ? `/en/${key}` : `/${key}`);
+export const legalPath = (key: LegalKey, lang: Lang) => (lang === "en" ? `/en/${key}/` : `/${key}/`);
 export const legalNames: Record<LegalKey, Record<Lang, string>> = {
   terms: { bn: "ব্যবহারের শর্তাবলী", en: "Terms of service" },
   privacy: { bn: "গোপনীয়তা নীতি", en: "Privacy policy" },
@@ -46,11 +46,11 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "সার্ভিসে অতিরিক্ত চাপ দেওয়া, অন্যের দোকান বা অ্যাকাউন্টে ঢোকার চেষ্টা, বা আমাদের নিরাপত্তা ভাঙার চেষ্টা।",
         ]) },
         { h: "৫. প্ল্যান ও পেমেন্ট", body: ul([
-          "প্রতিটি দোকানের নিজস্ব প্ল্যান থাকে। ফ্রি প্ল্যানে কোনো টাকা লাগে না। পেইড প্ল্যানের দাম টাকায়, <a href=\"/pricing\">দাম ও প্ল্যান</a> পাতায় দেওয়া আছে।",
+          "প্রতিটি দোকানের নিজস্ব প্ল্যান থাকে। ফ্রি প্ল্যানে কোনো টাকা লাগে না। পেইড প্ল্যানের দাম টাকায়, <a href=\"/pricing/\">দাম ও প্ল্যান</a> পাতায় দেওয়া আছে।",
           "পেমেন্ট আগে দিতে হয়, বিকাশ, নগদ বা ব্যাংকে, রেফারেন্সে দোকানের ঠিকানা লিখে। আমরা পেমেন্ট মিলিয়ে হাতে প্ল্যান চালু করি। প্ল্যান চলমান থাকলে নতুন মেয়াদ আগের শেষ তারিখ থেকে যোগ হয়।",
           "মেয়াদ শেষে আবার পেমেন্ট না করলে দোকান ফ্রি প্ল্যানে চলে যায়। দোকান, পণ্য, অর্ডার আর পেজ থেকে যায়, তবে ফ্রি প্ল্যানে নেই এমন টুল বন্ধ হয় এবং সীমার বেশি নতুন কিছু যোগ করা যায় না।",
           "দাম বদলালে কমপক্ষে ৩০ দিন আগে জানাব। আগে থেকে পরিশোধ করা মেয়াদে নতুন দাম লাগবে না।",
-          "বিকাশ, নগদ বা ব্যাংক যে চার্জ কাটে, তা পেমেন্টকারীর। রিফান্ডের নিয়ম <a href=\"/refund\">রিফান্ড নীতিতে</a> আছে।",
+          "বিকাশ, নগদ বা ব্যাংক যে চার্জ কাটে, তা পেমেন্টকারীর। রিফান্ডের নিয়ম <a href=\"/refund/\">রিফান্ড নীতিতে</a> আছে।",
         ]) },
         { h: "৬. অন্যদের সেবা", body: p(
           "কুরিয়ার (যেমন স্টেডফাস্ট), Meta ও TikTok পিক্সেল, নিজের ডোমেইন, বিকাশ বা নগদের মতো সেবা আপনি নিজের অ্যাকাউন্ট দিয়ে যুক্ত করেন। সেগুলোর নিজস্ব শর্ত ও চার্জ আছে। তাদের সেবা বন্ধ থাকলে, ভুল করলে বা নিয়ম বদলালে তার দায় আমাদের নয়।",
@@ -63,7 +63,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
         ]) },
         { h: "৮. ক্রেতার তথ্য", body: p(
           "দোকানে আসা ক্রেতার তথ্য (নাম, ফোন, ঠিকানা, অর্ডার) আপনার। আমরা তা শুধু আপনার হয়ে, আপনার দোকান চালানোর জন্য রাখি ও ব্যবহার করি। অন্য কোনো সেলারকে দিই না, বিক্রি করি না, নিজেদের বিজ্ঞাপনে ব্যবহার করি না।",
-          "ক্রেতার তথ্য কেন নিচ্ছেন আর কী করবেন, তা ক্রেতাকে জানানো এবং আইন মেনে ব্যবহার করা আপনার দায়িত্ব। বিস্তারিত <a href=\"/privacy\">গোপনীয়তা নীতিতে</a>।",
+          "ক্রেতার তথ্য কেন নিচ্ছেন আর কী করবেন, তা ক্রেতাকে জানানো এবং আইন মেনে ব্যবহার করা আপনার দায়িত্ব। বিস্তারিত <a href=\"/privacy/\">গোপনীয়তা নীতিতে</a>।",
           "সাপোর্ট, নিরাপত্তা, বিলিং বা আইনি প্রয়োজনে আমাদের নির্দিষ্ট কর্মী দোকানের তথ্য দেখতে পারেন। দোকানের ডেটা এক্সপোর্টের মতো কাজ কারণসহ লগে লেখা থাকে।",
         ) },
         { h: "৯. সার্ভিস চালু থাকা", body: p(
@@ -119,11 +119,11 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Overloading the service, trying to reach other stores or accounts, or trying to break our security.",
         ]) },
         { h: "5. Plans and payment", body: ul([
-          "Each store has its own plan. The Free plan costs nothing. Paid plan prices are in taka on the <a href=\"/en/pricing\">Pricing</a> page.",
+          "Each store has its own plan. The Free plan costs nothing. Paid plan prices are in taka on the <a href=\"/en/pricing/\">Pricing</a> page.",
           "Plans are paid in advance by bKash, Nagad or bank transfer, with the store address as reference. We check the payment and turn the plan on by hand. Paying while a plan is running adds the new period after its current end date.",
           "If a paid period ends without renewal, the store moves to the Free plan. Its products, orders and pages stay, but tools the Free plan leaves out lock and you cannot add more than its limits allow.",
           "We give at least 30 days' notice of price changes. A period you have already paid for keeps its price.",
-          "Charges taken by bKash, Nagad or your bank are paid by the sender. Refunds follow our <a href=\"/en/refund\">Refund policy</a>.",
+          "Charges taken by bKash, Nagad or your bank are paid by the sender. Refunds follow our <a href=\"/en/refund/\">Refund policy</a>.",
         ]) },
         { h: "6. Other companies' services", body: p(
           "Couriers (such as Steadfast), Meta and TikTok pixels, your own domain, bKash, Nagad and similar services are connected with your own accounts and have their own terms and charges. We are not responsible for their outages, mistakes or rule changes.",
@@ -136,7 +136,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
         ]) },
         { h: "8. Buyer data", body: p(
           "Buyer details that reach your store (names, phones, addresses, orders) are yours. We keep and use them only on your behalf, to run your store. We never give them to other sellers, sell them or use them for our own advertising.",
-          "Telling buyers why you collect their details and using them lawfully is your responsibility. See our <a href=\"/en/privacy\">Privacy policy</a>.",
+          "Telling buyers why you collect their details and using them lawfully is your responsibility. See our <a href=\"/en/privacy/\">Privacy policy</a>.",
           "Named Uddokta staff may look at a store's data for support, security, billing or legal reasons. Actions such as exporting a store's data are logged with a reason.",
         ) },
         { h: "9. Availability", body: p(
