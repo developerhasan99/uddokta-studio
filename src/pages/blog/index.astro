@@ -7,7 +7,7 @@ import { getCollection } from "astro:content";
 const posts = await getCollection("blog");
 ---
 
-<Layout title="ব্লগ | উদ্যোক্তা কমার্স" description="অনলাইন সেলারদের জন্য বিক্রি, ডিজাইন আর ব্যবসা চালানোর লেখা।">
+<Layout image={{ src: "/social-poster.png", width: 1731, height: 909 }} title="ব্লগ | উদ্যোক্তা কমার্স" description="অনলাইন সেলারদের জন্য বিক্রি, ডিজাইন আর ব্যবসা চালানোর লেখা।">
   <PageHero kicker="ব্লগ" title="সেলারদের জন্য লেখা" lead="অনলাইনে বিক্রি, পেজ ডিজাইন আর ব্যবসা চালানো নিয়ে কাজের কথা।" />
   <section class="section py-20 sm:py-28">
     <div class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
