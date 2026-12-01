@@ -2,7 +2,7 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
-import { WHATSAPP_URL, BRAND, EMAIL, PHONE_TEL, SOCIAL, type Lang } from "../site";
+import { WHATSAPP_URL, BRAND, EMAIL, PHONE_TEL, SOCIAL, GA_ID, type Lang } from "../site";
 
 // `alternates` maps each language to this page's address in it; pages without a translation leave it out.
 interface Props { title: string; description?: string; lang?: Lang; alternates?: Partial<Record<Lang, string>>; image?: { src: string; width: number; height: number } }
@@ -24,6 +24,7 @@ const t = {
 };
 const { lang = "bn", alternates = {}, image = { src: "/og.png", width: 1200, height: 630 } } = Astro.props;
 const { title, description = t[lang].description } = Astro.props;
+const analytics = import.meta.env.PROD && GA_ID;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Who runs the site, in the page's own language (search engines use it for the brand's knowledge panel).
 const org = {
@@ -42,6 +43,29 @@ const org = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {analytics && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>}
+    {analytics && (
+      <script is:inline define:vars={{ id: GA_ID, lang }}>
+        // GA4. content_group splits reports by site language. Clicks on sign-up, WhatsApp and phone links are sent as
+        // events with the page section they sat in (data-cta, else the nearest id, else "header"/"floating").
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag("js", new Date());
+        gtag("config", id, { content_group: lang });
+        document.addEventListener("click", (e) => {
+          const a = e.target.closest && e.target.closest("a[href]");
+          if (!a) return;
+          const url = a.href;
+          const name = url.startsWith("https://admin.uddokta.co/signup") ? "sign_up_click"
+            : url.startsWith("https://wa.me/") ? "whatsapp_click"
+            : url.startsWith("tel:") ? "phone_click" : null;
+          if (!name) return;
+          const box = a.closest("[data-cta],[id],header");
+          const section = !box ? "floating" : box.dataset.cta || box.id || "header";
+          gtag("event", name, { section, link_url: url });
+        });
+      </script>
+    )}
     <script is:inline>
         // Hide animated elements only when motion will run; show them again if the script never starts.
         if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {

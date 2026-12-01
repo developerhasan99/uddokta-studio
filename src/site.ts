@@ -13,3 +13,7 @@ export const BRAND = { bn: "উদ্যোক্তা কমার্স", en:
 
 // Official social profiles (Organization "sameAs" in layouts/Layout.astro).
 export const SOCIAL = ["https://www.facebook.com/uddoktacommerce", "https://www.instagram.com/uddoktacommerce/"];
+
+// Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = no analytics. Loads only in production builds.
+// The dashboard (admin.uddokta.co) must use the same ID so a visit and its sign-up count as one journey.
+export const GA_ID = "G-PNHP4Z3DVH";

@@ -173,7 +173,7 @@ const num = (n: number) => String(n).padStart(2, "0").replace(/\d/g, (d) => (lan
 <Layout title={t.title} lang={lang} alternates={{ bn: "/", en: "/en/" }}>
   <script type="application/ld+json" set:html={JSON.stringify(app)} />
   <!-- Hero: dark, like the dashboard's frame -->
-  <section class="relative overflow-hidden bg-frame text-frame-ink">
+  <section class="relative overflow-hidden bg-frame text-frame-ink" data-cta="hero">
     <div class="spot relative">
     <div class="dots absolute inset-0 pointer-events-none" aria-hidden="true"></div>
     <div class="spot-light absolute inset-0 pointer-events-none" aria-hidden="true"></div>

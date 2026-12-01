@@ -104,7 +104,7 @@ const reference = plans.find((p) => p.popular) ?? plans[plans.length - 1];
   <PageHero kicker={t.eyebrow} title={t.heroA} accent={t.heroB} lead={t.lead} class="pb-48 sm:pb-56" />
 
   <!-- Plans: pulled up over the dark band; the popular plan is the dark card -->
-  <section class="relative -mt-32 sm:-mt-40 pb-6 period-switch" aria-label={t.eyebrow}>
+  <section class="relative -mt-32 sm:-mt-40 pb-6 period-switch" data-cta="plans" aria-label={t.eyebrow}>
     <!-- Billing period: radios and CSS (global.css, .period-switch), no script. Monthly is chosen until the buyer picks. -->
     <fieldset class="section mb-5 flex justify-center">
       <legend class="sr-only">{t.period}</legend>
