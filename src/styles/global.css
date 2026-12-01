@@ -141,6 +141,15 @@ body {
 .period-tabs input:checked + span { background: var(--color-paper); color: var(--color-ink); }
 .period-tabs input:checked + span small { color: var(--color-primary); }
 .period-tabs input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+/* Phones: the pill wraps badly, so a 2x2 grid of separate buttons, saving under the label. */
+@media (max-width: 639px) {
+  /* The taller grid would end right on the dark band's edge: pull it further into the band, more air before the cards. */
+  .period-switch { margin-top: -11rem; }
+  .period-switch fieldset { margin-bottom: 1.75rem; }
+  .period-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+  .period-tabs span { flex-direction: column; justify-content: center; gap: 2px; width: 100%; height: 58px; padding: 0 10px; border-radius: 14px; background: color-mix(in oklab, var(--color-frame-2) 85%, transparent); box-shadow: inset 0 0 0 1px var(--color-frame-3); font-size: 14px; }
+  .period-tabs input:checked + span { box-shadow: none; }
+}
 .period-switch [data-period] { display: none; }
 .period-switch:has([data-period-input="1"]:checked) [data-period="1"],
 .period-switch:has([data-period-input="3"]:checked) [data-period="3"],
