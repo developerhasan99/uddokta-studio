@@ -17,3 +17,7 @@ export const SOCIAL = ["https://www.facebook.com/uddoktacommerce", "https://www.
 // Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = no analytics. Loads only in production builds.
 // The dashboard (admin.uddokta.co) must use the same ID so a visit and its sign-up count as one journey.
 export const GA_ID = "G-PNHP4Z3DVH";
+
+// Meta (Facebook) Pixel for our own ads. Empty = no pixel. Loads only in production builds. The dashboard's sign-up
+// screen loads the same ID and sends CompleteRegistration when an account is made (apps/dashboard/src/meta-pixel.ts).
+export const META_PIXEL_ID = "1621306095970397";

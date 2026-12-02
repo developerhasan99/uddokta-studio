@@ -5,7 +5,7 @@ import type { Lang } from "./site";
 export type LegalKey = "terms" | "privacy" | "refund";
 type Doc = { title: string; lead: string; sections: { h: string; body: string }[] };
 
-export const LEGAL_UPDATED = { bn: "২০ নভেম্বর ২০২৬", en: "20 November 2026" };
+export const LEGAL_UPDATED = { bn: "২ ডিসেম্বর ২০২৬", en: "2 December 2026" };
 export const legalPath = (key: LegalKey, lang: Lang) => (lang === "en" ? `/en/${key}/` : `/${key}/`);
 export const legalNames: Record<LegalKey, Record<Lang, string>> = {
   terms: { bn: "ব্যবহারের শর্তাবলী", en: "Terms of service" },
@@ -204,6 +204,8 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Amazon Web Services (SES): অ্যাকাউন্ট ইমেইল পাঠানো (সিঙ্গাপুর)।",
           "Alpha SMS (sms.net.bd): যাচাই কোডের এসএমএস (বাংলাদেশ)।",
           "Google Fonts: ওয়েবসাইট ও দোকানের ফন্ট।",
+          "Google Analytics: uddokta.co ওয়েবসাইটে ভিজিট আর বাটনে ক্লিকের হিসাব।",
+          "Meta (Facebook) পিক্সেল: আমাদের নিজের বিজ্ঞাপন মাপতে, uddokta.co ওয়েবসাইটে আর ড্যাশবোর্ডের সাইন-আপ পাতায়। অ্যাকাউন্ট খোলা হলে শুধু সেই খবরটুকু যায়; আপনার নাম, ইমেইল, ফোন বা দোকানের কোনো তথ্য যায় না।",
         ]) + p(
           "দোকান নিজে যা চালু করে: কুরিয়ারে অর্ডার বুক করলে ক্রেতার নাম, ফোন, ঠিকানা আর ক্যাশ অন ডেলিভারির টাকার পরিমাণ সেই কুরিয়ারে যায়। দোকান Meta বা TikTok পিক্সেল যোগ করলে দোকানের পাতায় ক্রেতার ব্রাউজিং তথ্য সেই প্রতিষ্ঠানে যায়, দোকানের নিজের অ্যাকাউন্টে।",
           "বাংলাদেশের আইন অনুযায়ী বৈধ আদেশ পেলে কর্তৃপক্ষকে প্রয়োজনীয় তথ্য দিতে পারি।",
@@ -215,7 +217,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "ড্যাশবোর্ড: সাইন-ইন রাখার একটি কুকি।",
           "দোকান: কার্ট, ক্রেতার সাইন-ইন আর পাসওয়ার্ড দেওয়া দোকানে ঢোকার কুকি।",
           "ব্রাউজারের লোকাল স্টোরেজে ছোটখাটো পছন্দ: ভাষা, নোটিফিকেশনের শব্দ, সাম্প্রতিক রং, কপি করা সেকশন।",
-        ]) + p("আমরা নিজেরা কোনো বিজ্ঞাপন বা ট্র্যাকিং কুকি ব্যবহার করি না। uddokta.co ওয়েবসাইটে কোনো অ্যানালিটিক্স বা পিক্সেল নেই। দোকানের পাতায় পিক্সেল থাকলে তা দোকানের নিজের সিদ্ধান্ত।") },
+        ]) + p("uddokta.co ওয়েবসাইট আর ড্যাশবোর্ডের সাইন-আপ পাতা আমাদের নিজের বিজ্ঞাপন আর ভিজিট মাপতে Google Analytics আর Meta পিক্সেলের কুকি ব্যবহার করে। সাইন-ইন করার পর ড্যাশবোর্ডে এগুলো চলে না। দোকানের পাতায় পিক্সেল থাকলে তা দোকানের নিজের সিদ্ধান্ত।") },
         { h: "৮. নিরাপত্তা", body: ul([
           "সব সংযোগ HTTPS-এ। পাসওয়ার্ড, সেশন আর লিংক শুধু হ্যাশ আকারে রাখা হয়।",
           "প্রতিটি দোকানের তথ্য ডেটাবেস স্তরেই আলাদা, এক দোকান অন্য দোকানের তথ্য দেখতে পারে না। স্টাফ ভূমিকায় কেনা দাম লুকানো থাকে।",
@@ -277,6 +279,8 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Amazon Web Services (SES): account email (Singapore).",
           "Alpha SMS (sms.net.bd): verification code SMS (Bangladesh).",
           "Google Fonts: fonts on our website and stores.",
+          "Google Analytics: visits and button clicks on the uddokta.co website.",
+          "Meta (Facebook) Pixel: measuring our own ads, on the uddokta.co website and the dashboard's sign-up page. When an account is created only that event is sent; never your name, email, phone or anything about your store.",
         ]) + p(
           "What a store turns on itself: booking an order with a courier sends the buyer's name, phone, address and cash-on-delivery amount to that courier. A Meta or TikTok pixel added by a store sends buyers' browsing on that store's pages to that company, under the store's own account.",
           "We may disclose what is required when we receive a valid legal order under Bangladeshi law.",
@@ -288,7 +292,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Dashboard: one cookie that keeps you signed in.",
           "Stores: cookies for the cart, buyer sign-in and entry to password-protected stores.",
           "Small preferences in your browser's local storage: language, notification sound, recent colours, copied sections.",
-        ]) + p("We use no advertising or tracking cookies of our own, and uddokta.co has no analytics or pixels. A pixel on a store's pages is that store's choice.") },
+        ]) + p("The uddokta.co website and the dashboard's sign-up page use Google Analytics and Meta Pixel cookies to measure our own ads and visits. They do not run in the dashboard once you are signed in. A pixel on a store's pages is that store's choice.") },
         { h: "8. Security", body: ul([
           "Every connection uses HTTPS. Passwords, sessions and links are stored only as hashes.",
           "Each store's data is separated in the database itself, so one store cannot reach another's. Buying prices are hidden from staff roles.",

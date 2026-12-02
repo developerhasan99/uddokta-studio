@@ -2,7 +2,7 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
-import { WHATSAPP_URL, BRAND, EMAIL, PHONE_TEL, SOCIAL, GA_ID, type Lang } from "../site";
+import { WHATSAPP_URL, BRAND, EMAIL, PHONE_TEL, SOCIAL, GA_ID, META_PIXEL_ID, type Lang } from "../site";
 
 // `alternates` maps each language to this page's address in it; pages without a translation leave it out.
 interface Props { title: string; description?: string; lang?: Lang; alternates?: Partial<Record<Lang, string>>; image?: { src: string; width: number; height: number } }
@@ -25,6 +25,7 @@ const t = {
 const { lang = "bn", alternates = {}, image = { src: "/og.png", width: 1200, height: 630 } } = Astro.props;
 const { title, description = t[lang].description } = Astro.props;
 const analytics = import.meta.env.PROD && GA_ID;
+const pixel = import.meta.env.PROD && META_PIXEL_ID;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Who runs the site, in the page's own language (search engines use it for the brand's knowledge panel).
 const org = {
@@ -63,7 +64,17 @@ const org = {
           const box = a.closest("[data-cta],[id],header");
           const section = !box ? "floating" : box.dataset.cta || box.id || "header";
           gtag("event", name, { section, link_url: url });
+          // Meta: a sign-up click is a custom event; the real conversion (CompleteRegistration) is sent by the dashboard.
+          if (name === "sign_up_click" && window.fbq) fbq("trackCustom", "SignUpClick", { section });
         });
+      </script>
+    )}
+    {pixel && (
+      <script is:inline define:vars={{ pixelId: META_PIXEL_ID }}>
+        // Meta Pixel (our own ads): page views on every page.
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq("init", pixelId);
+        fbq("track", "PageView");
       </script>
     )}
     <script is:inline>
@@ -98,6 +109,7 @@ const org = {
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Noto+Sans+Bengali:wght@400..700&display=swap" rel="stylesheet" />
   </head>
   <body class="min-h-screen flex flex-col">
+    {pixel && <noscript><img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`} /></noscript>}
     <Header lang={lang} alternates={alternates} dark />
     <main class="flex-grow"><slot /></main>
     <Footer lang={lang} />
