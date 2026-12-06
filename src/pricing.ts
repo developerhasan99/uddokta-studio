@@ -5,7 +5,7 @@ import type { Lang } from "./site";
 type Pair = { bn: string; en: string };
 export type ToolKey =
   | "onlineStore" | "customDomain" | "courierBooking" | "discounts" | "fakeOrderProtection"
-  | "incompleteOrders" | "repeatSales" | "analytics" | "adTracking";
+  | "incompleteOrders" | "repeatSales" | "analytics" | "adTracking" | "bondhu";
 
 export type Plan = {
   id: string;
@@ -42,7 +42,7 @@ export const plans: Plan[] = [
     name: { bn: "গ্রোথ", en: "Growth" },
     tagline: { bn: "টিম আর নিজের ব্র্যান্ড নিয়ে বাড়তে থাকা ব্যবসার জন্য", en: "For growing brands with a team" },
     price: 999, periods: { 3: 2849, 6: 5399, 12: 9999 }, products: 1000, landingPages: 50, team: 6, storageMb: 10240,
-    tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking"],
+    tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking", "bondhu"],
     popular: true,
   },
   {
@@ -50,12 +50,13 @@ export const plans: Plan[] = [
     name: { bn: "প্রো", en: "Pro" },
     tagline: { bn: "অনেক পণ্য আর বড় টিমের জন্য", en: "For large catalogues and bigger teams" },
     price: 1999, periods: { 3: 5699, 6: 10799, 12: 19999 }, products: null, landingPages: null, team: 15, storageMb: 30720,
-    tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking"],
+    tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking", "bondhu"],
   },
 ];
 
 // Names match the dashboard's Billing page (storefront/src/plans.ts in the app), with a line on what each does.
 export const tools: { key: ToolKey; name: Pair; about: Pair }[] = [
+  { key: "bondhu", name: { bn: "উদ্যোক্তা বন্ধু (AI সহকারী)", en: "Uddokta Bondhu (AI helper)" }, about: { bn: "মেসেঞ্জারের চ্যাট থেকে অর্ডার ফর্ম পূরণ, পণ্যের বিবরণ ও SEO লেখা; মাসে ৩০০ বার", en: "Fills orders from Messenger chats and writes product descriptions and SEO; 300 times a month" } },
   { key: "fakeOrderProtection", name: { bn: "ভুয়া অর্ডার থেকে সুরক্ষা", en: "Fake-order protection" }, about: { bn: "সন্দেহজনক নম্বর ব্লক, একই পণ্যে বারবার অর্ডার চিহ্নিত", en: "Block suspicious numbers, flag repeat orders" } },
   { key: "incompleteOrders", name: { bn: "অসম্পূর্ণ অর্ডার", en: "Incomplete orders" }, about: { bn: "যারা ফর্ম পূরণ করেও অর্ডার দেননি, তাদের কল করুন", en: "Call buyers who filled the form but did not order" } },
   { key: "onlineStore", name: { bn: "অনলাইন স্টোর", en: "Online store" }, about: { bn: "হোম, ক্যাটাগরি, সার্চ, কার্ট আর ক্রেতার অ্যাকাউন্ট", en: "Home, collections, search, cart and buyer accounts" } },
