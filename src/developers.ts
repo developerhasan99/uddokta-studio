@@ -3,9 +3,8 @@
 // Prose is our own trusted HTML (paragraphs, lists, <code>); code samples are the same in both languages.
 import type { Lang } from "./site";
 
-// Until the API is released to every store (console › Features), the page is left out of menus and the sitemap and
-// tells search engines not to index it (the footer links it). Set true at launch.
-export const DEVELOPERS_LISTED = false;
+// false keeps the page out of the sitemap and tells search engines not to index it (for a page not launched yet).
+export const DEVELOPERS_LISTED = true;
 
 export const devPath = (lang: Lang) => (lang === "en" ? "/en/developers/" : "/developers/");
 export const BASE_URL = "https://admin.uddokta.co/api/v1";

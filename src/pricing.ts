@@ -5,7 +5,7 @@ import type { Lang } from "./site";
 type Pair = { bn: string; en: string };
 export type ToolKey =
   | "onlineStore" | "customDomain" | "courierBooking" | "discounts" | "fakeOrderProtection"
-  | "incompleteOrders" | "repeatSales" | "analytics" | "adTracking";
+  | "incompleteOrders" | "repeatSales" | "analytics" | "adTracking" | "api";
 
 export type Plan = {
   id: string;
@@ -42,7 +42,7 @@ export const plans: Plan[] = [
     name: { bn: "গ্রোথ", en: "Growth" },
     tagline: { bn: "টিম আর নিজের ব্র্যান্ড নিয়ে বাড়তে থাকা ব্যবসার জন্য", en: "For growing brands with a team" },
     price: 999, periods: { 3: 2849, 6: 5399, 12: 9999 }, products: 1000, landingPages: 50, team: 6, storageMb: 10240,
-    tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking"],
+    tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking", "api"],
     popular: true,
   },
   {
@@ -50,7 +50,7 @@ export const plans: Plan[] = [
     name: { bn: "প্রো", en: "Pro" },
     tagline: { bn: "অনেক পণ্য আর বড় টিমের জন্য", en: "For large catalogues and bigger teams" },
     price: 1999, periods: { 3: 5699, 6: 10799, 12: 19999 }, products: null, landingPages: null, team: 15, storageMb: 30720,
-    tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking"],
+    tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking", "api"],
   },
 ];
 
@@ -64,6 +64,7 @@ export const tools: { key: ToolKey; name: Pair; about: Pair }[] = [
   { key: "repeatSales", name: { bn: "রিপিট সেল", en: "Repeat sales" }, about: { bn: "আগের ক্রেতাদের আবার কেনার জন্য কল লিস্ট", en: "A call list of past buyers ready to buy again" } },
   { key: "adTracking", name: { bn: "বিজ্ঞাপন ট্র্যাকিং", en: "Ad tracking" }, about: { bn: "Meta ও TikTok পিক্সেল, অর্ডার রিপোর্টসহ", en: "Meta and TikTok pixels, reporting orders" } },
   { key: "analytics", name: { bn: "হিসাব ও লাভ", en: "Analytics and profit" }, about: { bn: "বিক্রি, ফেরত আর কেনা দাম বাদে আসল লাভ", en: "Sales, returns and real profit after buying price" } },
+  { key: "api", name: { bn: "REST API", en: "REST API" }, about: { bn: "নিজের সফটওয়্যার, শিট বা অ্যাপের সাথে পণ্য, স্টক আর অর্ডার জুড়ুন", en: "Connect products, stock and orders to your own software, sheet or app" } },
   { key: "customDomain", name: { bn: "নিজের ডোমেইন", en: "Own domain" }, about: { bn: "yourshop.com-এ আপনার স্টোর আর পেজ", en: "Your store and pages on yourshop.com" } },
 ];
 
