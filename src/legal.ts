@@ -187,7 +187,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
         { h: "৩. ক্রেতার যে তথ্য দোকানের হয়ে রাখি", body: ul([
           "অর্ডার: নাম, ফোন, ঠিকানা, পণ্য, দাম, ডেলিভারির ধরন আর নোট।",
           "অসম্পূর্ণ অর্ডার: ফোন নম্বর সঠিক হলে অর্ডার ফর্মে যা লেখা হয়েছে তা সেভ হয়, যাতে দোকান পরে যোগাযোগ করতে পারে। ৯০ দিন পর মুছে যায়।",
-          "ক্রেতার অ্যাকাউন্ট (দোকান চালু রাখলে): মোবাইল নম্বর, পাসওয়ার্ড (হ্যাশ আকারে), নাম আর ঠিকানা।",
+          "ক্রেতার অ্যাকাউন্ট (দোকান চালু রাখলে): মোবাইল নম্বর, নাম আর ঠিকানা। লগ ইন হয় নম্বরে পাঠানো এসএমএস কোড দিয়ে; কোড শুধু হ্যাশ আকারে থাকে, ১০ মিনিটে মেয়াদ শেষ, আর দোকানের মাসিক এসএমএস হিসাবের জন্য ৪০ দিন পর মুছে যায়।",
           "দোকান যে নম্বর ব্লক করে, সেই তালিকা।",
         ]) },
         { h: "৪. কেন ব্যবহার করি", body: ul([
@@ -202,7 +202,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Cloudflare: ছবি ও ফাইল রাখা (R2), ডোমেইন আর নেটওয়ার্ক।",
           "Fly.io: সেলারের নিজের ডোমেইনের সংযোগ (সিঙ্গাপুর)।",
           "Amazon Web Services (SES): অ্যাকাউন্ট ইমেইল পাঠানো (সিঙ্গাপুর)।",
-          "Alpha SMS (sms.net.bd): যাচাই কোডের এসএমএস (বাংলাদেশ)।",
+          "Alpha SMS (sms.net.bd): যাচাই কোডের এসএমএস, সেলারের আর দোকানে লগ ইন করা ক্রেতার নম্বরে (বাংলাদেশ)।",
           "Google Fonts: ওয়েবসাইট ও দোকানের ফন্ট।",
           "Google Analytics: uddokta.co ওয়েবসাইটে ভিজিট আর বাটনে ক্লিকের হিসাব।",
           "Meta (Facebook) পিক্সেল: আমাদের নিজের বিজ্ঞাপন মাপতে, uddokta.co ওয়েবসাইটে আর ড্যাশবোর্ডের সাইন-আপ পাতায়। অ্যাকাউন্ট খোলা হলে শুধু সেই খবরটুকু যায়; আপনার নাম, ইমেইল, ফোন বা দোকানের কোনো তথ্য যায় না।",
@@ -262,7 +262,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
         { h: "3. What we keep about buyers, for the store", body: ul([
           "Orders: name, phone, address, products, prices, delivery option and notes.",
           "Incomplete orders: once a valid phone number is typed, what the buyer entered on the order form is saved so the store can follow up. It is deleted after 90 days.",
-          "Buyer accounts (where the store offers them): mobile number, password (as a hash), name and address.",
+          "Buyer accounts (where the store offers them): mobile number, name and address. Buyers sign in with a code texted to their number; codes are kept only as a hash, expire in 10 minutes and are deleted after 40 days (they count the store's monthly texts).",
           "Numbers the store has blocked.",
         ]) },
         { h: "4. Why we use it", body: ul([
@@ -277,7 +277,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Cloudflare: image and file storage (R2), domains and network.",
           "Fly.io: connecting sellers' own domains (Singapore).",
           "Amazon Web Services (SES): account email (Singapore).",
-          "Alpha SMS (sms.net.bd): verification code SMS (Bangladesh).",
+          "Alpha SMS (sms.net.bd): verification code SMS, to sellers and to buyers signing in to a store (Bangladesh).",
           "Google Fonts: fonts on our website and stores.",
           "Google Analytics: visits and button clicks on the uddokta.co website.",
           "Meta (Facebook) Pixel: measuring our own ads, on the uddokta.co website and the dashboard's sign-up page. When an account is created only that event is sent; never your name, email, phone or anything about your store.",
