@@ -5,7 +5,8 @@ import "../styles/global.css";
 import { WHATSAPP_URL, BRAND, EMAIL, PHONE_TEL, SOCIAL, GA_ID, META_PIXEL_ID, type Lang } from "../site";
 
 // `alternates` maps each language to this page's address in it; pages without a translation leave it out.
-interface Props { title: string; description?: string; lang?: Lang; alternates?: Partial<Record<Lang, string>>; image?: { src: string; width: number; height: number } }
+// `noindex` keeps a page out of search results (pages not launched yet, such as the developer docs while the API is in testing).
+interface Props { title: string; description?: string; lang?: Lang; alternates?: Partial<Record<Lang, string>>; image?: { src: string; width: number; height: number }; noindex?: boolean }
 const t = {
   bn: {
     description: "উদ্যোক্তা কমার্স: ফেসবুক আর ক্যাশ অন ডেলিভারিতে বিক্রি করা সেলারদের জন্য ল্যান্ডিং পেজ, অর্ডার, ভুয়া অর্ডার সুরক্ষা, কুরিয়ার বুকিং আর লাভের হিসাব, বাংলায়।",
@@ -22,7 +23,7 @@ const t = {
     locale: "en_US",
   },
 };
-const { lang = "bn", alternates = {}, image = { src: "/og.png", width: 1200, height: 630 } } = Astro.props;
+const { lang = "bn", alternates = {}, image = { src: "/og.png", width: 1200, height: 630 }, noindex = false } = Astro.props;
 const { title, description = t[lang].description } = Astro.props;
 const analytics = import.meta.env.PROD && GA_ID;
 const pixel = import.meta.env.PROD && META_PIXEL_ID;
@@ -88,6 +89,7 @@ const org = {
     <link rel="apple-touch-icon" href="/favicon.png" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     {Object.entries(alternates).map(([l, href]) => <link rel="alternate" hreflang={l} href={new URL(href, Astro.site)} />)}

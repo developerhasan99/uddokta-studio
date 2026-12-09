@@ -1,0 +1,104 @@
+---
+// Developer docs for the REST API (content in src/developers.ts): a sticky index on wide screens, a folding one on
+// phones, then every section with its endpoints, parameters and examples. One page per language.
+import Layout from "../layouts/Layout.astro";
+import PageHero from "./PageHero.astro";
+import CodeBlock from "./DocCode.astro";
+import Params from "./DocParams.astro";
+import { BASE_URL, DEVELOPERS_LISTED, devPath, groups, page, type Code, type Endpoint } from "../developers";
+import { BRAND, WHATSAPP_URL, type Lang } from "../site";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = (v: Record<Lang, string>) => v[lang];
+const slug = (e: Endpoint) => `${e.method}-${e.path}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
+const codeBlocks = (e: Endpoint): Code[] => [
+  ...(e.request ? [{ label: t(page.request), code: e.request }] : []),
+  ...(e.response ? [{ label: t(page.response), code: e.response }] : []),
+];
+---
+<Layout
+  title={`${t(page.title)} | ${BRAND[lang]}`}
+  description={t(page.lead)}
+  lang={lang}
+  alternates={{ bn: devPath("bn"), en: devPath("en") }}
+  noindex={!DEVELOPERS_LISTED}
+>
+  <PageHero kicker={t(page.kicker)} title={t(page.title)} lead={t(page.lead)} small class="pb-16 sm:pb-20">
+    <p class="mt-8 inline-flex max-w-full items-center gap-3 rounded-control bg-frame-2 px-4 h-10 font-mono text-[13px] text-frame-ink overflow-x-auto" data-reveal>
+      <span class="text-frame-active">BASE</span><span class="whitespace-nowrap">{BASE_URL}</span>
+    </p>
+  </PageHero>
+
+  <div class="section py-12 sm:py-16 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12">
+    <details class="docs-nav-mobile lg:hidden mb-8 rounded-box border border-rule-strong">
+      <summary class="cursor-pointer px-4 h-11 flex items-center font-semibold text-[14px]">{t(page.nav)}</summary>
+      <nav class="px-4 pb-4" aria-label={t(page.nav)}>
+        {groups.map((g) => (
+          <div class="mt-3">
+            <p class="text-[12px] font-semibold text-muted">{t(g.title)}</p>
+            <ul class="mt-1">{g.sections.map((s) => <li><a class="block py-1 text-[14px] text-ink-2 no-underline hover:text-primary" href={`#${s.id}`}>{t(s.title)}</a></li>)}</ul>
+          </div>
+        ))}
+      </nav>
+    </details>
+
+    <aside class="hidden lg:block">
+      <nav class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-2" aria-label={t(page.nav)}>
+        {groups.map((g, i) => (
+          <div class={i ? "mt-6" : ""}>
+            <p class="text-[12px] font-semibold uppercase tracking-wide text-muted [:lang(bn)_&]:normal-case [:lang(bn)_&]:tracking-normal">{t(g.title)}</p>
+            <ul class="mt-2 border-l border-rule-strong">
+              {g.sections.map((s) => <li><a data-doc-link class="block -ml-px border-l-2 border-transparent py-1.5 pl-3 text-[14px] text-ink-2 no-underline hover:text-ink" href={`#${s.id}`}>{t(s.title)}</a></li>)}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </aside>
+
+    <div class="min-w-0">
+      {groups.map((g) => g.sections.map((s) => (
+        <section id={s.id} class="doc-section scroll-mt-24 border-b border-rule pb-12 mb-12 last:border-0">
+          <p class="text-[12px] font-semibold text-muted">{t(g.title)}</p>
+          <h2 class="mt-1 text-[26px] sm:text-[30px] font-bold tracking-tight text-ink">{t(s.title)}</h2>
+          {s.body && <div class="article doc-prose text-[15px]"><Fragment set:html={t(s.body)} /></div>}
+          {s.code && <div class="mt-6 grid gap-4">{s.code.map((c) => <CodeBlock code={c} copy={t(page.copy)} />)}</div>}
+
+          {s.endpoints?.map((e) => (
+            <article id={slug(e)} class="scroll-mt-24 mt-10 first:mt-8">
+              <h3 class="flex flex-wrap items-center gap-2.5 text-[17px] font-semibold text-ink">
+                <span class={`doc-method doc-method--${e.method.toLowerCase()}`}>{e.method}</span>
+                <code class="font-mono text-[15px] break-all">{e.path}</code>
+                {e.method !== "GET" && <span class="doc-tag">{t(page.writeKey)}</span>}
+              </h3>
+              <div class="article doc-prose text-[15px]"><p set:html={t(e.text)} /></div>
+              {e.query && <Params title={t(page.query)} params={e.query} lang={lang} />}
+              {e.body && <Params title={t(page.body)} params={e.body} lang={lang} />}
+              {e.notes && <div class="article doc-prose doc-note text-[14px]"><Fragment set:html={t(e.notes)} /></div>}
+              <div class="mt-5 grid gap-4 xl:grid-cols-2">{codeBlocks(e).map((c) => <CodeBlock code={c} copy={t(page.copy)} />)}</div>
+            </article>
+          ))}
+        </section>
+      )))}
+      <p class="text-[15px] text-ink-2">{t(page.help)} <a class="text-primary underline" href={WHATSAPP_URL}>WhatsApp</a></p>
+    </div>
+  </div>
+</Layout>
+
+<script define:vars={{ copied: t(page.copied), copy: t(page.copy) }}>
+  // Copy buttons, and the index marks the section being read.
+  document.addEventListener("click", async (e) => {
+    const button = e.target.closest && e.target.closest("[data-copy]");
+    if (!button) return;
+    const code = button.closest(".doc-code").querySelector("code").innerText;
+    try { await navigator.clipboard.writeText(code); button.textContent = copied; setTimeout(() => (button.textContent = copy), 1500); } catch {}
+  });
+  const links = new Map([...document.querySelectorAll("[data-doc-link]")].map((a) => [a.hash.slice(1), a]));
+  const seen = new IntersectionObserver((entries) => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      links.forEach((a) => a.removeAttribute("aria-current"));
+      links.get(entry.target.id)?.setAttribute("aria-current", "true");
+    }
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  document.querySelectorAll(".doc-section").forEach((s) => seen.observe(s));
+</script>

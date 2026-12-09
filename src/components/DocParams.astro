@@ -1,0 +1,23 @@
+---
+// Query or body parameters of an endpoint on the developer docs.
+import type { Param } from "../developers";
+import type { Lang } from "../site";
+interface Props { title: string; params: Param[]; lang: Lang }
+const { title, params, lang } = Astro.props;
+---
+<div class="mt-5">
+  <p class="text-[13px] font-semibold text-ink">{title}</p>
+  <div class="doc-table mt-2">
+    <table>
+      <tbody>
+        {params.map((p) => (
+          <tr>
+            <td class="whitespace-nowrap"><code>{p.name}</code></td>
+            <td class="whitespace-nowrap text-muted font-mono text-[12.5px]">{p.type}</td>
+            <td set:html={p.text[lang]} />
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>

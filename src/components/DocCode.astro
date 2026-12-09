@@ -1,0 +1,10 @@
+---
+// One code sample on the developer docs: a label bar with a copy button (wired in Developers.astro), then the code.
+import type { Code } from "../developers";
+interface Props { code: Code; copy: string }
+const { code, copy } = Astro.props;
+---
+<div class="doc-code min-w-0">
+  <div class="doc-code__bar"><span>{code.label}</span><button type="button" data-copy>{copy}</button></div>
+  <pre><code>{code.code}</code></pre>
+</div>

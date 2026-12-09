@@ -155,3 +155,23 @@ body {
 .period-switch:has([data-period-input="3"]:checked) [data-period="3"],
 .period-switch:has([data-period-input="6"]:checked) [data-period="6"],
 .period-switch:has([data-period-input="12"]:checked) [data-period="12"] { display: block; }
+
+/* Developer docs (components/Developers.astro): code samples, method pills, parameter tables. */
+.doc-prose > :first-child { margin-top: 1rem; }
+.doc-prose code, .doc-table code { @apply rounded-[5px] bg-paper-3 px-1.5 py-0.5 font-mono text-[0.86em] text-ink; }
+.doc-note { @apply mt-4 rounded-box bg-paper-2 px-4 py-1; }
+.doc-code { @apply overflow-hidden rounded-box bg-frame text-frame-ink; }
+.doc-code__bar { @apply flex items-center justify-between gap-3 border-b border-frame-3 px-4 h-10 text-[12.5px] text-frame-muted; }
+.doc-code__bar button { @apply rounded-control px-3 h-7 text-[12px] font-medium text-frame-ink hover:bg-frame-2; }
+.doc-code pre { @apply m-0 max-h-[32rem] overflow-auto p-4 font-mono text-[12.5px] leading-relaxed; }
+.doc-method { @apply inline-flex items-center rounded-control px-2.5 h-6 font-mono text-[11.5px] font-semibold tracking-wide; }
+.doc-method--get { @apply bg-paper-3 text-ink; }
+.doc-method--post, .doc-method--patch { @apply bg-primary text-paper; }
+.doc-tag { @apply inline-flex items-center rounded-control px-2.5 h-6 text-[11.5px] font-medium text-muted shadow-[inset_0_0_0_1px_var(--color-rule-strong)]; }
+.doc-table { @apply overflow-x-auto rounded-box border border-rule-strong; }
+.doc-table table { @apply w-full border-collapse text-[14px]; }
+.doc-table th { @apply bg-paper-2 px-3 py-2 text-left text-[12.5px] font-semibold text-ink; }
+.doc-table td { @apply border-t border-rule px-3 py-2 align-top text-ink-2; }
+.doc-table tr:first-child td { border-top: 0; }
+.doc-table thead + tbody tr:first-child td { @apply border-t border-rule; }
+[data-doc-link][aria-current] { @apply border-primary font-medium text-ink; }
