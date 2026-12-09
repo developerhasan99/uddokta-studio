@@ -56,6 +56,10 @@ export const plans: Plan[] = [
 ];
 
 // Names match the dashboard's Billing page (storefront/src/plans.ts in the app), with a line on what each does.
+// Extra buyer sign-in texts, used after a plan's monthly texts run out; they never expire. Mirrors smsPacks in the app's
+// apps/storefront/src/plans.ts by hand.
+export const smsPacks = [{ texts: 500, price: 300 }, { texts: 1000, price: 550 }, { texts: 5000, price: 2500 }];
+
 export const tools: { key: ToolKey; name: Pair; about: Pair }[] = [
   { key: "fakeOrderProtection", name: { bn: "ভুয়া অর্ডার থেকে সুরক্ষা", en: "Fake-order protection" }, about: { bn: "সন্দেহজনক নম্বর ব্লক, একই পণ্যে বারবার অর্ডার চিহ্নিত", en: "Block suspicious numbers, flag repeat orders" } },
   { key: "incompleteOrders", name: { bn: "অসম্পূর্ণ অর্ডার", en: "Incomplete orders" }, about: { bn: "যারা ফর্ম পূরণ করেও অর্ডার দেননি, তাদের কল করুন", en: "Call buyers who filled the form but did not order" } },
