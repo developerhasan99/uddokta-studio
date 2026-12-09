@@ -5,7 +5,7 @@ import type { Lang } from "./site";
 export type LegalKey = "terms" | "privacy" | "refund";
 type Doc = { title: string; lead: string; sections: { h: string; body: string }[] };
 
-export const LEGAL_UPDATED = { bn: "৬ ডিসেম্বর ২০২৬", en: "6 December 2026" };
+export const LEGAL_UPDATED = { bn: "৯ ডিসেম্বর ২০২৬", en: "9 December 2026" };
 export const legalPath = (key: LegalKey, lang: Lang) => (lang === "en" ? `/en/${key}/` : `/${key}/`);
 export const legalNames: Record<LegalKey, Record<Lang, string>> = {
   terms: { bn: "ব্যবহারের শর্তাবলী", en: "Terms of service" },
@@ -203,7 +203,6 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Fly.io: সেলারের নিজের ডোমেইনের সংযোগ (সিঙ্গাপুর)।",
           "Amazon Web Services (SES): অ্যাকাউন্ট ইমেইল পাঠানো (সিঙ্গাপুর)।",
           "Alpha SMS (sms.net.bd): যাচাই কোডের এসএমএস (বাংলাদেশ)।",
-          "Anthropic (Claude): উদ্যোক্তা বন্ধু, AI সহকারী, শুধু যখন আপনি এটি চালান: পেস্ট করা চ্যাট আর দোকানের পণ্যের নাম, অপশন ও দাম, অথবা পণ্যের নাম আর আপনার নোট। Anthropic এই তথ্য দিয়ে তাদের মডেল প্রশিক্ষণ দেয় না।",
           "Google Fonts: ওয়েবসাইট ও দোকানের ফন্ট।",
           "Google Analytics: uddokta.co ওয়েবসাইটে ভিজিট আর বাটনে ক্লিকের হিসাব।",
           "Meta (Facebook) পিক্সেল: আমাদের নিজের বিজ্ঞাপন মাপতে, uddokta.co ওয়েবসাইটে আর ড্যাশবোর্ডের সাইন-আপ পাতায়। অ্যাকাউন্ট খোলা হলে শুধু সেই খবরটুকু যায়; আপনার নাম, ইমেইল, ফোন বা দোকানের কোনো তথ্য যায় না।",
@@ -279,7 +278,6 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Fly.io: connecting sellers' own domains (Singapore).",
           "Amazon Web Services (SES): account email (Singapore).",
           "Alpha SMS (sms.net.bd): verification code SMS (Bangladesh).",
-          "Anthropic (Claude): Uddokta Bondhu, the AI helper, only when you run it: the pasted chat with your store's product names, options and prices, or a product's name and your notes. Anthropic does not train its models on this data.",
           "Google Fonts: fonts on our website and stores.",
           "Google Analytics: visits and button clicks on the uddokta.co website.",
           "Meta (Facebook) Pixel: measuring our own ads, on the uddokta.co website and the dashboard's sign-up page. When an account is created only that event is sent; never your name, email, phone or anything about your store.",
