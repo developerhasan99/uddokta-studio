@@ -4,7 +4,7 @@
 import type { Lang } from "./site";
 
 // Until the API is released to every store (console › Features), the page is left out of menus and the sitemap and
-// tells search engines not to index it; test merchants get the link directly. Set true at launch.
+// tells search engines not to index it (the footer links it). Set true at launch.
 export const DEVELOPERS_LISTED = false;
 
 export const devPath = (lang: Lang) => (lang === "en" ? "/en/developers/" : "/developers/");
