@@ -14,6 +14,7 @@ export type Plan = {
   price: number; // taka per month, 0 = free
   // What 3, 6 and 12 months cost together (console: Plans › Longer billing periods). Left out = monthly × months.
   periods?: { 3: number; 6: number; 12: number };
+  orders: number; // orders a month, a soft limit (console: Orders a month); never unlimited
   products: number | null; // null = unlimited
   landingPages: number | null;
   team: number | null;
@@ -28,21 +29,21 @@ export const plans: Plan[] = [
     id: "free",
     name: { bn: "ফ্রি", en: "Free" },
     tagline: { bn: "প্রথম পণ্য বিক্রি শুরু করতে", en: "To start selling your first product" },
-    price: 0, products: 25, landingPages: 3, team: 1, storageMb: 300, buyerSms: 0,
+    price: 0, orders: 50, products: 25, landingPages: 3, team: 1, storageMb: 300, buyerSms: 0,
     tools: ["fakeOrderProtection", "incompleteOrders"],
   },
   {
     id: "starter",
     name: { bn: "স্টার্টার", en: "Starter" },
     tagline: { bn: "নিয়মিত অর্ডার আসা নতুন ব্যবসার জন্য", en: "For new businesses with regular orders" },
-    price: 499, periods: { 3: 1419, 6: 2699, 12: 4999 }, products: 200, landingPages: 15, team: 3, storageMb: 2048, buyerSms: 50,
+    price: 499, periods: { 3: 1419, 6: 2699, 12: 4999 }, orders: 500, products: 200, landingPages: 15, team: 3, storageMb: 2048, buyerSms: 50,
     tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "adTracking"],
   },
   {
     id: "growth",
     name: { bn: "গ্রোথ", en: "Growth" },
     tagline: { bn: "টিম আর নিজের ব্র্যান্ড নিয়ে বাড়তে থাকা ব্যবসার জন্য", en: "For growing brands with a team" },
-    price: 999, periods: { 3: 2849, 6: 5399, 12: 9999 }, products: 1000, landingPages: 50, team: 6, storageMb: 10240, buyerSms: 100,
+    price: 999, periods: { 3: 2849, 6: 5399, 12: 9999 }, orders: 1500, products: 1000, landingPages: 50, team: 6, storageMb: 10240, buyerSms: 100,
     tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking", "api"],
     popular: true,
   },
@@ -50,7 +51,7 @@ export const plans: Plan[] = [
     id: "pro",
     name: { bn: "প্রো", en: "Pro" },
     tagline: { bn: "অনেক পণ্য আর বড় টিমের জন্য", en: "For large catalogues and bigger teams" },
-    price: 1999, periods: { 3: 5699, 6: 10799, 12: 19999 }, products: null, landingPages: null, team: 15, storageMb: 30720, buyerSms: 200,
+    price: 1999, periods: { 3: 5699, 6: 10799, 12: 19999 }, orders: 5000, products: null, landingPages: null, team: 15, storageMb: 30720, buyerSms: 200,
     tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking", "api"],
   },
 ];

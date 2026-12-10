@@ -25,7 +25,7 @@ const t = {
     perMonth: "/ মাস", free: "ফ্রি", forever: "সবসময় ফ্রি",
     startFree: "ফ্রিতে শুরু করুন", start: "শুরু করুন", popular: "সবচেয়ে জনপ্রিয়",
     startNote: "ফ্রিতে অ্যাকাউন্ট খুলুন, পরে ড্যাশবোর্ডের বিলিং থেকে প্ল্যান নিন।",
-    products: "পণ্য", landingPages: "ল্যান্ডিং পেজ", team: "টিমের সদস্য", storage: "মিডিয়ার জায়গা", buyerSms: "ক্রেতার লগ ইন SMS (মাসে)", unlimited: "সীমাহীন",
+    orders: "অর্ডার (মাসে)", products: "পণ্য", landingPages: "ল্যান্ডিং পেজ", team: "টিমের সদস্য", storage: "মিডিয়ার জায়গা", buyerSms: "ক্রেতার লগ ইন SMS (মাসে)", unlimited: "সীমাহীন",
     packs: "আরও SMS লাগলে:", packOf: (n: string, money: string) => `${n}টি ${money}`, stop: "।", packNote: "মাসের SMS শেষ হলে কাজে লাগে, মেয়াদ শেষ হয় না।",
     toolsIn: "যা যা আছে", allTools: "সব টুল",
     includedTitle: "প্রতিটি প্ল্যানে, ফ্রিতেও",
@@ -42,13 +42,14 @@ const t = {
     payWith: "পেমেন্ট করুন", bank: "ব্যাংক ট্রান্সফার", bkash: "বিকাশ", nagad: "নগদ",
     faqEyebrow: "প্রশ্ন ও উত্তর", faqTitle: "দাম নিয়ে সাধারণ প্রশ্ন",
     faqs: [
-      { q: "প্রতি অর্ডারে কি কমিশন বা চার্জ কাটা হয়?", a: "না। যত অর্ডারই আসুক, শুধু প্ল্যানের মাসিক দাম। অর্ডারের টাকা কুরিয়ার থেকে সরাসরি আপনার কাছে যায়।" },
-      { q: "পেমেন্ট না করলে কী হয়?", a: "মেয়াদ শেষে দোকান ফ্রি প্ল্যানে চলে যায়। কোনো তথ্য মুছে যায় না: পণ্য, অর্ডার, পেজ সব থাকে। ল্যান্ডিং পেজ অর্ডার নিতেই থাকে, শুধু ফ্রিতে না থাকা টুলগুলো আবার পেমেন্ট না করা পর্যন্ত বন্ধ থাকে।" },
+      { q: "প্রতি অর্ডারে কি কমিশন বা চার্জ কাটা হয়?", a: "না। শুধু প্ল্যানের মাসিক দাম। অর্ডারের টাকা কুরিয়ার থেকে সরাসরি আপনার কাছে যায়।" },
+      { q: "মাসের অর্ডার সীমা পার হলে কী হয়?", a: "অর্ডার আসা বন্ধ হয় না। ড্যাশবোর্ডে একটি নোটিশ দেখাবে, তখন বড় প্ল্যান নিন বা আমাদের সাথে যোগাযোগ করুন। আরও বেশি অর্ডারের জন্য আপনার দোকানের মাপে আলাদা প্ল্যান করে দিতে পারি। প্রতি মাসের ১ তারিখে গোনা আবার শুরু হয়।" },
+      { q: "পেমেন্ট না করলে কী হয়?", a: "ফ্রি দোকানের পেইড প্ল্যানের মেয়াদ শেষ হলে দোকান ফ্রি প্ল্যানে চলে যায়। কোনো তথ্য মুছে যায় না: পণ্য, অর্ডার, পেজ সব থাকে। ল্যান্ডিং পেজ অর্ডার নিতেই থাকে, শুধু ফ্রিতে না থাকা টুলগুলো আবার পেমেন্ট না করা পর্যন্ত বন্ধ থাকে। পেইড প্ল্যান নিয়ে খোলা দোকানের তথ্য আর টুল থাকে, তবে আবার পেমেন্ট না করা পর্যন্ত অর্ডার নেয় না।" },
       { q: "৩, ৬ বা ১২ মাসের জন্য একসাথে দিলে কী পাব?", a: "কম দাম: ৩ মাসে প্রায় ৫% আর ৬ মাসে ১০% ছাড়, আর বার্ষিক প্ল্যানে প্রায় ২ মাস ফ্রি। বার্ষিক প্ল্যানে দোকান সাজিয়ে দেওয়ার ফ্রি সেটআপ আর অগ্রাধিকার সাপোর্টও পাবেন।" },
       { q: "কীভাবে পেমেন্ট করব?", a: "বিকাশ, নগদ বা ব্যাংক ট্রান্সফারে। পুরো তথ্য ড্যাশবোর্ডের সেটিংস › বিলিং-এ আছে। কার্ড লাগবে না।" },
       { q: "পরে কি প্ল্যান বদলানো যাবে?", a: "হ্যাঁ, যখন খুশি। বড় প্ল্যানে গেলে নতুন সীমা আর টুল সঙ্গে সঙ্গে চালু হয়। ছোট প্ল্যানে গেলে তথ্য থাকে, শুধু সীমার বেশি নতুন কিছু যোগ করা যায় না।" },
       { q: "ফ্রি প্ল্যান কি সত্যিই ফ্রি?", a: "হ্যাঁ, কোনো সময়সীমা নেই। ল্যান্ডিং পেজ, অর্ডার আর ভুয়া অর্ডার সুরক্ষা দিয়ে বিক্রি শুরু করুন, প্রস্তুত হলে প্ল্যান নিন।" },
-      { q: "সীমা কি দোকান প্রতি না অ্যাকাউন্ট প্রতি?", a: "দোকান প্রতি। একটি অ্যাকাউন্ট দিয়ে একাধিক দোকান চালালে প্রতিটি দোকানের নিজের প্ল্যান থাকে।" },
+      { q: "সীমা কি দোকান প্রতি না অ্যাকাউন্ট প্রতি?", a: "দোকান প্রতি। প্রতিটি অ্যাকাউন্টে একটি ফ্রি দোকান খোলা যায়। এরপর নতুন দোকান খুলতে একটি পেইড প্ল্যান বেছে নিতে হয়: দোকান খুলে সাজাতে পারবেন, পেমেন্ট হলে ক্রেতারা অর্ডার করতে পারবেন।" },
     ],
     ctaTitle: "আজই ফ্রিতে বিক্রি শুরু করুন", ctaBody: "অ্যাকাউন্ট খুলতে এক মিনিট লাগে। কার্ড লাগবে না।",
   },
@@ -63,7 +64,7 @@ const t = {
     perMonth: "/ month", free: "Free", forever: "Free forever",
     startFree: "Start free", start: "Get started", popular: "Most popular",
     startNote: "Open a free account, then pick a plan from Billing in your dashboard.",
-    products: "Products", landingPages: "Landing pages", team: "Team members", storage: "Media storage", buyerSms: "Buyer sign-in texts (a month)", unlimited: "Unlimited",
+    orders: "Orders (a month)", products: "Products", landingPages: "Landing pages", team: "Team members", storage: "Media storage", buyerSms: "Buyer sign-in texts (a month)", unlimited: "Unlimited",
     packs: "Need more texts?", packOf: (n: string, money: string) => `${n} for ${money}`, stop: ".", packNote: "Used after the month's texts run out; they never expire.",
     toolsIn: "What's included", allTools: "All tools",
     includedTitle: "In every plan, Free included",
@@ -80,13 +81,14 @@ const t = {
     payWith: "Pay with", bank: "Bank transfer", bkash: "bKash", nagad: "Nagad",
     faqEyebrow: "FAQ", faqTitle: "Common questions about pricing",
     faqs: [
-      { q: "Do you take a commission or fee per order?", a: "No. However many orders you get, you pay only the plan's monthly price. Order money goes from the courier straight to you." },
-      { q: "What if I don't renew?", a: "When a paid plan ends, the store moves to the Free plan. Nothing is deleted: products, orders and pages all stay. Landing pages keep taking orders; only tools outside Free pause until you pay again." },
+      { q: "Do you take a commission or fee per order?", a: "No. You pay only the plan's monthly price. Order money goes from the courier straight to you." },
+      { q: "What happens if I pass the month's order limit?", a: "Orders keep coming in. Your dashboard shows a notice asking you to move to a bigger plan or contact us; for more orders we can make a plan sized for your store. The count starts again on the 1st of each month." },
+      { q: "What if I don't renew?", a: "When a paid plan ends on your free store, it moves to the Free plan. Nothing is deleted: products, orders and pages all stay. Landing pages keep taking orders; only tools outside Free pause until you pay again. A store opened on a paid plan keeps its data and tools but stops taking orders until you pay again." },
       { q: "What do I get for paying 3, 6 or 12 months at once?", a: "A lower price: about 5% off for 3 months, 10% for 6, and about 2 months free on a yearly plan. Yearly plans also include free setup of your store and priority support." },
       { q: "How do I pay?", a: "By bKash, Nagad or bank transfer. The details are in Settings › Billing in your dashboard. No card needed." },
       { q: "Can I change plan later?", a: "Yes, any time. Moving up turns the new limits and tools on at once. Moving down keeps your data; you just can't add more than the new limits." },
       { q: "Is the Free plan really free?", a: "Yes, with no time limit. Start selling with landing pages, orders and fake-order protection, and take a plan when you're ready." },
-      { q: "Are the limits per store or per account?", a: "Per store. If one account runs several stores, each store has its own plan." },
+      { q: "Are the limits per store or per account?", a: "Per store. Each account opens one free store. Any other store you open chooses a paid plan: you can set it up right away, and buyers can order once it is paid." },
     ],
     ctaTitle: "Start selling free today", ctaBody: "Opening an account takes a minute. No card needed.",
   },
@@ -150,7 +152,7 @@ const reference = plans.find((p) => p.popular) ?? plans[plans.length - 1];
             ))}
             <a href={SIGNUP_URL} class={`btn mt-6 w-full ${dark ? "btn-primary" : ""}`}>{p.price ? t.start : t.startFree}</a>
             <dl class={`mt-6 text-[13.5px] border-t ${dark ? "border-frame-3" : "border-rule"}`}>
-              {[[t.products, limit(p.products)], [t.landingPages, limit(p.landingPages)], [t.team, limit(p.team)], [t.storage, storage(p.storageMb, lang)], [t.buyerSms, limit(p.buyerSms)]].map(([k, v]) => (
+              {[[t.orders, limit(p.orders)], [t.products, limit(p.products)], [t.landingPages, limit(p.landingPages)], [t.team, limit(p.team)], [t.storage, storage(p.storageMb, lang)], [t.buyerSms, limit(p.buyerSms)]].map(([k, v]) => (
                 <div class={`flex justify-between gap-3 py-2.5 border-b ${dark ? "border-frame-3" : "border-rule"}`}><dt class={dark ? "text-frame-muted" : "text-muted"}>{k}</dt><dd class="font-semibold">{v}</dd></div>
               ))}
             </dl>
@@ -207,7 +209,7 @@ const reference = plans.find((p) => p.popular) ?? plans[plans.length - 1];
           </thead>
           <tbody>
             <tr><th colspan={plans.length + 1} scope="colgroup" class="text-left pt-6 pb-2 border-t border-rule"><span class="sticky left-0 inline-block px-4 sm:px-6 kicker">{t.limits}</span></th></tr>
-            {[[t.products, (p: typeof plans[number]) => limit(p.products)], [t.landingPages, (p: typeof plans[number]) => limit(p.landingPages)], [t.team, (p: typeof plans[number]) => limit(p.team)], [t.storage, (p: typeof plans[number]) => storage(p.storageMb, lang)], [t.buyerSms, (p: typeof plans[number]) => limit(p.buyerSms)]].map(([label, value]) => (
+            {[[t.orders, (p: typeof plans[number]) => limit(p.orders)], [t.products, (p: typeof plans[number]) => limit(p.products)], [t.landingPages, (p: typeof plans[number]) => limit(p.landingPages)], [t.team, (p: typeof plans[number]) => limit(p.team)], [t.storage, (p: typeof plans[number]) => storage(p.storageMb, lang)], [t.buyerSms, (p: typeof plans[number]) => limit(p.buyerSms)]].map(([label, value]) => (
               <tr class="border-t border-rule">
                 <th scope="row" class="sticky left-0 bg-paper text-left font-medium px-4 sm:px-6 py-3.5">{label as string}</th>
                 {plans.map((p) => <td class={`px-2 sm:px-4 py-3.5 text-center font-semibold tabular-nums ${p.popular ? "bg-paper-2" : ""}`}>{(value as (p: typeof plans[number]) => string)(p)}</td>)}

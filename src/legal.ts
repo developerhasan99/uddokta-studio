@@ -5,7 +5,7 @@ import type { Lang } from "./site";
 export type LegalKey = "terms" | "privacy" | "refund";
 type Doc = { title: string; lead: string; sections: { h: string; body: string }[] };
 
-export const LEGAL_UPDATED = { bn: "৯ ডিসেম্বর ২০২৬", en: "9 December 2026" };
+export const LEGAL_UPDATED = { bn: "১০ ডিসেম্বর ২০২৬", en: "10 December 2026" };
 export const legalPath = (key: LegalKey, lang: Lang) => (lang === "en" ? `/en/${key}/` : `/${key}/`);
 export const legalNames: Record<LegalKey, Record<Lang, string>> = {
   terms: { bn: "ব্যবহারের শর্তাবলী", en: "Terms of service" },
@@ -47,8 +47,9 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
         ]) },
         { h: "৫. প্ল্যান ও পেমেন্ট", body: ul([
           "প্রতিটি দোকানের নিজস্ব প্ল্যান থাকে। ফ্রি প্ল্যানে কোনো টাকা লাগে না। পেইড প্ল্যানের দাম টাকায়, <a href=\"/pricing/\">দাম ও প্ল্যান</a> পাতায় দেওয়া আছে।",
+          "প্রতিটি অ্যাকাউন্টে একটি ফ্রি দোকান খোলা যায়। এরপর খোলা প্রতিটি দোকানের জন্য একটি পেইড প্ল্যান বেছে নিতে হয়; পেমেন্ট না হওয়া পর্যন্ত (বা মেয়াদ শেষে আবার পেমেন্ট না হলে) সেই দোকান শুধু দোকানের টিমের যাচাই করা মোবাইল নম্বর থেকে পরীক্ষার অর্ডার নেয়। প্রতিটি প্ল্যানে মাসে অর্ডারের একটি সীমা আছে। সীমা পার হলেও অর্ডার আসা বন্ধ হয় না, তবে আমরা বড় প্ল্যান নিতে বলতে পারি।",
           "পেমেন্ট আগে দিতে হয়, বিকাশ, নগদ বা ব্যাংকে, রেফারেন্সে দোকানের ঠিকানা লিখে। আমরা পেমেন্ট মিলিয়ে হাতে প্ল্যান চালু করি। প্ল্যান চলমান থাকলে নতুন মেয়াদ আগের শেষ তারিখ থেকে যোগ হয়।",
-          "মেয়াদ শেষে আবার পেমেন্ট না করলে দোকান ফ্রি প্ল্যানে চলে যায়। দোকান, পণ্য, অর্ডার আর পেজ থেকে যায়, তবে ফ্রি প্ল্যানে নেই এমন টুল বন্ধ হয় এবং সীমার বেশি নতুন কিছু যোগ করা যায় না।",
+          "ফ্রি দোকানের মেয়াদ শেষে আবার পেমেন্ট না করলে দোকান ফ্রি প্ল্যানে চলে যায়। দোকান, পণ্য, অর্ডার আর পেজ থেকে যায়, তবে ফ্রি প্ল্যানে নেই এমন টুল বন্ধ হয় এবং সীমার বেশি নতুন কিছু যোগ করা যায় না।",
           "দাম বদলালে কমপক্ষে ৩০ দিন আগে জানাব। আগে থেকে পরিশোধ করা মেয়াদে নতুন দাম লাগবে না।",
           "বিকাশ, নগদ বা ব্যাংক যে চার্জ কাটে, তা পেমেন্টকারীর। রিফান্ডের নিয়ম <a href=\"/refund/\">রিফান্ড নীতিতে</a> আছে।",
         ]) },
@@ -120,8 +121,9 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
         ]) },
         { h: "5. Plans and payment", body: ul([
           "Each store has its own plan. The Free plan costs nothing. Paid plan prices are in taka on the <a href=\"/en/pricing/\">Pricing</a> page.",
+          "Each account may open one free store. Every other store it opens chooses a paid plan; until that store is paid (or after its paid period ends without renewal) it takes only test orders from its own team's verified mobile numbers. Every plan has a monthly order limit. Orders keep coming in past it, but we may ask you to move to a bigger plan.",
           "Plans are paid in advance by bKash, Nagad or bank transfer, with the store address as reference. We check the payment and turn the plan on by hand. Paying while a plan is running adds the new period after its current end date.",
-          "If a paid period ends without renewal, the store moves to the Free plan. Its products, orders and pages stay, but tools the Free plan leaves out lock and you cannot add more than its limits allow.",
+          "If a paid period on your free store ends without renewal, it moves to the Free plan. Its products, orders and pages stay, but tools the Free plan leaves out lock and you cannot add more than its limits allow.",
           "We give at least 30 days' notice of price changes. A period you have already paid for keeps its price.",
           "Charges taken by bKash, Nagad or your bank are paid by the sender. Refunds follow our <a href=\"/en/refund/\">Refund policy</a>.",
         ]) },
