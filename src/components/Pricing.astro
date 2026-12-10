@@ -6,7 +6,7 @@ import Icon from "./Icon.astro";
 import PageHero from "./PageHero.astro";
 import Faq from "./Faq.astro";
 import Cta from "./Cta.astro";
-import { SIGNUP_URL, BRAND, type Lang } from "../site";
+import { APP_URL, SIGNUP_URL, BRAND, type Lang } from "../site";
 import { plans, tools, included, num, storage, periods, periodTotal, periodSaving, smsPacks } from "../pricing";
 
 interface Props { lang: Lang }
@@ -25,6 +25,7 @@ const t = {
     perMonth: "/ মাস", free: "ফ্রি", forever: "সবসময় ফ্রি",
     startFree: "ফ্রিতে শুরু করুন", start: "শুরু করুন", popular: "সবচেয়ে জনপ্রিয়",
     startNote: "ফ্রিতে অ্যাকাউন্ট খুলুন, পরে ড্যাশবোর্ডের বিলিং থেকে প্ল্যান নিন।",
+    moreStores: "আগে থেকেই উদ্যোক্তায় বিক্রি করছেন? প্রতিটি অ্যাকাউন্টে একটি দোকান ফ্রি; আরেকটি দোকান খুলতে প্ল্যান বেছে নিন।", moreStoresLink: "নতুন দোকান খুলুন",
     orders: "অর্ডার (মাসে)", products: "পণ্য", landingPages: "ল্যান্ডিং পেজ", team: "টিমের সদস্য", storage: "মিডিয়ার জায়গা", buyerSms: "ক্রেতার লগ ইন SMS (মাসে)", unlimited: "সীমাহীন",
     packs: "আরও SMS লাগলে:", packOf: (n: string, money: string) => `${n}টি ${money}`, stop: "।", packNote: "মাসের SMS শেষ হলে কাজে লাগে, মেয়াদ শেষ হয় না।",
     toolsIn: "যা যা আছে", allTools: "সব টুল",
@@ -64,6 +65,7 @@ const t = {
     perMonth: "/ month", free: "Free", forever: "Free forever",
     startFree: "Start free", start: "Get started", popular: "Most popular",
     startNote: "Open a free account, then pick a plan from Billing in your dashboard.",
+    moreStores: "Already selling on Uddokta? Each account gets one free store; choose a plan to open another.", moreStoresLink: "Open a new store",
     orders: "Orders (a month)", products: "Products", landingPages: "Landing pages", team: "Team members", storage: "Media storage", buyerSms: "Buyer sign-in texts (a month)", unlimited: "Unlimited",
     packs: "Need more texts?", packOf: (n: string, money: string) => `${n} for ${money}`, stop: ".", packNote: "Used after the month's texts run out; they never expire.",
     toolsIn: "What's included", allTools: "All tools",
@@ -173,6 +175,7 @@ const reference = plans.find((p) => p.popular) ?? plans[plans.length - 1];
       })}
     </div>
     <p class="section mt-6 text-center text-[13px] text-muted">{t.startNote}</p>
+    <p class="section mt-2 text-center text-[13px] text-muted">{t.moreStores} <a href={`${APP_URL}/stores/new`} class="font-medium text-primary underline underline-offset-2">{t.moreStoresLink}</a></p>
   </section>
 
   <!-- In every plan -->
