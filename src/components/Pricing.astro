@@ -26,7 +26,7 @@ const t = {
     startFree: "ফ্রিতে শুরু করুন", start: "শুরু করুন", popular: "সবচেয়ে জনপ্রিয়",
     startNote: "ফ্রিতে অ্যাকাউন্ট খুলুন, পরে ড্যাশবোর্ডের বিলিং থেকে প্ল্যান নিন।",
     moreStores: "আগে থেকেই উদ্যোক্তায় বিক্রি করছেন? প্রতিটি অ্যাকাউন্টে একটি দোকান ফ্রি; আরেকটি দোকান খুলতে প্ল্যান বেছে নিন।", moreStoresLink: "নতুন দোকান খুলুন",
-    orders: "অর্ডার (মাসে)", products: "পণ্য", landingPages: "ল্যান্ডিং পেজ", team: "টিমের সদস্য", storage: "মিডিয়ার জায়গা", buyerSms: "ক্রেতার লগ ইন SMS (মাসে)", unlimited: "সীমাহীন",
+    orders: "অর্ডার (মাসে)", products: "পণ্য", landingPages: "ল্যান্ডিং পেজ", team: "টিমের সদস্য", storage: "মিডিয়ার জায়গা", buyerSms: "ক্রেতার লগ ইন SMS (মাসে)",
     packs: "আরও SMS লাগলে:", packOf: (n: string, money: string) => `${n}টি ${money}`, stop: "।", packNote: "মাসের SMS শেষ হলে কাজে লাগে, মেয়াদ শেষ হয় না।",
     toolsIn: "যা যা আছে", allTools: "সব টুল",
     includedTitle: "প্রতিটি প্ল্যানে, ফ্রিতেও",
@@ -66,7 +66,7 @@ const t = {
     startFree: "Start free", start: "Get started", popular: "Most popular",
     startNote: "Open a free account, then pick a plan from Billing in your dashboard.",
     moreStores: "Already selling on Uddokta? Each account gets one free store; choose a plan to open another.", moreStoresLink: "Open a new store",
-    orders: "Orders (a month)", products: "Products", landingPages: "Landing pages", team: "Team members", storage: "Media storage", buyerSms: "Buyer sign-in texts (a month)", unlimited: "Unlimited",
+    orders: "Orders (a month)", products: "Products", landingPages: "Landing pages", team: "Team members", storage: "Media storage", buyerSms: "Buyer sign-in texts (a month)",
     packs: "Need more texts?", packOf: (n: string, money: string) => `${n} for ${money}`, stop: ".", packNote: "Used after the month's texts run out; they never expire.",
     toolsIn: "What's included", allTools: "All tools",
     includedTitle: "In every plan, Free included",
@@ -97,7 +97,7 @@ const t = {
 }[lang];
 
 const price = (n: number) => (n ? `৳${num(n, lang)}` : t.free);
-const limit = (n: number | null) => (n === null ? t.unlimited : num(n, lang));
+const limit = (n: number) => num(n, lang);
 // "Save 5%", or "2 months free" for a year at about two months off; "" when there is no saving.
 const savingText = (p: (typeof plans)[number], m: (typeof periods)[number]) => {
   const n = periodSaving(p, m);

@@ -15,11 +15,12 @@ export type Plan = {
   // What 3, 6 and 12 months cost together (console: Plans › Longer billing periods). Left out = monthly × months.
   periods?: { 3: number; 6: number; 12: number };
   orders: number; // orders a month, a soft limit (console: Orders a month); never unlimited
-  products: number | null; // null = unlimited
-  landingPages: number | null;
-  team: number | null;
+  // Every limit is a number: no plan is unlimited (the console refuses a blank limit).
+  products: number;
+  landingPages: number;
+  team: number;
   storageMb: number;
-  buyerSms: number | null; // buyer sign-in texts a month (console: Buyer sign-in texts a month)
+  buyerSms: number; // buyer sign-in texts a month (console: Buyer sign-in texts a month)
   tools: ToolKey[];
   popular?: boolean;
 };
@@ -43,7 +44,7 @@ export const plans: Plan[] = [
     id: "growth",
     name: { bn: "গ্রোথ", en: "Growth" },
     tagline: { bn: "টিম আর নিজের ব্র্যান্ড নিয়ে বাড়তে থাকা ব্যবসার জন্য", en: "For growing brands with a team" },
-    price: 999, periods: { 3: 2849, 6: 5399, 12: 9999 }, orders: 1500, products: 1000, landingPages: 50, team: 6, storageMb: 10240, buyerSms: 100,
+    price: 999, periods: { 3: 2849, 6: 5399, 12: 9999 }, orders: 1500, products: 300, landingPages: 50, team: 6, storageMb: 10240, buyerSms: 100,
     tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking", "api"],
     popular: true,
   },
@@ -51,7 +52,7 @@ export const plans: Plan[] = [
     id: "pro",
     name: { bn: "প্রো", en: "Pro" },
     tagline: { bn: "অনেক পণ্য আর বড় টিমের জন্য", en: "For large catalogues and bigger teams" },
-    price: 1999, periods: { 3: 5699, 6: 10799, 12: 19999 }, orders: 5000, products: null, landingPages: null, team: 15, storageMb: 30720, buyerSms: 200,
+    price: 1999, periods: { 3: 5699, 6: 10799, 12: 19999 }, orders: 3000, products: 500, landingPages: 100, team: 15, storageMb: 30720, buyerSms: 200,
     tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking", "api"],
   },
 ];
