@@ -10,7 +10,6 @@ import Phone from "./Phone.astro";
 import TechStack from "./TechStack.astro";
 import Faq from "./Faq.astro";
 import Cta from "./Cta.astro";
-import phoneOrder from "../assets/screens/phone-order.png";
 import { SIGNUP_URL, WHATSAPP_URL, BRAND, type Lang } from "../site";
 import { plans } from "../pricing";
 import { demos } from "../demos";
@@ -46,18 +45,17 @@ const copy = {
     howTitle: "বিজ্ঞাপন থেকে ডেলিভারি, তিন ধাপে",
     steps: [
       { title: "পণ্য যোগ করে পেজ বানান", body: "ছবি, দাম আর ভ্যারিয়েন্ট দিয়ে পণ্য যোগ করুন, তারপর খালি পাতায় সেকশন টেনে পেজ সাজান। লিংকটি বিজ্ঞাপনে বসিয়ে দিন।", img: "builder", alt: "ল্যান্ডিং পেজ এডিটরে অর্ডার ফর্ম" },
-      { title: "অর্ডার আসুক", body: "ক্রেতা প্যাকেজ বেছে নাম, মোবাইল আর ঠিকানা দেন। দাম, ছাড় আর ডেলিভারি চার্জ সিস্টেম নিজেই হিসাব করে।", img: "phone", alt: "ফোনে ল্যান্ডিং পেজের অর্ডার ফর্ম" },
+      { title: "অর্ডার আসুক", body: "ক্রেতা প্যাকেজ বেছে নাম, মোবাইল আর ঠিকানা দেন। দাম, ছাড় আর ডেলিভারি চার্জ সিস্টেম নিজেই হিসাব করে।", img: "order-form", alt: "ল্যান্ডিং পেজের অর্ডার ফর্ম" },
       { title: "নিশ্চিত করে পাঠান", body: "ফোনে নিশ্চিত করুন, এক ক্লিকে কুরিয়ার বুক করুন। ডেলিভারি হলে আসল লাভ দেখুন।", img: "order", alt: "একটি অর্ডারের বিবরণ" },
     ],
     featuresEyebrow: "ফিচার",
     featuresTitle: "উন্নত সব টুল, ব্যবহার সহজ",
     features: [
-      { title: "যে পেজ বিল্ডার আরও দূর যায়", body: "টেনে এনে যা খুশি সাজান। পণ্যের তথ্য নিজে থেকে বসান, শর্ত দিয়ে অংশ দেখান বা লুকান, তালিকা ঘুরিয়ে দেখান। কোড লাগে না।", points: ["পণ্য আর কাস্টম ফিল্ডের তথ্য সরাসরি পেজে", "শর্ত আর লুপ, কোড ছাড়াই", "অর্ডার ফর্ম, প্যাকেজ আর অফার তৈরি, ফোন ও ডেস্কটপের আলাদা স্টাইল"], img: "builder", alt: "পেজ বিল্ডার" },
-      { title: "অ্যাড-অন নয়, পুরো অনলাইন স্টোর", body: "প্রতিটি পেজের জন্য টেমপ্লেট: হেডার, পণ্য, কালেকশন, কার্ট আর চেকআউট। নিজের ডোমেইন, ফিল্টার, সার্চ আর SEO। শুরুতে yourshop.uddokta.live।", points: ["বাংলা বা ইংরেজি দোকান", "পণ্যের ফিল্টার, সার্চ আর সাইটম্যাপ", "Meta আর TikTok পিক্সেল"], img: "store", alt: "অনলাইন স্টোরের সেটিংস" },
-      { title: "নতুন থেকে ডেলিভারি, সব অর্ডার", body: "পেজ থেকে আসা আর ফোনে নেওয়া অর্ডার একই তালিকায়। কোন অর্ডার কোন ধাপে আছে, এক নজরে।", points: ["Steadfast-এ এক ক্লিকে বুকিং", "বাতিল বা ফেরত হলে স্টক নিজেই ফিরে আসে", "সেভ করা ফিল্টার, ট্যাগ, নোট আর পরিবর্তনের হিসাব"], img: "orders", alt: "অর্ডারের তালিকা" },
-      { title: "ভুয়া অর্ডার কমান", body: "ফেরত আসা পার্সেলই সবচেয়ে বড় ক্ষতি। কে আসল ক্রেতা, তা অর্ডারের সময়েই বোঝার ব্যবস্থা।", points: ["সমস্যার নম্বর ব্লক করুন, সেখান থেকে আর অর্ডার আসবে না", "এক নম্বর থেকে ঘণ্টায় পাঁচটির বেশি অর্ডার নয়", "২৪ ঘণ্টায় একই পণ্যের দ্বিতীয় অর্ডারে আলাদা চিহ্ন"], img: "protection", alt: "ব্লক করা নম্বরের তালিকা" },
-      { title: "হারানো অর্ডার ফিরিয়ে আনুন", body: "যারা ফোন নম্বর দিয়েও অর্ডার শেষ করেননি, তারা একটি কলের তালিকায় চলে আসেন। একটি ফোনেই অনেক সময় বিক্রি হয়ে যায়।", points: ["এক চাপে ফোন বা মেসেজ", "এক ক্লিকে অর্ডার তৈরি", "তালিকা CSV ফাইলে নামিয়ে নিন"], img: "incomplete", alt: "অসম্পূর্ণ অর্ডারের তালিকা" },
-      { title: "আসল লাভ দেখুন", body: "ডেলিভারি হওয়া অর্ডার থেকে কেনা দাম বাদ দিয়ে লাভ। পাশে ফেরতের হার আর বেশি বিক্রি হওয়া পণ্য।", points: ["শুধু মালিক আর অ্যাডমিন দেখতে পান", "স্টাফের কাছে কেনা দাম লুকানো", "যেকোনো সময়ের হিসাব"], img: "analytics", alt: "লাভ-ক্ষতির হিসাব" },
+      { title: "যে পেজ বিল্ডার আরও দূর যায়", body: "টেনে এনে যা খুশি সাজান। পণ্যের তথ্য নিজে থেকে বসান, শর্ত দিয়ে অংশ দেখান বা লুকান, তালিকা ঘুরিয়ে দেখান। কোড লাগে না।" },
+      { title: "নতুন থেকে ডেলিভারি, সব অর্ডার", body: "পেজ থেকে আসা আর ফোনে নেওয়া অর্ডার একই তালিকায়। কোন অর্ডার কোন ধাপে আছে, এক নজরে।" },
+      { title: "ভুয়া অর্ডার কমান", body: "ফেরত আসা পার্সেলই সবচেয়ে বড় ক্ষতি। কে আসল ক্রেতা, তা অর্ডারের সময়েই বোঝার ব্যবস্থা।" },
+      { title: "হারানো অর্ডার ফিরিয়ে আনুন", body: "যারা ফোন নম্বর দিয়েও অর্ডার শেষ করেননি, তারা একটি কলের তালিকায় চলে আসেন। একটি ফোনেই অনেক সময় বিক্রি হয়ে যায়।" },
+      { title: "আসল লাভ দেখুন", body: "ডেলিভারি হওয়া অর্ডার থেকে কেনা দাম বাদ দিয়ে লাভ। পাশে ফেরতের হার আর বেশি বিক্রি হওয়া পণ্য।" },
     ],
     webEyebrow: "পুরো ওয়েবসাইট",
     webTitle: "অ্যাড-অন নয়, পুরো অনলাইন স্টোর",
@@ -120,17 +118,17 @@ const copy = {
     howTitle: "From ad to delivery, in three steps",
     steps: [
       { title: "Add products, build a page", body: "Add products with photos, prices and variants, then drag sections onto a blank page. Drop the link into your ads.", img: "builder", alt: "An order form in the landing page editor" },
-      { title: "Orders come in", body: "Buyers pick a package and enter their name, phone and address. Price, discount and delivery are worked out for you.", img: "phone", alt: "A landing page order form on a phone" },
+      { title: "Orders come in", body: "Buyers pick a package and enter their name, phone and address. Price, discount and delivery are worked out for you.", img: "order-form", alt: "A landing page order form" },
       { title: "Confirm and ship", body: "Confirm by phone, book the courier in one click. See your real profit once it's delivered.", img: "order", alt: "One order's details" },
     ],
     featuresEyebrow: "Features",
     featuresTitle: "Advanced tools, kept simple",
     features: [
-      { title: "A page builder that goes further", body: "Drag and design anything. Pull in product data, show or hide parts with conditions, repeat items in a loop. No code.", points: ["Product and custom-field data placed straight on the page", "Conditions and loops, no code", "Order form, packages and offers built in; separate phone and desktop styles"], img: "builder", alt: "The page builder" },
-      { title: "Every order, new to delivered", body: "Orders from your pages and orders taken by phone sit in one list. Each order shows the stage it has reached.", points: ["One-click Steadfast booking", "Stock comes back on cancellation or return", "Saved filters, tags, notes and change history"], img: "orders", alt: "The order list" },
-      { title: "Fewer fake orders", body: "Returned parcels cost the most. Spot who's a real buyer at the moment they order.", points: ["Block problem numbers from ordering again", "No more than five orders an hour per number", "Repeat orders within 24 hours get flagged"], img: "protection", alt: "The list of blocked numbers" },
-      { title: "Win back abandoned orders", body: "Everyone who entered a phone number but didn't finish lands on a call list. One call often saves the sale.", points: ["Call or message in one tap", "Turn it into an order in one click", "Download the list as CSV"], img: "incomplete", alt: "The incomplete orders list" },
-      { title: "See your real profit", body: "Profit from delivered orders, after cost price. Return rate and best sellers right next to it.", points: ["Only owners and admins can see it", "Cost prices hidden from staff", "Any date range"], img: "analytics", alt: "Profit and loss" },
+      { title: "A page builder that goes further", body: "Drag and design anything. Pull in product data, show or hide parts with conditions, repeat items in a loop. No code." },
+      { title: "Every order, new to delivered", body: "Orders from your pages and orders taken by phone sit in one list. Each order shows the stage it has reached." },
+      { title: "Fewer fake orders", body: "Returned parcels cost the most. Spot who's a real buyer at the moment they order." },
+      { title: "Win back abandoned orders", body: "Everyone who entered a phone number but didn't finish lands on a call list. One call often saves the sale." },
+      { title: "See your real profit", body: "Profit from delivered orders, after cost price. Return rate and best sellers right next to it." },
     ],
     webEyebrow: "Full websites",
     webTitle: "A full online store, not an add-on",
@@ -175,8 +173,8 @@ const copy = {
   },
 };
 const t = copy[lang];
-// Features: the dashboard's main tools lead the list (the online store has its own section), then the rest.
-const allTools = [...t.features.filter((f) => f.img !== "store"), ...t.tools];
+// Features: the dashboard's main tools lead the list, then the rest.
+const allTools = [...t.features, ...t.tools];
 // The product as SoftwareApplication structured data, with every plan's monthly price from src/pricing.ts.
 const app = {
   "@context": "https://schema.org",
@@ -267,9 +265,7 @@ const num = (n: number) => String(n).padStart(2, "0").replace(/\d/g, (d) => (lan
             <h3 class="mt-6 text-[21px] sm:text-[23px] font-semibold tracking-tight text-ink">{s.title}</h3>
             <p class="mt-2 mb-6 text-[15px] text-muted leading-relaxed">{s.body}</p>
             <div class="mt-auto"><div class="relative aspect-[4/3] overflow-hidden rounded-[16px] bg-paper border border-rule">
-              {s.img === "phone"
-                ? <Phone src={phoneOrder} alt={s.alt} class="absolute left-1/2 top-[8%] -translate-x-1/2 !w-[54%]" />
-                : <Shot src={screen(s.img)} alt={s.alt} class="!p-0 !border-0 !shadow-none !bg-transparent absolute inset-0" imgClass="!rounded-none !h-full object-cover object-left-top" sizes="(min-width: 1024px) 380px, 96vw" />}
+              <Shot src={screen(s.img)} alt={s.alt} class="!p-0 !border-0 !shadow-none !bg-transparent absolute inset-0" imgClass="!rounded-none !h-full object-cover object-top" sizes="(min-width: 1024px) 380px, 96vw" />
             </div></div>
           </li>
         ))}
