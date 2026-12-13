@@ -36,12 +36,12 @@ const copy = {
     heroAlt: "উদ্যোক্তা কমার্সের ড্যাশবোর্ড: আজকের অর্ডার, বিক্রি, ডেলিভারি আর ফেরতের হার, আগের ১৪ দিনের সাথে বিক্রির তুলনা আর অর্ডারের অবস্থা",
     marquee: ["পেজ বিল্ডার", "স্মার্ট ডিসকাউন্ট", "রিভিউ ইঞ্জিন", "কাস্টম ফিল্ড", "বিকাশ ও নগদ", "অনলাইন স্টোর", "ভুয়া অর্ডার সুরক্ষা", "Steadfast বুকিং", "লাভের হিসাব"],
     statementEyebrow: "বাংলাদেশের জন্য বানানো",
-    statement: `বেশিরভাগ বিদেশি প্ল্যাটফর্ম এদেশের বাস্তবতা বোঝে না। ${BRAND.bn} বানানো বাংলাদেশের জন্য: বাংলায়, টাকার হিসাবে, বিকাশ-নগদ আর স্থানীয় কুরিয়ার মাথায় রেখে, যাতে ক্রেতা ফোনেই কিনতে পারেন।`,
+    statement: `বিদেশি প্ল্যাটফর্ম বানানো অন্য দেশের দোকানের জন্য। ${BRAND.bn} বানানো এদেশের সেলারদের জন্য: বাংলায় চলে, টাকায় হিসাব করে, বিকাশ-নগদে অগ্রিম নেয় আর এখানকার কুরিয়ারে পার্সেল পাঠায়।`,
     bd: [
-      ["বাংলা আগে", "প্রতিটি লেখা আর বোতাম আগে বাংলায়। চাইলে ইংরেজিতেও চলে।"],
-      ["টাকায় সঠিক হিসাব", "দাম, ডেলিভারি চার্জ আর কুপন সিস্টেম নিজেই হিসাব করে।"],
-      ["ফোনেই চলে", "ড্যাশবোর্ড আর দোকান দুটোই ফোনের জন্য গোছানো।"],
-      ["তথ্য আলাদা ও সুরক্ষিত", "প্রতিটি দোকানের তথ্য আলাদা, কুরিয়ারের লগইন এনক্রিপ্ট করা।"],
+      ["বাংলা আগে", "ড্যাশবোর্ড আর দোকানের প্রতিটি লেখা বাংলায়। চাইলে ইংরেজিতে।"],
+      ["বিকাশ-নগদে অগ্রিম", "ক্রেতা অর্ডারের সময়েই অগ্রিম দেন, কুরিয়ার শুধু বাকি টাকা তোলে।"],
+      ["এখানকার কুরিয়ার", "এক ক্লিকে Steadfast বুকিং, আর পাঠানোর আগেই ক্রেতার ডেলিভারি রেকর্ড।"],
+      ["সাহায্য বাংলায়", "ভিডিও টিউটোরিয়াল, আর হোয়াটসঅ্যাপে আমাদের সাথে সরাসরি কথা।"],
     ],
     howTitle: "বিজ্ঞাপন থেকে ডেলিভারি, তিন ধাপে",
     steps: [
@@ -110,12 +110,12 @@ const copy = {
     heroAlt: "The Uddokta Commerce dashboard: today's orders, sales, deliveries and return rate, sales compared with the 14 days before, and order status",
     marquee: ["Page builder", "Smart discounts", "Review engine", "Custom fields", "bKash & Nagad", "Online store", "Fake-order protection", "Steadfast booking", "Profit tracking"],
     statementEyebrow: "Made for Bangladesh",
-    statement: `Most platforms don't understand how selling works here. ${BRAND.en} is built for Bangladesh: in Bangla, in taka, with bKash, Nagad and local couriers in mind, so buyers can order straight from their phone.`,
+    statement: `Foreign platforms are built for shops somewhere else. ${BRAND.en} is built for sellers here: it works in Bangla, counts in taka, takes advances by bKash and Nagad, and ships with local couriers.`,
     bd: [
-      ["Bangla first", "Every label and button is in Bangla first. English is there too."],
-      ["Accurate taka totals", "Prices, delivery charges and coupons are calculated for you."],
-      ["Works on your phone", "Both the dashboard and the shop are designed for phones."],
-      ["Separate, secure data", "Each shop's data is isolated; courier logins are encrypted."],
+      ["Bangla first", "Every word in the dashboard and the shop is in Bangla. English if you prefer."],
+      ["Advance by bKash and Nagad", "Buyers pay an advance as they order; the courier collects only the rest."],
+      ["Local couriers", "One-click Steadfast booking, and the buyer's delivery record before you ship."],
+      ["Help in Bangla", "Video tutorials, and a direct line to our team on WhatsApp."],
     ],
     howTitle: "From ad to delivery, in three steps",
     steps: [
@@ -238,11 +238,11 @@ const num = (n: number) => String(n).padStart(2, "0").replace(/\d/g, (d) => (lan
   </section>
 
   <!-- Statement -->
-  <section class="pt-24 pb-20 sm:pt-32 sm:pb-28">
+  <section id="bangladesh" class="pt-24 pb-20 sm:pt-32 sm:pb-28">
     <div class="section">
       <p class="kicker">{t.statementEyebrow}</p>
-      <p class="mt-8 max-w-5xl text-[26px] sm:text-[40px] lg:text-[46px] leading-[1.3] font-medium tracking-[-0.02em] text-ink" data-words>{t.statement}</p>
-      <ul class="mt-16 sm:mt-20 grid sm:grid-cols-2 lg:grid-cols-4 border-t border-rule">
+      <p class="mt-6 max-w-4xl text-[22px] sm:text-[28px] lg:text-[34px] leading-[1.4] font-medium tracking-[-0.015em] text-ink" data-words>{t.statement}</p>
+      <ul class="mt-12 sm:mt-14 grid sm:grid-cols-2 lg:grid-cols-4 border-t border-rule">
         {t.bd.map(([title, body], i) => (
           <li class="pt-6 pb-8 sm:pr-8 border-b border-rule lg:border-b-0 lg:px-6 lg:first:pl-0 lg:[&:not(:first-child)]:border-l" data-reveal>
             <span class="font-mono text-[12px] text-muted">{num(i + 1)}</span>
