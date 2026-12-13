@@ -98,10 +98,6 @@ function start() {
     gsap.to(img, { y: () => -Math.max(0, img.offsetHeight - screen.offsetHeight), ease: "none", scrollTrigger: { trigger: screen, start: "top 75%", end: "bottom 15%", scrub: 0.8, invalidateOnRefresh: true } });
   });
 
-  // The closing wordmark rises word by word (words, so Bangla letters stay joined).
-  const mark = document.querySelector<HTMLElement>("[data-wordmark]");
-  if (mark) gsap.from(mark.children, { yPercent: 70, opacity: 0, stagger: 0.08, ease: "none", scrollTrigger: { trigger: mark, start: "top bottom", end: "bottom bottom", scrub: 0.6 } });
-
   if (finePointer) document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => {
     const x = gsap.quickTo(el, "x", { duration: 0.5, ease: "power3.out" });
     const y = gsap.quickTo(el, "y", { duration: 0.5, ease: "power3.out" });

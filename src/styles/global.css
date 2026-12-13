@@ -116,8 +116,6 @@ body {
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* Hero ribbon: quiet but readable grey on the dark band. */
-/* The closing brand name: white at the top running into the brand green, so it reads as the sign-off. */
-.wordmark-word { background: linear-gradient(180deg, var(--color-frame-ink) 20%, var(--color-frame-active) 65%, oklch(45% 0.12 155 / .5) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-block: .3em; margin-block: -.3em; }
 .marquee-word { color: oklch(62% 0 0); }
 
 /* Pricing: the billing period switch (Pricing.astro). One price block per period in each card; the checked radio
