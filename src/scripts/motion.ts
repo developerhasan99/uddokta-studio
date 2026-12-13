@@ -12,16 +12,6 @@ const root = document.documentElement;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-// How it works: the sticky screen follows the step in view. State, not motion, so it always runs.
-const stack = document.querySelector<HTMLElement>("[data-stack]");
-const features = gsap.utils.toArray<HTMLElement>("[data-feature]");
-const show = (i: number) => {
-  features.forEach((f, j) => f.classList.toggle("is-active", j === i));
-  stack && [...stack.children].forEach((c, j) => c.classList.toggle("is-active", j === i));
-};
-features.forEach((f, i) => ScrollTrigger.create({ trigger: f, start: "top 60%", end: "bottom 60%", onToggle: (st) => st.isActive && show(i) }));
-show(0);
-
 if (reduced) root.classList.remove("motion");
 else start();
 

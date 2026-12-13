@@ -43,11 +43,9 @@ const copy = {
       ["ফোনেই চলে", "ড্যাশবোর্ড আর দোকান দুটোই ফোনের জন্য গোছানো।"],
       ["তথ্য আলাদা ও সুরক্ষিত", "প্রতিটি দোকানের তথ্য আলাদা, কুরিয়ারের লগইন এনক্রিপ্ট করা।"],
     ],
-    howTitle: "বিজ্ঞাপন থেকে ডেলিভারি, পাঁচ ধাপে",
+    howTitle: "বিজ্ঞাপন থেকে ডেলিভারি, তিন ধাপে",
     steps: [
-      { title: "পণ্য যোগ করুন", body: "ছবি, দাম, সাইজ-রঙের ভ্যারিয়েন্ট আর স্টক। একবার ছবি আপলোড করলে সব পেজে ব্যবহার করা যায়।", img: "products", alt: "পণ্যের তালিকা" },
-      { title: "ল্যান্ডিং পেজ বানান", body: "খালি পাতায় সেকশন টেনে সাজান, প্রকাশ করুন। লিংকটি বিজ্ঞাপনে বা সোশ্যাল মিডিয়ায় বসিয়ে দিন।", img: "builder", alt: "ল্যান্ডিং পেজ এডিটরে অর্ডার ফর্ম" },
-      { title: "অ্যাড-অন নয়, পুরো অনলাইন স্টোর", body: "প্রতিটি পেজের জন্য টেমপ্লেট: হেডার, পণ্য, কালেকশন, কার্ট আর চেকআউট। নিজের ডোমেইন, ফিল্টার, সার্চ আর SEO। শুরুতে yourshop.uddokta.live।", points: ["বাংলা বা ইংরেজি দোকান", "পণ্যের ফিল্টার, সার্চ আর সাইটম্যাপ", "Meta আর TikTok পিক্সেল"], img: "store", alt: "অনলাইন স্টোরের সেটিংস" },
+      { title: "পণ্য যোগ করে পেজ বানান", body: "ছবি, দাম আর ভ্যারিয়েন্ট দিয়ে পণ্য যোগ করুন, তারপর খালি পাতায় সেকশন টেনে পেজ সাজান। লিংকটি বিজ্ঞাপনে বসিয়ে দিন।", img: "builder", alt: "ল্যান্ডিং পেজ এডিটরে অর্ডার ফর্ম" },
       { title: "অর্ডার আসুক", body: "ক্রেতা প্যাকেজ বেছে নাম, মোবাইল আর ঠিকানা দেন। দাম, ছাড় আর ডেলিভারি চার্জ সিস্টেম নিজেই হিসাব করে।", img: "phone", alt: "ফোনে ল্যান্ডিং পেজের অর্ডার ফর্ম" },
       { title: "নিশ্চিত করে পাঠান", body: "ফোনে নিশ্চিত করুন, এক ক্লিকে কুরিয়ার বুক করুন। ডেলিভারি হলে আসল লাভ দেখুন।", img: "order", alt: "একটি অর্ডারের বিবরণ" },
     ],
@@ -119,10 +117,9 @@ const copy = {
       ["Works on your phone", "Both the dashboard and the shop are designed for phones."],
       ["Separate, secure data", "Each shop's data is isolated; courier logins are encrypted."],
     ],
-    howTitle: "From ad to delivery, in four steps",
+    howTitle: "From ad to delivery, in three steps",
     steps: [
-      { title: "Add products", body: "Photos, prices, size and colour variants, and stock. Upload a photo once and use it on every page.", img: "products", alt: "The product list" },
-      { title: "Build a landing page", body: "Drag sections onto a blank page, then publish. Drop the link into your ads or social posts.", img: "builder", alt: "An order form in the landing page editor" },
+      { title: "Add products, build a page", body: "Add products with photos, prices and variants, then drag sections onto a blank page. Drop the link into your ads.", img: "builder", alt: "An order form in the landing page editor" },
       { title: "Orders come in", body: "Buyers pick a package and enter their name, phone and address. Price, discount and delivery are worked out for you.", img: "phone", alt: "A landing page order form on a phone" },
       { title: "Confirm and ship", body: "Confirm by phone, book the courier in one click. See your real profit once it's delivered.", img: "order", alt: "One order's details" },
     ],
@@ -257,42 +254,26 @@ const num = (n: number) => String(n).padStart(2, "0").replace(/\d/g, (d) => (lan
     </div>
   </section>
 
-  <!-- How it works: the steps on the left; on wide screens one sticky screen on the right changes to the step in view
-       (src/scripts/motion.ts marks the step in view and its screen with is-active). -->
+  <!-- How it works: three cards side by side, joined by a line through their numbers -->
   <section id="how" class="bg-paper-2 border-y border-rule py-24 sm:py-32">
     <div class="section">
       <p class="kicker">{t.how}</p>
       <h2 class="display-sm mt-4 max-w-3xl text-ink" data-split>{t.howTitle}</h2>
-      <div class="mt-12 lg:mt-4 grid gap-16 lg:gap-12 lg:grid-cols-12">
-        <ol class="how-steps relative lg:col-span-5 grid gap-14 lg:gap-0">
-          {t.steps.map((s, i) => (
-            <li class={`how-step lg:min-h-[72vh] flex flex-col justify-center ${i === 0 ? "is-active" : ""}`} data-feature>
-              <div class="relative pl-14">
-                <span class="how-dot absolute left-0 top-0 grid place-items-center w-9 h-9 rounded-full font-mono text-[12px]">{num(i + 1)}</span>
-                <h3 class="text-[24px] sm:text-[30px] leading-[1.15] font-semibold tracking-[-0.025em] text-ink">{s.title}</h3>
-                <p class="mt-3 text-[16px] text-muted leading-relaxed">{s.body}</p>
-                {s.points && <ul class="mt-5 border-t border-rule">{s.points.map((p) => <li class="flex items-start gap-3 py-2.5 border-b border-rule text-[14.5px] text-ink-2"><Icon name="check" size={16} class="text-primary shrink-0 mt-1" />{p}</li>)}</ul>}
-              </div>
-              <div class="mt-8 flex justify-center lg:hidden">
-                {s.img === "phone"
-                ? <Phone src={phoneOrder} alt={s.alt} />
-                : <Shot src={screen(s.img)} alt={s.alt} class="w-full" sizes="(min-width: 1240px) 700px, 96vw" />}
-              </div>
-            </li>
-          ))}
-        </ol>
-        <div class="hidden lg:block lg:col-span-7">
-          <div class="sticky top-[14vh] h-[72vh]" data-stack>
-            {t.steps.map((s, i) => (
-              <div class={`absolute inset-0 flex items-center justify-center ${i === 0 ? "is-active" : ""}`}>
-                {s.img === "phone"
-                ? <Phone src={phoneOrder} alt={s.alt} />
-                : <Shot src={screen(s.img)} alt={s.alt} class="w-full" sizes="(min-width: 1240px) 700px, 96vw" />}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <ol class="relative mt-14 grid gap-10 lg:gap-6 lg:grid-cols-3">
+        <span class="hidden lg:block absolute left-[18px] right-[calc(33.333%-18px)] top-[18px] h-px bg-rule-strong" aria-hidden="true"></span>
+        {t.steps.map((s, i) => (
+          <li class="relative flex flex-col" data-reveal>
+            <span class="relative grid place-items-center w-9 h-9 rounded-full bg-primary text-white font-mono text-[12px] ring-[6px] ring-paper-2">{num(i + 1)}</span>
+            <h3 class="mt-6 text-[21px] sm:text-[23px] font-semibold tracking-tight text-ink">{s.title}</h3>
+            <p class="mt-2 mb-6 text-[15px] text-muted leading-relaxed">{s.body}</p>
+            <div class="mt-auto"><div class="relative aspect-[4/3] overflow-hidden rounded-[16px] bg-paper border border-rule">
+              {s.img === "phone"
+                ? <Phone src={phoneOrder} alt={s.alt} class="absolute left-1/2 top-[8%] -translate-x-1/2 !w-[54%]" />
+                : <Shot src={screen(s.img)} alt={s.alt} class="!p-0 !border-0 !shadow-none !bg-transparent absolute inset-0" imgClass="!rounded-none !h-full object-cover object-left-top" sizes="(min-width: 1024px) 380px, 96vw" />}
+            </div></div>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
