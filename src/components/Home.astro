@@ -1,6 +1,7 @@
 ---
 // The landing page. src/pages/index.astro renders it in Bangla, src/pages/en/index.astro in English.
-// Screenshots are real captures of the dashboard's demo store (src/assets/screens/<lang>/), the phones show its storefront.
+// Screenshots are real captures of the dashboard's demo store (src/assets/screens/<lang>/); the landing page phones show
+// the live demos on demo.uddokta.live (src/demos.ts, captures in src/assets/demos/).
 // Motion lives in src/scripts/motion.ts; every animated element is plain content without it.
 import Layout from "../layouts/Layout.astro";
 import Icon from "./Icon.astro";
@@ -10,11 +11,9 @@ import TechStack from "./TechStack.astro";
 import Faq from "./Faq.astro";
 import Cta from "./Cta.astro";
 import phoneOrder from "../assets/screens/phone-order.png";
-import phoneStore from "../assets/screens/phone-store.png";
 import { SIGNUP_URL, WHATSAPP_URL, BRAND, type Lang } from "../site";
 import { plans } from "../pricing";
 import { demos } from "../demos";
-import { Image } from "astro:assets";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -59,11 +58,11 @@ const copy = {
       { title: "হারানো অর্ডার ফিরিয়ে আনুন", body: "যারা ফোন নম্বর দিয়েও অর্ডার শেষ করেননি, তারা একটি কলের তালিকায় চলে আসেন। একটি ফোনেই অনেক সময় বিক্রি হয়ে যায়।", points: ["এক চাপে ফোন বা মেসেজ", "এক ক্লিকে অর্ডার তৈরি", "তালিকা CSV ফাইলে নামিয়ে নিন"], img: "incomplete", alt: "অসম্পূর্ণ অর্ডারের তালিকা" },
       { title: "আসল লাভ দেখুন", body: "ডেলিভারি হওয়া অর্ডার থেকে কেনা দাম বাদ দিয়ে লাভ। পাশে ফেরতের হার আর বেশি বিক্রি হওয়া পণ্য।", points: ["শুধু মালিক আর অ্যাডমিন দেখতে পান", "স্টাফের কাছে কেনা দাম লুকানো", "যেকোনো সময়ের হিসাব"], img: "analytics", alt: "লাভ-ক্ষতির হিসাব" },
     ],
-    phoneEyebrow: "ফোনের জন্য আগে",
-    phoneTitle: "ফোনে দ্রুত খোলে, সেখানেই অর্ডার নেয়",
-    phoneLead: "বেশিরভাগ ক্রেতা আসেন ফোনে। তাই প্রতিটি পেজ আর পুরো দোকান আগে ফোনের পর্দার জন্য বানানো।",
-    phoneStoreAlt: "ফোনে খেজুর গুড়ের একটি ল্যান্ডিং পেজ",
-    demosTitle: "লাইভ ডেমো, খুলে দেখুন", live: "লাইভ দেখুন",
+    phoneEyebrow: "ল্যান্ডিং পেজ",
+    phoneTitle: "এক পেজেই পণ্যের গল্প, অফার আর অর্ডার ফর্ম",
+    phoneLead: "বিজ্ঞাপন থেকে আসা ক্রেতা ফোনেই পুরো পেজ পড়েন, প্যাকেজ বেছে নেন আর অর্ডার দেন। নিচের পাঁচটি পেজ আসল, খুলে দেখুন।",
+    phoneStoreAlt: "ল্যান্ডিং পেজ, ফোনে",
+    live: "লাইভ দেখুন",
     moreEyebrow: "আরও যা আছে",
     moreTitle: "আর যা যা আছে",
     tools: [
@@ -130,11 +129,11 @@ const copy = {
       { title: "Win back abandoned orders", body: "Everyone who entered a phone number but didn't finish lands on a call list. One call often saves the sale.", points: ["Call or message in one tap", "Turn it into an order in one click", "Download the list as CSV"], img: "incomplete", alt: "The incomplete orders list" },
       { title: "See your real profit", body: "Profit from delivered orders, after cost price. Return rate and best sellers right next to it.", points: ["Only owners and admins can see it", "Cost prices hidden from staff", "Any date range"], img: "analytics", alt: "Profit and loss" },
     ],
-    phoneEyebrow: "Phone first",
-    phoneTitle: "Opens fast on a phone and takes the order on the same page",
-    phoneLead: "Most buyers arrive on a phone. So every page and the whole shop are designed for that screen first.",
-    phoneStoreAlt: "A date-palm jaggery landing page on a phone",
-    demosTitle: "Live demos, open them", live: "Open live",
+    phoneEyebrow: "Landing pages",
+    phoneTitle: "The product story, the offer and the order form on one page",
+    phoneLead: "Buyers from your ads read the whole page on their phone, pick a package and order. These five pages are real, open them.",
+    phoneStoreAlt: "a landing page on a phone",
+    live: "Open live",
     moreEyebrow: "And more",
     moreTitle: "And the rest of the toolkit",
     tools: [
@@ -310,38 +309,28 @@ const num = (n: number) => String(n).padStart(2, "0").replace(/\d/g, (d) => (lan
     </div>
   </section>
 
-  <!-- Phones: the real storefront -->
-  <section class="relative overflow-hidden bg-frame text-frame-ink py-24 sm:py-32">
+  <!-- Landing pages: the live demos on phones, each one opens live (src/demos.ts) -->
+  <section id="landing-demos" class="relative overflow-hidden bg-frame text-frame-ink py-24 sm:py-32">
     <div class="dots absolute inset-0 pointer-events-none opacity-60" aria-hidden="true"></div>
-    <div class="section relative grid gap-16 lg:grid-cols-12 items-center">
-      <div class="lg:col-span-5">
+    <div class="section relative grid gap-6 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
         <p class="kicker !text-frame-muted">{t.phoneEyebrow}</p>
         <h2 class="display-sm mt-4" data-split>{t.phoneTitle}</h2>
-        <p class="mt-6 text-[16px] sm:text-[17px] text-frame-muted leading-relaxed max-w-md" data-reveal>{t.phoneLead}</p>
       </div>
-      <div class="lg:col-span-7 flex justify-center gap-6 sm:gap-10">
-        <div data-parallax="6"><Phone src={phoneStore} alt={t.phoneStoreAlt} scroll /></div>
-        <div class="hidden sm:block mt-24" data-parallax="-6"><Phone src={phoneOrder} alt={t.steps[2].alt} /></div>
-      </div>
+      <p class="lg:col-span-5 text-[16px] sm:text-[17px] text-frame-muted leading-relaxed" data-reveal>{t.phoneLead}</p>
     </div>
-    <!-- Live demos on demo.uddokta.live (src/demos.ts): swipe on phones, one row on wide screens -->
-    <div class="section relative mt-20">
-      <p class="kicker !text-frame-muted">{t.demosTitle}</p>
-      <ul class="mt-6 -mx-4 px-4 flex gap-4 overflow-x-auto snap-x pb-2 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 lg:grid-cols-6 sm:overflow-visible">
-        {demos.map((d) => (
-          <li class="snap-start shrink-0 w-[42vw] sm:w-auto" data-reveal>
-            <a href={d.url} target="_blank" rel="noopener" class="group block no-underline" data-cta={`demo-${d.id}`}>
-              <div class="relative aspect-[390/640] overflow-hidden rounded-[14px] border border-frame-3 bg-paper">
-                <Image src={demoShots[`../assets/demos/${d.id}.png`].default} alt={d.name[lang]} widths={[390, 780]} sizes="(min-width: 1024px) 190px, (min-width: 640px) 30vw, 42vw" loading="lazy"
-                  class="absolute inset-x-0 top-0 w-full h-auto transition-transform duration-[6s] ease-in-out group-hover:-translate-y-[55%]" />
-              </div>
-              <p class="mt-3 text-[14px] font-semibold text-frame-ink">{d.name[lang]}</p>
-              <p class="mt-0.5 inline-flex items-center gap-1 text-[12.5px] text-frame-muted group-hover:text-frame-active">{t.live} <Icon name="arrow" size={12} /></p>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <!-- Phones swipe sideways on small screens; on wide screens all five stand in a staggered row. -->
+    <ul class="relative mt-14 sm:mt-20 flex gap-5 overflow-x-auto snap-x snap-mandatory px-4 pb-4 lg:max-w-site lg:mx-auto lg:px-6 lg:overflow-visible lg:justify-between lg:gap-0">
+      {demos.filter((d) => d.kind === "landing").map((d, i) => (
+        <li class={`snap-center shrink-0 ${i % 2 ? "lg:mt-24" : ""}`} data-reveal>
+          <a href={d.url} target="_blank" rel="noopener" class="group block no-underline" data-cta={`demo-${d.id}`}>
+            <Phone src={demoShots[`../assets/demos/${d.id}.png`].default} alt={`${d.name[lang]}: ${t.phoneStoreAlt}`} scroll class="!w-[230px] lg:!w-[200px] xl:!w-[212px] transition-transform duration-500 group-hover:-translate-y-2" />
+            <p class="mt-5 text-center text-[15px] font-semibold text-frame-ink">{d.name[lang]}</p>
+            <p class="mt-1 flex justify-center items-center gap-1 text-[13px] text-frame-muted group-hover:text-frame-active">{t.live} <Icon name="arrow" size={12} /></p>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <!-- More tools -->
