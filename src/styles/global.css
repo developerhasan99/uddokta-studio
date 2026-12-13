@@ -100,13 +100,10 @@ body {
 .spot-light { background: radial-gradient(420px circle at var(--mx) var(--my), oklch(80% 0.15 155 / .14), transparent 70%); }
 .sheen { background: linear-gradient(105deg, transparent 40%, oklch(100% 0 0 / .1) 50%, transparent 60%) no-repeat; background-size: 250% 100%; }
 
-/* How it works: a grid, or one sliding row on wide screens when motion runs. */
-@media (min-width: 1024px) {
-  .motion .hs-track { display: flex; width: max-content; max-width: none; margin-inline: 0; padding-left: max(1.5rem, calc((100vw - 1200px) / 2 + 1.5rem)); padding-right: 10vw; }
-  .motion .hs-card { width: min(54vw, 72vh); }
-}
-
-/* Feature showcase: the sticky screenshot that matches the text in view. */
+/* How it works: the sticky screen that matches the step in view, and the numbered line down the steps. */
+.how-steps::before { content: ""; position: absolute; left: 17.5px; top: 0; bottom: 0; width: 1px; background: var(--color-rule-strong); }
+.how-dot { background: var(--color-paper-2); color: var(--color-muted); box-shadow: inset 0 0 0 1px var(--color-rule-strong); transition: background .4s, color .4s, box-shadow .4s; }
+.how-step.is-active .how-dot { background: var(--color-primary); color: #fff; box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-primary) 14%, transparent); }
 [data-stack] > * { opacity: 0; transform: translateY(18px) scale(.985); transition: opacity .25s ease, transform .4s ease; }
 [data-stack] > .is-active { opacity: 1; transform: none; transition: opacity .5s ease .18s, transform .8s cubic-bezier(.2,.7,.2,1) .18s; }
 @media (min-width: 1024px) {

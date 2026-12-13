@@ -1,5 +1,6 @@
 // Live demos on the home page: real landing pages and stores on demo.uddokta.live.
-// Each picture is a 390px phone capture of the demo, saved as src/assets/demos/<id>.png (780 × 4800).
+// Each picture is a 390px phone capture, src/assets/demos/<id>.png (780 × 4800); a store also needs a desktop
+// capture, <id>-desktop.png (1600 wide, the page from the top).
 type Pair = { bn: string; en: string };
 // pitch: what the page shows a seller can build, in one line.
 export type Demo = { id: string; kind: "landing" | "store"; url: string; name: Pair; category: Pair; pitch: Pair };

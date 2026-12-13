@@ -12,15 +12,14 @@ const root = document.documentElement;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-// Feature showcase: the sticky screenshot follows the text block in view. State, not motion, so it always runs.
+// How it works: the sticky screen follows the step in view. State, not motion, so it always runs.
 const stack = document.querySelector<HTMLElement>("[data-stack]");
 const features = gsap.utils.toArray<HTMLElement>("[data-feature]");
 const show = (i: number) => {
   features.forEach((f, j) => f.classList.toggle("is-active", j === i));
   stack && [...stack.children].forEach((c, j) => c.classList.toggle("is-active", j === i));
 };
-// refreshPriority -1: measured after the pinned "How it works" section above has added its scroll distance.
-features.forEach((f, i) => ScrollTrigger.create({ trigger: f, start: "top 60%", end: "bottom 60%", refreshPriority: -1, onToggle: (st) => st.isActive && show(i) }));
+features.forEach((f, i) => ScrollTrigger.create({ trigger: f, start: "top 60%", end: "bottom 60%", onToggle: (st) => st.isActive && show(i) }));
 show(0);
 
 if (reduced) root.classList.remove("motion");
@@ -107,20 +106,6 @@ function start() {
   gsap.utils.toArray<HTMLElement>("[data-phone-scroll]").forEach((img) => {
     const screen = img.parentElement!;
     gsap.to(img, { y: () => -Math.max(0, img.offsetHeight - screen.offsetHeight), ease: "none", scrollTrigger: { trigger: screen, start: "top 75%", end: "bottom 15%", scrub: 0.8, invalidateOnRefresh: true } });
-  });
-
-  // How it works: on wide screens the steps slide sideways while the section is pinned.
-  gsap.matchMedia().add("(min-width: 1024px)", () => {
-    const section = document.querySelector<HTMLElement>("[data-hscroll]");
-    const track = document.querySelector<HTMLElement>("[data-hscroll-track]");
-    const bar = document.querySelector<HTMLElement>("[data-hscroll-bar]");
-    if (!section || !track) return;
-    const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
-    const tw = gsap.to(track, {
-      x: () => -dist(), ease: "none",
-      scrollTrigger: { trigger: section, start: "top top", end: () => `+=${dist()}`, pin: true, scrub: 0.8, invalidateOnRefresh: true, onUpdate: (st) => bar && gsap.set(bar, { scaleX: st.progress }) },
-    });
-    return () => tw.scrollTrigger?.kill();
   });
 
   // The closing wordmark rises word by word (words, so Bangla letters stay joined).

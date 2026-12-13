@@ -22,6 +22,7 @@ const { lang } = Astro.props;
 const screens = import.meta.glob<{ default: ImageMetadata }>("../assets/screens/*/*.png", { eager: true });
 const screen = (name: string) => screens[`../assets/screens/${lang}/${name}.png`].default;
 const landing = demos.filter((d) => d.kind === "landing");
+const stores = demos.filter((d) => d.kind === "store");
 const demoShots = import.meta.glob<{ default: ImageMetadata }>("../assets/demos/*.png", { eager: true });
 
 const copy = {
@@ -60,13 +61,16 @@ const copy = {
       { title: "হারানো অর্ডার ফিরিয়ে আনুন", body: "যারা ফোন নম্বর দিয়েও অর্ডার শেষ করেননি, তারা একটি কলের তালিকায় চলে আসেন। একটি ফোনেই অনেক সময় বিক্রি হয়ে যায়।", points: ["এক চাপে ফোন বা মেসেজ", "এক ক্লিকে অর্ডার তৈরি", "তালিকা CSV ফাইলে নামিয়ে নিন"], img: "incomplete", alt: "অসম্পূর্ণ অর্ডারের তালিকা" },
       { title: "আসল লাভ দেখুন", body: "ডেলিভারি হওয়া অর্ডার থেকে কেনা দাম বাদ দিয়ে লাভ। পাশে ফেরতের হার আর বেশি বিক্রি হওয়া পণ্য।", points: ["শুধু মালিক আর অ্যাডমিন দেখতে পান", "স্টাফের কাছে কেনা দাম লুকানো", "যেকোনো সময়ের হিসাব"], img: "analytics", alt: "লাভ-ক্ষতির হিসাব" },
     ],
+    webEyebrow: "পুরো ওয়েবসাইট",
+    webTitle: "অ্যাড-অন নয়, পুরো অনলাইন স্টোর",
+    webLead: "ল্যান্ডিং পেজের পাশাপাশি নিজের ব্র্যান্ডের পুরো দোকান। একই পেজ বিল্ডারে প্রতিটি পাতা সাজান।",
+    webPoints: ["প্রতিটি পাতার টেমপ্লেট: হেডার, পণ্য, কালেকশন, কার্ট আর চেকআউট", "নিজের ডোমেইন, শুরুতে yourshop.uddokta.live", "পণ্যের ফিল্টার, সার্চ আর সাইটম্যাপ", "Meta আর TikTok পিক্সেল"],
+    webAlt: "অনলাইন দোকান, কম্পিউটারে",
     phoneEyebrow: "ল্যান্ডিং পেজ",
     phoneTitle: "এক পেজেই পণ্যের গল্প, অফার আর অর্ডার ফর্ম",
     phoneLead: "বিজ্ঞাপন থেকে আসা ক্রেতা ফোনেই পুরো পেজ পড়েন, প্যাকেজ বেছে নেন আর অর্ডার দেন। নিচের পাঁচটি পেজ আসল, খুলে দেখুন।",
     phoneStoreAlt: "ল্যান্ডিং পেজ, ফোনে",
     live: "লাইভ দেখুন",
-    moreEyebrow: "আরও যা আছে",
-    moreTitle: "আর যা যা আছে",
     tools: [
       { title: "স্মার্ট ডিসকাউন্ট", body: "টাকা বা শতাংশ ছাড়, একটা কিনলে আরেকটা ফ্রি, ধাপে ধাপে কমে যাওয়া দামের প্যাকেজ, অটোমেটিক অফার আর ফ্রি ডেলিভারি।" },
       { title: "রিভিউ ইঞ্জিন", body: "যাচাই করা ক্রেতার রিভিউ, ছবিসহ। উত্তর দিন, অনুমোদন দিয়ে দেখান, গুগলে স্টার রেটিংসহ আসে।" },
@@ -131,13 +135,16 @@ const copy = {
       { title: "Win back abandoned orders", body: "Everyone who entered a phone number but didn't finish lands on a call list. One call often saves the sale.", points: ["Call or message in one tap", "Turn it into an order in one click", "Download the list as CSV"], img: "incomplete", alt: "The incomplete orders list" },
       { title: "See your real profit", body: "Profit from delivered orders, after cost price. Return rate and best sellers right next to it.", points: ["Only owners and admins can see it", "Cost prices hidden from staff", "Any date range"], img: "analytics", alt: "Profit and loss" },
     ],
+    webEyebrow: "Full websites",
+    webTitle: "A full online store, not an add-on",
+    webLead: "Beside your landing pages, a whole store for your own brand. Lay out every page in the same page builder.",
+    webPoints: ["A template for every page: header, product, collection, cart and checkout", "Your own domain, starting at yourshop.uddokta.live", "Product filters, search and sitemap", "Meta and TikTok pixels"],
+    webAlt: "an online store on a computer",
     phoneEyebrow: "Landing pages",
     phoneTitle: "The product story, the offer and the order form on one page",
     phoneLead: "Buyers from your ads read the whole page on their phone, pick a package and order. These five pages are real, open them.",
     phoneStoreAlt: "a landing page on a phone",
     live: "Open live",
-    moreEyebrow: "And more",
-    moreTitle: "And the rest of the toolkit",
     tools: [
       { title: "Smart discounts", body: "Amount or percent off, buy X get Y, tiered package prices, automatic offers and free delivery." },
       { title: "Review engine", body: "Verified-buyer reviews with photos. Reply, approve before showing, and get star ratings in Google." },
@@ -171,6 +178,8 @@ const copy = {
   },
 };
 const t = copy[lang];
+// Features: the dashboard's main tools lead the list (the online store has its own section), then the rest.
+const allTools = [...t.features.filter((f) => f.img !== "store"), ...t.tools];
 // The product as SoftwareApplication structured data, with every plan's monthly price from src/pricing.ts.
 const app = {
   "@context": "https://schema.org",
@@ -248,66 +257,85 @@ const num = (n: number) => String(n).padStart(2, "0").replace(/\d/g, (d) => (lan
     </div>
   </section>
 
-  <!-- How it works: slides sideways on wide screens -->
-  <section id="how" class="bg-paper-2 border-y border-rule overflow-hidden lg:min-h-screen lg:flex lg:flex-col lg:justify-center py-20 sm:py-24 lg:pt-20 lg:pb-8" data-hscroll>
-    <div class="section w-full">
-      <div>
-        <p class="kicker">{t.how}</p>
-        <h2 class="display-sm mt-4 text-ink" data-split>{t.howTitle}</h2>
-      </div>
-    </div>
-    <ol class="hs-track section mt-8 lg:mt-10 grid gap-5 sm:grid-cols-2" data-hscroll-track>
-      {t.steps.map((s, i) => (
-        <li class="hs-card flex flex-col rounded-[20px] bg-paper border border-rule p-3 sm:p-4" data-reveal>
-          <div class="relative aspect-[16/10] overflow-hidden rounded-[12px] bg-paper-2 border border-rule">
-            {s.img === "phone"
-              ? <Phone src={phoneOrder} alt={s.alt} class="absolute left-1/2 top-[8%] -translate-x-1/2 !w-[46%] sm:!w-[42%]" />
-              : <Shot src={screen(s.img)} alt={s.alt} class="!p-0 !border-0 !shadow-none !bg-transparent absolute inset-0" imgClass="!rounded-none !h-full object-cover object-left-top" sizes="(min-width: 1024px) 58vw, (min-width: 640px) 48vw, 96vw" />}
-          </div>
-          <div class="flex gap-5 px-2 pt-5 pb-2">
-            <span class="font-mono text-[13px] text-primary pt-1">{num(i + 1)}</span>
-            <div>
-              <h3 class="text-[19px] sm:text-[22px] font-semibold tracking-tight text-ink">{s.title}</h3>
-              <p class="mt-1.5 text-[14.5px] text-muted leading-relaxed max-w-xl">{s.body}</p>
-            </div>
-          </div>
-        </li>
-      ))}
-    </ol>
-    <div class="section w-full mt-10 hidden lg:block" aria-hidden="true">
-      <div class="h-px bg-rule-strong"><div class="h-px bg-ink origin-left scale-x-0" data-hscroll-bar></div></div>
-    </div>
-  </section>
-
-  <!-- Features: text on the left, the matching real screen sticks on the right -->
-  <section id="features" class="py-24 sm:py-32">
+  <!-- How it works: the steps on the left; on wide screens one sticky screen on the right changes to the step in view
+       (src/scripts/motion.ts marks the step in view and its screen with is-active). -->
+  <section id="how" class="bg-paper-2 border-y border-rule py-24 sm:py-32">
     <div class="section">
-      <p class="kicker">{t.featuresEyebrow}</p>
-      <h2 class="display-sm mt-4 max-w-3xl text-ink" data-split>{t.featuresTitle}</h2>
+      <p class="kicker">{t.how}</p>
+      <h2 class="display-sm mt-4 max-w-3xl text-ink" data-split>{t.howTitle}</h2>
       <div class="mt-12 lg:mt-4 grid gap-16 lg:gap-12 lg:grid-cols-12">
-        <div class="lg:col-span-5">
-          {t.features.map((f, i) => (
-            <article class={`lg:min-h-[78vh] flex flex-col justify-center ${i === 0 ? "is-active" : ""}`} data-feature>
-              <span class="font-mono text-[13px] text-primary">{num(i + 1)} / {num(t.features.length)}</span>
-              <h3 class="mt-4 text-[26px] sm:text-[34px] leading-[1.15] font-semibold tracking-[-0.025em] text-ink">{f.title}</h3>
-              <p class="mt-4 text-[16px] text-muted leading-relaxed">{f.body}</p>
-              <ul class="mt-6 border-t border-rule">
-                {f.points.map((p) => <li class="flex items-start gap-3 py-3 border-b border-rule text-[14.5px] text-ink-2"><Icon name="check" size={16} class="text-primary shrink-0 mt-1" />{p}</li>)}
-              </ul>
-              <Shot src={screen(f.img)} alt={f.alt} class="mt-8 lg:hidden" sizes="96vw" />
-            </article>
+        <ol class="how-steps relative lg:col-span-5 grid gap-14 lg:gap-0">
+          {t.steps.map((s, i) => (
+            <li class={`how-step lg:min-h-[72vh] flex flex-col justify-center ${i === 0 ? "is-active" : ""}`} data-feature>
+              <div class="relative pl-14">
+                <span class="how-dot absolute left-0 top-0 grid place-items-center w-9 h-9 rounded-full font-mono text-[12px]">{num(i + 1)}</span>
+                <h3 class="text-[24px] sm:text-[30px] leading-[1.15] font-semibold tracking-[-0.025em] text-ink">{s.title}</h3>
+                <p class="mt-3 text-[16px] text-muted leading-relaxed">{s.body}</p>
+                {s.points && <ul class="mt-5 border-t border-rule">{s.points.map((p) => <li class="flex items-start gap-3 py-2.5 border-b border-rule text-[14.5px] text-ink-2"><Icon name="check" size={16} class="text-primary shrink-0 mt-1" />{p}</li>)}</ul>}
+              </div>
+              <div class="mt-8 flex justify-center lg:hidden">
+                {s.img === "phone"
+                ? <Phone src={phoneOrder} alt={s.alt} />
+                : <Shot src={screen(s.img)} alt={s.alt} class="w-full" sizes="(min-width: 1240px) 700px, 96vw" />}
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
         <div class="hidden lg:block lg:col-span-7">
           <div class="sticky top-[14vh] h-[72vh]" data-stack>
-            {t.features.map((f, i) => (
-              <div class={`absolute inset-0 flex items-center ${i === 0 ? "is-active" : ""}`}>
-                <Shot src={screen(f.img)} alt={f.alt} class="w-full" sizes="(min-width: 1240px) 700px, 58vw" />
+            {t.steps.map((s, i) => (
+              <div class={`absolute inset-0 flex items-center justify-center ${i === 0 ? "is-active" : ""}`}>
+                {s.img === "phone"
+                ? <Phone src={phoneOrder} alt={s.alt} />
+                : <Shot src={screen(s.img)} alt={s.alt} class="w-full" sizes="(min-width: 1240px) 700px, 96vw" />}
               </div>
             ))}
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Full websites: one block per store demo (src/demos.ts): the desktop site in a browser, the phone beside it -->
+  <section id="websites" class="py-24 sm:py-32">
+    <div class="section">
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="kicker">{t.webEyebrow}</p>
+          <h2 class="display-sm mt-4 text-ink" data-split>{t.webTitle}</h2>
+        </div>
+        <p class="lg:col-span-5 text-[16px] sm:text-[17px] text-muted leading-relaxed" data-reveal>{t.webLead}</p>
+      </div>
+      <ul class="mt-8 flex flex-wrap gap-x-7 gap-y-3" data-reveal>
+        {t.webPoints.map((p) => <li class="flex items-center gap-2 text-[14.5px] text-ink-2"><Icon name="check" size={16} class="text-primary shrink-0" />{p}</li>)}
+      </ul>
+      {stores.map((d, i) => (
+        <article class="mt-14 sm:mt-16" data-reveal>
+          <div class="relative sm:pr-24 lg:pr-36">
+            <a href={d.url} target="_blank" rel="noopener" class="group block no-underline rounded-[14px] border border-rule-strong bg-paper overflow-hidden" style="box-shadow: 0 40px 80px -40px oklch(20% 0.02 155 / 0.35)" data-cta={`website-${d.id}`}>
+              <div class="flex items-center gap-3 h-10 px-4 border-b border-rule bg-paper-2">
+                <span class="flex gap-1.5" aria-hidden="true"><i class="w-2.5 h-2.5 rounded-full bg-rule-strong"></i><i class="w-2.5 h-2.5 rounded-full bg-rule-strong"></i><i class="w-2.5 h-2.5 rounded-full bg-rule-strong"></i></span>
+                <span class="mx-auto inline-flex items-center gap-2 h-6 px-3 rounded-full bg-paper border border-rule font-mono text-[12px] text-muted">{d.url.replace("https://", "").replace(/\/$/, "")}</span>
+              </div>
+              <div class="relative aspect-[16/10] overflow-hidden">
+                <Image src={demoShots[`../assets/demos/${d.id}-desktop.png`].default} alt={`${d.name[lang]}: ${t.webAlt}`} widths={[800, 1600]} sizes="(min-width: 1240px) 1000px, 96vw" loading="lazy"
+                  class="absolute inset-x-0 top-0 w-full h-auto transition-transform duration-[8s] ease-in-out group-hover:-translate-y-[56%]" />
+              </div>
+            </a>
+            <div class="hidden sm:block absolute right-0 -bottom-12" data-parallax="-6">
+              <Phone src={demoShots[`../assets/demos/${d.id}.png`].default} alt={`${d.name[lang]}: ${t.phoneStoreAlt}`} scroll class="!w-[190px] lg:!w-[240px]" />
+            </div>
+          </div>
+          <div class="mt-8 sm:mt-10 flex flex-wrap items-end justify-between gap-5 sm:pr-56 lg:pr-72">
+            <div>
+              <span class="font-mono text-[13px] text-primary">{num(i + 1)} / {num(stores.length)}</span>
+              <h3 class="mt-2 text-[24px] sm:text-[30px] font-semibold tracking-[-0.025em] text-ink">{d.name[lang]}</h3>
+              <p class="mt-1.5 text-[15.5px] text-muted">{d.pitch[lang]}</p>
+            </div>
+            <a href={d.url} target="_blank" rel="noopener" class="btn h-11 px-5 text-[14.5px]">{t.live} <Icon name="arrow" size={15} /></a>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
 
@@ -401,13 +429,13 @@ const num = (n: number) => String(n).padStart(2, "0").replace(/\d/g, (d) => (lan
     }
   </script>
 
-  <!-- More tools -->
-  <section class="py-24 sm:py-32">
+  <!-- Features: the dashboard's main tools first, then the rest -->
+  <section id="features" class="py-24 sm:py-32">
     <div class="section">
-      <p class="kicker">{t.moreEyebrow}</p>
-      <h2 class="display-sm mt-4 max-w-3xl text-ink" data-split>{t.moreTitle}</h2>
+      <p class="kicker">{t.featuresEyebrow}</p>
+      <h2 class="display-sm mt-4 max-w-3xl text-ink" data-split>{t.featuresTitle}</h2>
       <ul class="mt-14 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-        {t.tools.map((tool, i) => (
+        {allTools.map((tool, i) => (
           <li class="border-t border-rule py-6" data-reveal>
             <div class="flex items-baseline gap-4">
               <span class="font-mono text-[12px] text-muted">{num(i + 1)}</span>
