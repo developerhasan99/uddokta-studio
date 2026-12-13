@@ -13,6 +13,7 @@ import Cta from "./Cta.astro";
 import { SIGNUP_URL, WHATSAPP_URL, BRAND, type Lang } from "../site";
 import { plans } from "../pricing";
 import { demos } from "../demos";
+import { reviews, companies, showReviews, showCompanies } from "../social-proof";
 import { Image } from "astro:assets";
 
 interface Props { lang: Lang }
@@ -20,6 +21,7 @@ const { lang } = Astro.props;
 
 const screens = import.meta.glob<{ default: ImageMetadata }>("../assets/screens/*/*.png", { eager: true });
 const screen = (name: string) => screens[`../assets/screens/${lang}/${name}.png`].default;
+const logos = import.meta.glob<{ default: ImageMetadata }>("../assets/companies/*.{svg,png}", { eager: true });
 const landing = demos.filter((d) => d.kind === "landing");
 const stores = demos.filter((d) => d.kind === "store");
 const demoShots = import.meta.glob<{ default: ImageMetadata }>("../assets/demos/*.png", { eager: true });
@@ -48,6 +50,9 @@ const copy = {
       { title: "অর্ডার আসুক", body: "ক্রেতা প্যাকেজ বেছে নাম, মোবাইল আর ঠিকানা দেন। দাম, ছাড় আর ডেলিভারি চার্জ সিস্টেম নিজেই হিসাব করে।", img: "order-form", alt: "ল্যান্ডিং পেজের অর্ডার ফর্ম" },
       { title: "নিশ্চিত করে পাঠান", body: "ফোনে নিশ্চিত করুন, এক ক্লিকে কুরিয়ার বুক করুন। ডেলিভারি হলে আসল লাভ দেখুন।", img: "order", alt: "একটি অর্ডারের বিবরণ" },
     ],
+    companiesTitle: `যারা ${BRAND.bn}-এ বিক্রি করছেন`,
+    reviewsEyebrow: "সেলারদের কথা",
+    reviewsTitle: "যারা ব্যবহার করছেন, তাদের মুখেই শুনুন",
     featuresEyebrow: "ফিচার",
     featuresTitle: "উন্নত সব টুল, ব্যবহার সহজ",
     features: [
@@ -121,6 +126,9 @@ const copy = {
       { title: "Orders come in", body: "Buyers pick a package and enter their name, phone and address. Price, discount and delivery are worked out for you.", img: "order-form", alt: "A landing page order form" },
       { title: "Confirm and ship", body: "Confirm by phone, book the courier in one click. See your real profit once it's delivered.", img: "order", alt: "One order's details" },
     ],
+    companiesTitle: `Selling on ${BRAND.en}`,
+    reviewsEyebrow: "From sellers",
+    reviewsTitle: "Hear it from the sellers using it",
     featuresEyebrow: "Features",
     featuresTitle: "Advanced tools, kept simple",
     features: [
@@ -234,6 +242,24 @@ const num = (n: number) => String(n).padStart(2, "0").replace(/\d/g, (d) => (lan
       </div>
     </div>
   </section>
+
+  <!-- Businesses selling on Uddokta (src/social-proof.ts; hidden until it holds real ones) -->
+  {showCompanies && (
+    <section id="companies" class="py-14 sm:py-16 border-b border-rule">
+      <div class="section">
+        <p class="text-center text-[14px] text-muted">{t.companiesTitle}</p>
+        <ul class="mt-8 flex flex-wrap justify-center items-center gap-x-12 gap-y-8">
+          {companies.map((c) => {
+            const logo = c.logo && logos[`../assets/companies/${c.logo}`]?.default;
+            const mark = logo
+              ? <Image src={logo} alt={c.name} height={36} class="h-9 w-auto grayscale opacity-60 transition hover:grayscale-0 hover:opacity-100" />
+              : <span class="text-[18px] font-semibold tracking-tight text-muted">{c.name}</span>;
+            return <li>{c.url ? <a href={c.url} target="_blank" rel="noopener" class="no-underline">{mark}</a> : mark}</li>;
+          })}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <!-- Statement -->
   <section id="bangladesh" class="pt-24 pb-20 sm:pt-32 sm:pb-28">
@@ -427,6 +453,31 @@ const num = (n: number) => String(n).padStart(2, "0").replace(/\d/g, (d) => (lan
     </div>
   </section>
 
+
+  <!-- Seller reviews (src/social-proof.ts; hidden until it holds real ones) -->
+  {showReviews && (
+    <section id="reviews" class="py-24 sm:py-32 bg-paper-2 border-y border-rule">
+      <div class="section">
+        <p class="kicker">{t.reviewsEyebrow}</p>
+        <h2 class="display-sm mt-4 max-w-3xl text-ink" data-split>{t.reviewsTitle}</h2>
+        <ul class="mt-14 grid gap-5 md:grid-cols-3">
+          {reviews.map((r) => (
+            <li class="flex flex-col rounded-[20px] border border-rule bg-paper p-7" data-reveal>
+              <span class="font-serif text-[56px] leading-[.6] text-primary" aria-hidden="true">“</span>
+              <blockquote class="mt-4 text-[16.5px] leading-relaxed text-ink">{r.quote[lang]}</blockquote>
+              <div class="mt-auto pt-8 flex items-center gap-3">
+                <span class="grid place-items-center w-10 h-10 rounded-full bg-paper-2 border border-rule text-primary text-[15px] font-semibold" aria-hidden="true">{r.name[lang].slice(0, 1)}</span>
+                <div>
+                  <p class="text-[14.5px] font-semibold text-ink">{r.name[lang]}</p>
+                  <p class="text-[13px] text-muted">{r.url ? <a href={r.url} target="_blank" rel="noopener" class="text-muted">{r.shop[lang]}</a> : r.shop[lang]}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <TechStack lang={lang} />
 
