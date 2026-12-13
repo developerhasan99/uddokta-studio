@@ -14,12 +14,14 @@ import phoneOrder from "../assets/screens/phone-order.png";
 import { SIGNUP_URL, WHATSAPP_URL, BRAND, type Lang } from "../site";
 import { plans } from "../pricing";
 import { demos } from "../demos";
+import { Image } from "astro:assets";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
 const screens = import.meta.glob<{ default: ImageMetadata }>("../assets/screens/*/*.png", { eager: true });
 const screen = (name: string) => screens[`../assets/screens/${lang}/${name}.png`].default;
+const landing = demos.filter((d) => d.kind === "landing");
 const demoShots = import.meta.glob<{ default: ImageMetadata }>("../assets/demos/*.png", { eager: true });
 
 const copy = {
@@ -309,29 +311,95 @@ const num = (n: number) => String(n).padStart(2, "0").replace(/\d/g, (d) => (lan
     </div>
   </section>
 
-  <!-- Landing pages: the live demos on phones, each one opens live (src/demos.ts) -->
+  <!-- Landing pages: pick one of the five live demos (or let them play in turn); the phone shows it scrolling.
+       The script below moves to the next page when the progress line fills; hover pauses it. -->
   <section id="landing-demos" class="relative overflow-hidden bg-frame text-frame-ink py-24 sm:py-32">
     <div class="dots absolute inset-0 pointer-events-none opacity-60" aria-hidden="true"></div>
-    <div class="section relative grid gap-6 lg:grid-cols-12 lg:items-end">
-      <div class="lg:col-span-7">
+    <div class="section relative grid gap-12 lg:gap-x-16 lg:grid-cols-12">
+      <div class="lg:col-span-6 lg:row-start-1">
         <p class="kicker !text-frame-muted">{t.phoneEyebrow}</p>
         <h2 class="display-sm mt-4" data-split>{t.phoneTitle}</h2>
+        <p class="mt-6 text-[16px] sm:text-[17px] text-frame-muted leading-relaxed max-w-lg" data-reveal>{t.phoneLead}</p>
       </div>
-      <p class="lg:col-span-5 text-[16px] sm:text-[17px] text-frame-muted leading-relaxed" data-reveal>{t.phoneLead}</p>
+
+      <div class="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 flex flex-col items-center" data-reveal>
+        <a href={landing[0].url} target="_blank" rel="noopener" data-lp-link data-cta="landing-demo-url"
+          class="inline-flex items-center gap-2.5 h-9 px-4 rounded-full bg-frame-2/70 border border-frame-3 text-[13px] text-frame-muted hover:text-frame-ink no-underline backdrop-blur">
+          <span class="relative flex w-2 h-2"><span class="absolute inset-0 rounded-full bg-frame-active animate-ping opacity-60"></span><span class="relative w-2 h-2 rounded-full bg-frame-active"></span></span>
+          <span class="font-mono" data-lp-url>{landing[0].url.replace("https://", "")}</span>
+          <Icon name="arrow" size={13} />
+        </a>
+        <div class="relative mt-6">
+          <div class="lp-glow absolute -inset-24 pointer-events-none" aria-hidden="true"></div>
+          <div class="phone relative !w-[270px] sm:!w-[310px]">
+            <div class="phone-screen">
+              {landing.map((d, i) => (
+                <div class={`lp-shot absolute inset-0 ${i === 0 ? "is-active" : ""}`} data-lp-shot aria-hidden={i === 0 ? undefined : "true"}>
+                  <Image src={demoShots[`../assets/demos/${d.id}.png`].default} alt={`${d.name[lang]}: ${t.phoneStoreAlt}`} widths={[390, 780]} sizes="310px" loading="lazy" class="block w-full h-auto" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ol class="lg:col-span-6 lg:row-start-2 border-b border-frame-2" data-reveal>
+        {landing.map((d, i) => (
+          <li class={`lp-item relative border-t border-frame-2 ${i === 0 ? "is-active" : ""}`} data-lp-item data-url={d.url}>
+            <span class="lp-bar" aria-hidden="true"></span>
+            <button type="button" class="w-full flex items-baseline gap-5 py-5 text-left cursor-pointer" aria-pressed={i === 0 ? "true" : "false"}>
+              <span class="font-mono text-[12px] text-frame-muted w-5">{num(i + 1)}</span>
+              <span class="flex-1">
+                <span class="lp-name block text-[18px] sm:text-[20px] font-semibold tracking-tight">{d.name[lang]}</span>
+                <span class="lp-detail"><span><span class="block pt-1.5 text-[14.5px] text-frame-muted leading-relaxed">{d.pitch[lang]}</span></span></span>
+              </span>
+              <span class="lp-cat text-[12.5px] text-frame-muted">{d.category[lang]}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
     </div>
-    <!-- Phones swipe sideways on small screens; on wide screens all five stand in a staggered row. -->
-    <ul class="relative mt-14 sm:mt-20 flex gap-5 overflow-x-auto snap-x snap-mandatory px-4 pb-4 lg:max-w-site lg:mx-auto lg:px-6 lg:overflow-visible lg:justify-between lg:gap-0">
-      {demos.filter((d) => d.kind === "landing").map((d, i) => (
-        <li class={`snap-center shrink-0 ${i % 2 ? "lg:mt-24" : ""}`} data-reveal>
-          <a href={d.url} target="_blank" rel="noopener" class="group block no-underline" data-cta={`demo-${d.id}`}>
-            <Phone src={demoShots[`../assets/demos/${d.id}.png`].default} alt={`${d.name[lang]}: ${t.phoneStoreAlt}`} scroll class="!w-[230px] lg:!w-[200px] xl:!w-[212px] transition-transform duration-500 group-hover:-translate-y-2" />
-            <p class="mt-5 text-center text-[15px] font-semibold text-frame-ink">{d.name[lang]}</p>
-            <p class="mt-1 flex justify-center items-center gap-1 text-[13px] text-frame-muted group-hover:text-frame-active">{t.live} <Icon name="arrow" size={12} /></p>
-          </a>
-        </li>
-      ))}
-    </ul>
   </section>
+
+  <style is:global>
+    .lp-glow { background: radial-gradient(closest-side, oklch(70% 0.15 155 / .22), transparent); }
+    .lp-name { color: var(--color-frame-muted); transition: color .3s; }
+    .lp-item:hover .lp-name, .lp-item.is-active .lp-name { color: var(--color-frame-ink); }
+    .lp-detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2,.7,.2,1); }
+    .lp-detail > span { overflow: hidden; }
+    .lp-item.is-active .lp-detail { grid-template-rows: 1fr; }
+    .lp-bar { position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--color-frame-active); transform: scaleX(0); transform-origin: left; }
+    .lp-shot { opacity: 0; transition: opacity .6s; }
+    .lp-shot.is-active { opacity: 1; }
+    /* Only while the section is on screen: the line fills in 9s, the page scrolls from top to its last screen. */
+    .lp-on .lp-item.is-active .lp-bar { animation: lp-fill 9s linear forwards; }
+    .lp-on .lp-shot.is-active img { animation: lp-scroll 9s ease-in-out forwards; }
+    #landing-demos:hover .lp-bar, #landing-demos:hover .lp-shot img { animation-play-state: paused !important; }
+    @keyframes lp-fill { to { transform: scaleX(1); } }
+    /* The capture is 780 × 4800 and the screen 390 × 844, so the last screen starts at 1 − (844/390)/(4800/780) ≈ 64.8%. */
+    @keyframes lp-scroll { 0%, 10% { transform: translateY(0); } 100% { transform: translateY(-64.8%); } }
+    @media (prefers-reduced-motion: reduce) { .lp-on .lp-item.is-active .lp-bar, .lp-on .lp-shot.is-active img { animation: none; } }
+  </style>
+  <script>
+    const root = document.getElementById("landing-demos");
+    if (root) {
+      const items = [...root.querySelectorAll<HTMLElement>("[data-lp-item]")];
+      const shots = [...root.querySelectorAll<HTMLElement>("[data-lp-shot]")];
+      const link = root.querySelector<HTMLAnchorElement>("[data-lp-link]")!;
+      const url = root.querySelector<HTMLElement>("[data-lp-url]")!;
+      const show = (i: number) => {
+        items.forEach((el, j) => { el.classList.toggle("is-active", i === j); el.querySelector("button")!.setAttribute("aria-pressed", String(i === j)); });
+        shots.forEach((el, j) => { el.classList.toggle("is-active", i === j); el.toggleAttribute("aria-hidden", i !== j); });
+        link.href = items[i].dataset.url!;
+        url.textContent = items[i].dataset.url!.replace("https://", "");
+      };
+      items.forEach((el, i) => {
+        el.querySelector("button")!.addEventListener("click", () => show(i));
+        el.querySelector(".lp-bar")!.addEventListener("animationend", () => show((i + 1) % items.length));
+      });
+      new IntersectionObserver(([e]) => root.classList.toggle("lp-on", e.isIntersecting), { threshold: 0.35 }).observe(root);
+    }
+  </script>
 
   <!-- More tools -->
   <section class="py-24 sm:py-32">
