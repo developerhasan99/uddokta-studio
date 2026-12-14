@@ -321,8 +321,14 @@ const num = (n: number) => String(n).padStart(2, "0").replace(/\d/g, (d) => (lan
                 <span class="mx-auto inline-flex items-center gap-2 h-6 px-3 rounded-full bg-paper border border-rule font-mono text-[12px] text-muted">{d.url.replace("https://", "").replace(/\/$/, "")}</span>
               </div>
               <div class="relative aspect-[16/10] overflow-hidden">
-                <Image src={demoShots[`../assets/demos/${d.id}-desktop.png`].default} alt={`${d.name[lang]}: ${t.webAlt}`} widths={[800, 1600]} sizes="(min-width: 1240px) 1000px, 96vw" loading="lazy"
-                  class="absolute inset-x-0 top-0 w-full h-auto transition-transform duration-[8s] ease-in-out group-hover:-translate-y-[56%]" />
+                {(() => {
+                  // Full-page capture: on hover, scroll to its bottom edge at a steady pace, whatever its height.
+                  const img = demoShots[`../assets/demos/${d.id}-desktop.png`].default;
+                  const overflow = img.height - img.width * 10 / 16;
+                  return <Image src={img} alt={`${d.name[lang]}: ${t.webAlt}`} widths={[800, 1600]} sizes="(min-width: 1240px) 1000px, 96vw" loading="lazy"
+                    style={`--shift: -${(overflow / img.height) * 100}%; transition-duration: ${Math.max(4, overflow / 160)}s`}
+                    class="absolute inset-x-0 top-0 w-full h-auto transition-transform ease-in-out group-hover:translate-y-[var(--shift)]" />;
+                })()}
               </div>
             </a>
             <div class="hidden sm:block absolute right-0 -bottom-12" data-parallax="-6">
