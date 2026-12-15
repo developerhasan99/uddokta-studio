@@ -2,8 +2,9 @@
 // Section bodies are our own trusted HTML (paragraphs and lists), rendered by components/Legal.astro.
 import type { Lang } from "./site";
 
-export type LegalKey = "terms" | "privacy" | "refund";
-type Doc = { title: string; lead: string; sections: { h: string; body: string }[] };
+export type LegalKey = "terms" | "privacy" | "refund" | "partner-terms";
+// `updated` overrides LEGAL_UPDATED for a document that changed on its own date.
+type Doc = { title: string; lead: string; updated?: string; sections: { h: string; body: string }[] };
 
 export const LEGAL_UPDATED = { bn: "১১ ডিসেম্বর ২০২৬", en: "11 December 2026" };
 export const legalPath = (key: LegalKey, lang: Lang) => (lang === "en" ? `/en/${key}/` : `/${key}/`);
@@ -11,6 +12,7 @@ export const legalNames: Record<LegalKey, Record<Lang, string>> = {
   terms: { bn: "ব্যবহারের শর্তাবলী", en: "Terms of service" },
   privacy: { bn: "গোপনীয়তা নীতি", en: "Privacy policy" },
   refund: { bn: "রিফান্ড নীতি", en: "Refund policy" },
+  "partner-terms": { bn: "পার্টনার প্রোগ্রামের শর্ত", en: "Partner programme terms" },
 };
 
 const ul = (items: string[]) => `<ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
@@ -370,6 +372,117 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Write to us on WhatsApp or by email with the store address, how you paid, the transaction ID and the number or account you paid from, within 30 days of the payment.",
           "We reply within 3 working days. Approved refunds are sent within 10 working days to the same bKash, Nagad or bank account the money came from. If the mistake was ours, we also pay the transfer charge.",
         ) },
+      ],
+    },
+  },
+
+  "partner-terms": {
+    bn: {
+      title: "পার্টনার প্রোগ্রামের শর্ত",
+      lead: "উদ্যোক্তা কমার্সের রেফারেল ও পার্টনারশিপ প্রোগ্রামে কে যোগ দিতে পারে, কী থেকে আয় হয়, কখন টাকা পাওয়া যায় আর কী মানতে হয়।",
+      updated: "১৫ ডিসেম্বর ২০২৬",
+      sections: [
+        { h: "১. কে যোগ দিতে পারে", body: p(
+          "প্রোগ্রামে যোগ দেওয়া হয় হাতে হাতে অনুমোদনের মাধ্যমে, সাইন-আপ করে নয়। আবেদন করতে হয় হোয়াটসঅ্যাপে। আমরা শুধু তাঁদেরই টাকা দিই, যাঁদের আমরা অনুমোদন করেছি।",
+        ) + ul([
+          "<strong>রেফারার:</strong> যাচাই করা উদ্যোক্তা কমার্স অ্যাকাউন্ট আর আপনি কে তার পরিচয় (পেজ, গ্রুপ বা চ্যানেল)।",
+          "<strong>পার্টনার:</strong> রেফারারের সব শর্ত, সঙ্গে আগের ক্লায়েন্টদের কাজের পোর্টফোলিও বা ফেসবুক পেজ। অনুমোদিত রেফারার পরে পার্টনার হতে পারেন।",
+          "আমরা কাউকে অনুমোদন না-ও দিতে পারি, এবং যেকোনো সময় কাউকে বিরতিতে (নতুন দোকান যুক্ত হবে না, আগের পাওনা মিটবে) বা প্রোগ্রাম থেকে বাইরে (নতুন কিছু পাওনা হবে না) রাখতে পারি।",
+        ]) },
+        { h: "২. কীসে আয় হয়", body: ul([
+          "একটি দোকানের <strong>প্রথম প্ল্যান পেমেন্টে, একবারই</strong>, মেয়াদ ১, ৩, ৬ বা ১২ মাস যা-ই হোক। রিনিউয়াল, আপগ্রেড, পরের মেয়াদ বা এসএমএস প্যাকে কিছু নেই।",
+          "শুধু পেইড পাবলিক প্ল্যানে। কাস্টম প্ল্যানে কখনো কমিশন নেই। কাস্টম প্ল্যানে প্রথম পেমেন্ট হওয়া দোকান কিছু আয় করে না, আর পরে পাবলিক প্ল্যানের পেমেন্ট তার প্রথম পেমেন্ট ধরা হয় না।",
+          "একটি দোকান একটিই কমিশন আয় করে, রেফারেল বা পার্টনারশিপ, দুটো নয়।",
+          "হার: <strong>রেফারেল ২০%</strong>, <strong>পার্টনারশিপ ৫০%</strong>। হিসাব হয় ক্লায়েন্ট আসলে যা দিয়েছে তার ওপর, অর্থাৎ কনসোলে রেকর্ড করা টাকা, মেয়াদের ছাড় আর অন্য ছাড় বাদ দিয়ে। পুরো টাকায় উপরের দিকে ধরা হয়।",
+          "একজনের জন্য আলাদা হার ঠিক করা হলে সেটি সাধারণ হারের জায়গায় চলে।",
+        ]) },
+        { h: "৩. দোকান কীভাবে আপনার সঙ্গে যুক্ত হয়", body: p(
+          "কোনো রেফারেল লিংক বা কোড নেই। অনুমোদিত রেফারার বা পার্টনার নিজের অ্যাকাউন্ট থেকে যে দোকান বানান, সেটি তাঁর সঙ্গে যুক্ত হয়ে যায়, আর ধরন নির্ভর করে তাঁর স্তরের ওপর। অন্য কেউ বানানো দোকান যুক্ত হয় না। দোকান বানানোর পর ক্লায়েন্টকে তা বুঝিয়ে দিতে হয় (পরের অংশ)।",
+        ) },
+        { h: "৪. দোকান ক্লায়েন্টের", body: p(
+          "কমিশন পাওনা হওয়ার আগেই আপনাকে দোকান ক্লায়েন্টকে হস্তান্তর করতে হবে: সেটিংস › টিম থেকে ক্লায়েন্টকে আমন্ত্রণ করুন, তাঁকে মালিক করুন, তারপর নিজের ভূমিকা অ্যাডমিন করুন। পার্টনার অ্যাডমিন হিসেবে কাজ চালিয়ে যান; রেফারার চাইলে সরে যেতে পারেন।",
+        ) + ul([
+          "হস্তান্তর শেষ বলতে: দোকানের একজন মালিক আছেন যিনি আপনি নন আর যাঁর নিজের যাচাই করা মোবাইল নম্বর আছে (আপনার নম্বর নয়), এবং আপনি আর মালিক নন।",
+          "আপনি মালিক থাকতে পারবেন না। ক্লায়েন্ট চাইলে যেকোনো সময় আপনাকে টিম থেকে সরিয়ে দিতে পারেন, আর আপনি সরে যাবেন।",
+          "নিজের দোকান নিজে রেফার করা যায় না। যে নম্বর থেকে পেমেন্ট এসেছে সেটি আপনার নিজের হলে আমরা আরও যাচাই করব।",
+        ]) },
+        { h: "৫. কখন পাওনা হয়", body: ul([
+          "<strong>দুটোতেই:</strong> হস্তান্তরের আগে কখনো নয়।",
+          "<strong>রেফারেল:</strong> ক্লায়েন্টের পেমেন্ট আমরা রেকর্ড করামাত্র পাওনা হয়, হস্তান্তর পরে হলে হস্তান্তরের দিন। ৯০ দিনেও হস্তান্তর না হলে কমিশন বাতিল।",
+          "<strong>পার্টনারশিপ:</strong> পেমেন্টের ৩০ দিন পর, তবে তখনও দোকান প্ল্যানে থাকলে, পার্টনার টিমে থাকলে, আর দোকান অন্তত একটি আসল অর্ডার পেলে (টিমের নিজের টেস্ট অর্ডার ধরা হয় না)। নইলে বাতিল, কারণসহ।",
+          "পেমেন্ট ফেরত হলে, বা অপব্যবহারের কারণে দোকান সাসপেন্ড হলে কমিশন নেই। আমাদের রিফান্ড নীতিতে সাধারণত ফেরত হয় না, তাই এটা বিরল।",
+          "বাতিল হলে কারণ লেখা থাকে, আর আপনি নিজের অ্যাকাউন্টে তা দেখতে পাবেন।",
+        ]) },
+        { h: "৬. কীভাবে টাকা পাবেন", body: p(
+          "মাসে একবার, সেই মাসে যা যা পাওনা হয়েছে সব একসাথে, বিকাশ, নগদ বা ব্যাংকে, আপনার দেওয়া তথ্যে। পেমেন্টের তথ্য ভুল দিলে সেই ভুলের দায় আপনার। আমরা আপনার পেমেন্ট ও কমিশনের রেকর্ড রাখি।",
+        ) },
+        { h: "৭. পার্টনারশিপে কাজের ভাগ", body: p("পার্টনারশিপে পার্টনারের দায়িত্ব সেটআপ আর সাপোর্ট; ইয়ার্লি প্ল্যানে ফ্রি সেটআপের যে কথা আমরা দিই, এই কাজটাই তার দাম, তাই আমরা তা দুবার করি না।") + ul([
+          "<strong>পার্টনার:</strong> পণ্য, ছবি, ল্যান্ডিং পেজ, দোকানের ডিজাইন, ডোমেইন সংযোগ, Steadfast আর পিক্সেল সেটআপ, টিমকে অর্ডার নেওয়া শেখানো, আর “কীভাবে করব” প্রশ্নের প্রথম উত্তর।",
+          "<strong>উদ্যোক্তা কমার্স:</strong> যা বাগ মনে হয়, যে পেজ লোড হয় না, বিলিং, আর বাকি সব কিছুর জন্য লাইভ চ্যাট। প্ল্যান, আপটাইম আর কুরিয়ার সংযোগের দায় আমাদের।",
+          "পার্টনার নিজের কাজের (ডিজাইন, ছবি, বিজ্ঞাপন, কপিরাইটিং) জন্য ক্লায়েন্টের কাছ থেকে আলাদা টাকা নিতে পারেন। প্ল্যানের টাকা সবসময় ক্লায়েন্ট সরাসরি উদ্যোক্তা কমার্সকে দেন; আপনি তা নেবেন না।",
+        ]) },
+        { h: "৮. ক্লায়েন্ট আপনার, আমাদের নয়", body: p("আমরা সেলার পাঠাই না, পার্টনারদের প্রকাশ্য তালিকা করি না, আর কারও কাজের সুপারিশও করি না। ক্লায়েন্ট আপনি নিজে আনেন।") },
+        { h: "৯. উদ্যোক্তা কমার্সের নাম ব্যবহার", body: ul([
+          "নিজেকে উদ্যোক্তা কমার্সের রেফারার বা পার্টনার বলে পরিচয় দিন, উদ্যোক্তা কমার্স বলে নয়।",
+          "আমাদের লোগো নিজের বলে ব্যবহার করবেন না।",
+          "আমাদের যে ফিচার নেই তার প্রতিশ্রুতি দেবেন না।",
+        ]) },
+        { h: "১০. সেলারের তথ্য", body: p("ক্লায়েন্টের দোকানে কাজ করতে গিয়ে যে তথ্য দেখেন, তা শুধু সেই সেলারের দোকান সাজাতে ও চালাতে ব্যবহার করবেন। কপি করে বাইরে নেবেন না, অন্য কোনো কাজে ব্যবহার করবেন না। বিস্তারিত <a href=\"/privacy/\">গোপনীয়তা নীতিতে</a>।") },
+        { h: "১১. শর্ত বদলানো", body: p("আমরা এই শর্ত বদলাতে পারি, ৩০ দিনের নোটিশে, আর ভবিষ্যৎ পেমেন্টের হারও বদলাতে পারি। যে কমিশন আগেই পাওনা হয়ে গেছে, তা পুরোনো শর্তেই মেটানো হবে। এই শর্ত <a href=\"/terms/\">ব্যবহারের শর্তাবলীর</a> সঙ্গে পড়তে হবে; অমিল থাকলে এই প্রোগ্রামের বিষয়ে এই শর্ত প্রযোজ্য।") },
+      ],
+    },
+    en: {
+      title: "Partner programme terms",
+      lead: "Who can join the Uddokta Commerce referral and partnership programme, what earns, when you are paid and what you agree to.",
+      updated: "15 December 2026",
+      sections: [
+        { h: "1. Who can join", body: p(
+          "People join by approval, not by signing up. Apply on WhatsApp. We pay only people we have approved.",
+        ) + ul([
+          "<strong>Referrer:</strong> a verified Uddokta Commerce account and who you are (a page, group or channel).",
+          "<strong>Partner:</strong> everything a referrer needs, plus a portfolio or Facebook page of past client work. An approved referrer can later be made a partner.",
+          "We may decline anyone, and may pause a person (new stores cannot be linked; commissions already due are still paid) or end them (nothing new becomes due) at any time.",
+        ]) },
+        { h: "2. What earns", body: ul([
+          "A store's <strong>first plan payment, once</strong>, whatever period is bought (1, 3, 6 or 12 months). Renewals, upgrades, later periods and text packs earn nothing.",
+          "Paid public plans only. Custom plans never earn a commission. A store whose first payment is on a custom plan earns nothing, and a later public-plan payment does not count as its first.",
+          "A store earns one commission, referral or partnership, never both.",
+          "Rates: <strong>referral 20%</strong>, <strong>partnership 50%</strong>. Worked out on what the client actually paid, the amount recorded in our console, with the period saving and any other discount already taken off, rounded up to whole taka.",
+          "A rate agreed for one person replaces the general rate for that person.",
+        ]) },
+        { h: "3. How a store is linked to you", body: p(
+          "There are no referral links or codes. A store an approved referrer or partner makes from their own account is linked to them, and the kind follows their level. A store made by anyone else is not linked. After making the store you hand it to your client (next section).",
+        ) },
+        { h: "4. The store is the client's", body: p(
+          "Before any commission is due you must hand the store to your client: in Settings › Team, invite the client, make them owner, then change your own role to admin. A partner keeps working as admin; a referrer may leave.",
+        ) + ul([
+          "The hand-over is done when the store has an owner who is not you, with their own verified mobile number (not yours), and you are no longer an owner.",
+          "You may not stay an owner. The client can remove you from the team at any time, and you will leave.",
+          "You cannot refer your own store. If the paying bKash number is your own, we look closer.",
+        ]) },
+        { h: "5. When a commission is due", body: ul([
+          "<strong>Both:</strong> never before the hand-over.",
+          "<strong>Referral:</strong> due as soon as we record the payment, or at the hand-over if that comes later. If the hand-over has not happened after 90 days, the commission is cancelled.",
+          "<strong>Partnership:</strong> 30 days after the payment, if the store is still on the plan, you are still on its team, and it has taken at least one real order (the team's own test orders do not count). Otherwise it is cancelled, with the reason recorded.",
+          "No commission if the payment is refunded or the store is suspended for abuse. Our refund policy has no refunds, so this should be rare.",
+          "A cancelled commission has its reason written down, and you can see it in your account.",
+        ]) },
+        { h: "6. How we pay", body: p(
+          "Once a month, everything that became due that month together, by bKash, Nagad or bank to the details you give us. A mistake in those details is yours. We keep a record of your payout details and commissions.",
+        ) },
+        { h: "7. Who does what in a partnership", body: p("In a partnership the partner does the setup and support. That work is the price of the free setup we promise on yearly plans, so we do not do it twice.") + ul([
+          "<strong>Partner:</strong> products, pictures, landing pages, store design, domain connection, Steadfast and pixel setup, teaching the team to take orders, and first answers to “how do I…”.",
+          "<strong>Uddokta:</strong> anything that looks like a bug, a page that does not load, billing, and Live chat for everything else. We stay responsible for the platform, uptime and couriers that break.",
+          "A partner may charge the client separately for their own work (design, photos, ads, copywriting). The client always pays the plan to Uddokta directly; you never collect plan money.",
+        ]) },
+        { h: "8. Your clients are yours", body: p("We do not send sellers to partners, list partners publicly or vouch for their work. You bring your own clients.") },
+        { h: "9. Using the Uddokta name", body: ul([
+          "Present yourself as an Uddokta referrer or partner, never as Uddokta.",
+          "Do not use our logo as your own.",
+          "Do not promise features we do not have.",
+        ]) },
+        { h: "10. Seller data", body: p("Use what you see in a client's store only to set up and run that seller's store. Never copy it out or use it for anything else. See our <a href=\"/en/privacy/\">Privacy policy</a>.") },
+        { h: "11. Changing these terms", body: p("We may change these terms with 30 days' notice, and the rates for future payments. A commission already due is paid under the old terms. Read this with the <a href=\"/en/terms/\">Terms of service</a>; for this programme, if they differ, these terms apply.") },
       ],
     },
   },

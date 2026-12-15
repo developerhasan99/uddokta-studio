@@ -18,7 +18,7 @@ const keys = Object.keys(legal) as LegalKey[];
   lang={lang}
   alternates={{ bn: legalPath(doc, "bn"), en: legalPath(doc, "en") }}
 >
-  <PageHero kicker={`${t.updated}: ${LEGAL_UPDATED[lang]}`} title={d.title} lead={d.lead} small>
+  <PageHero kicker={`${t.updated}: ${d.updated ?? LEGAL_UPDATED[lang]}`} title={d.title} lead={d.lead} small>
     <nav class="mt-10 flex flex-wrap gap-2" aria-label={lang === "bn" ? "আইনি পাতা" : "Legal pages"} data-reveal>
       {keys.map((k) => (
         <a href={legalPath(k, lang)} class={`inline-flex items-center h-9 px-4 rounded-control text-[13px] font-medium no-underline transition-colors ${k === doc ? "bg-paper text-ink" : "text-frame-muted shadow-[inset_0_0_0_1px_var(--color-frame-3)] hover:text-frame-ink hover:bg-frame-2"}`} aria-current={k === doc ? "page" : undefined}>{legalNames[k][lang]}</a>
