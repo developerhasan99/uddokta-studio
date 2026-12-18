@@ -23,6 +23,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
     bn: {
       title: "ব্যবহারের শর্তাবলী",
       lead: "উদ্যোক্তা কমার্সে অ্যাকাউন্ট খুললে বা দোকান চালালে এই শর্তগুলো মেনে নিচ্ছেন বলে ধরা হবে। সহজ ভাষায় লিখেছি, তবু কোথাও প্রশ্ন থাকলে আমাদের জানান।",
+      updated: "১৬ ডিসেম্বর ২০২৬",
       sections: [
         { h: "১. এই শর্ত কার জন্য", body: p(
           "উদ্যোক্তা কমার্স (এখানে “আমরা”) অনলাইন সেলারদের জন্য সফটওয়্যার: ড্যাশবোর্ড (admin.uddokta.co), ল্যান্ডিং পেজ, অনলাইন স্টোর, অর্ডার, কুরিয়ার বুকিং আর সংশ্লিষ্ট টুল। যিনি অ্যাকাউন্ট খোলেন, দোকানের মালিক এবং দোকানের টিমের সদস্য (এখানে “আপনি”), সবার জন্য এই শর্ত প্রযোজ্য।",
@@ -92,11 +93,19 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "এই শর্ত বাংলাদেশের আইন অনুযায়ী চলবে। কোনো বিরোধ হলে প্রথমে আলোচনা করে মেটানোর চেষ্টা করব। না মিটলে ঢাকার আদালতে নিষ্পত্তি হবে।",
           "বাংলা আর ইংরেজি সংস্করণে অমিল থাকলে বাংলা সংস্করণ প্রাধান্য পাবে।",
         ) },
+        { h: "১৪. রেফারেল ও পার্টনারশিপ প্রোগ্রাম", body: p(
+          "উদ্যোক্তা কমার্সের রেফারেল বা পার্টনারশিপ প্রোগ্রামে যোগ দিতে হলে আগে আমাদের হাতে অনুমোদন নিতে হবে। অনুমোদিত রেফারার বা পার্টনার নিজের অ্যাকাউন্ট থেকে যে দোকান বানান সেটি তাঁর সঙ্গে যুক্ত হয়; দোকান ক্লায়েন্টের, আর কমিশন পাওয়ার আগে দোকানটি ক্লায়েন্টকে হস্তান্তর করতে হবে (ক্লায়েন্ট মালিক, তিনি আর মালিক নন)।",
+        ) + ul([
+          "কমিশন শুধু দোকানের প্রথম পাবলিক-প্ল্যান পেমেন্টে, একবারই। রিনিউয়াল, কাস্টম প্ল্যান আর টেক্সট প্যাকে কিছু নেই। হার: রেফারেল ২০%, পার্টনারশিপ ৫০%; হিসাব হয় ক্লায়েন্ট আসলে যা দিয়েছে তার ওপর, পুরো টাকায় উপরের দিকে।",
+          "রেফারেল হস্তান্তরের পরই পাওনা; পার্টনারশিপ পেমেন্টের ৩০ দিন পর, যদি দোকান প্ল্যানে থাকে, পার্টনার টিমে থাকে আর দোকান অন্তত একটি আসল অর্ডার পেয়ে থাকে। ফেরত দেওয়া পেমেন্ট বা অপব্যবহারের কারণে সাসপেন্ড দোকান থেকে কিছু পাওনা হয় না।",
+          "পাওনা টাকা মাসে একবার বিকাশ, নগদ বা ব্যাংকে পাঠানো হয়। হার আগামী পেমেন্টের জন্য ৩০ দিনের নোটিশে বদলাতে পারে; আগে পাওনা হয়ে যাওয়া কমিশন পুরোনো শর্তেই মেটানো হয়।",
+        ]) + p("পুরো নিয়ম পড়ুন: <a href=\"/partner-terms/\">পার্টনার প্রোগ্রামের শর্ত</a>।") },
       ],
     },
     en: {
       title: "Terms of service",
       lead: "By creating an account or running a store on Uddokta Commerce, you agree to these terms. We have kept them plain; if anything is unclear, ask us.",
+      updated: "16 December 2026",
       sections: [
         { h: "1. Who these terms cover", body: p(
           "Uddokta Commerce (“we”) is software for online sellers: the dashboard (admin.uddokta.co), landing pages, online stores, orders, courier booking and related tools. These terms apply to everyone who creates an account, every store owner and every team member (“you”).",
@@ -166,6 +175,13 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "These terms are governed by the laws of Bangladesh. If we disagree, we will first try to settle it by talking. If that fails, the courts of Dhaka will decide.",
           "If the Bangla and English versions differ, the Bangla version applies.",
         ) },
+        { h: "14. Referral and partnership programme", body: p(
+          "Joining the Uddokta Commerce referral or partnership programme needs our approval first. A store an approved referrer or partner makes from their own account is linked to them; the store belongs to the client, and it must be handed over before any commission is due (the client is owner and the referrer or partner is no longer an owner).",
+        ) + ul([
+          "A commission is paid only on the store's first public-plan payment, once. Renewals, custom plans and text packs earn nothing. Rates: referral 20%, partnership 50%, worked out on what the client actually paid and rounded up to whole taka.",
+          "A referral is due after the hand-over; a partnership 30 days after the payment, if the store is still on its plan, the partner is still on its team and the store has taken at least one real order. A refunded payment or a store suspended for abuse earns nothing.",
+          "Due amounts are paid once a month by bKash, Nagad or bank. We may change the rates for future payments with 30 days' notice; commissions already due are paid under the old terms.",
+        ]) + p("Read the full rules in the <a href=\"/en/partner-terms/\">Partner programme terms</a>.") },
       ],
     },
   },
@@ -174,6 +190,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
     bn: {
       title: "গোপনীয়তা নীতি",
       lead: "আমরা কোন তথ্য রাখি, কেন রাখি, কার সঙ্গে শেয়ার হয় আর কতদিন থাকে, এই পাতায় তা লেখা আছে।",
+      updated: "১৬ ডিসেম্বর ২০২৬",
       sections: [
         { h: "১. এই নীতি কার জন্য", body: ul([
           "<strong>সেলার ও টিম:</strong> যাঁরা উদ্যোক্তা কমার্সে অ্যাকাউন্ট খোলেন। তাঁদের তথ্যের দায়িত্ব আমাদের।",
@@ -187,6 +204,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "বিলিং: প্ল্যান, পেমেন্টের পরিমাণ, মাধ্যম ও রেফারেন্স। কার্ড বা ব্যাংকের পাসওয়ার্ড আমরা কখনো নিই না।",
           "সংযোগ: কুরিয়ারের API কী (এনক্রিপ্ট করে রাখা হয়, কখনো দেখানো হয় না), পিক্সেল আইডি, নিজের ডোমেইন।",
           "সাইন-ইন: চালু সেশনের তারিখ, ভুল পাসওয়ার্ডের চেষ্টা আর যাচাই কোড (কোড শুধু হ্যাশ আকারে, ১০ মিনিটে মেয়াদ শেষ)।",
+          "পার্টনার প্রোগ্রাম: অনুমোদিত রেফারার বা পার্টনারের পেআউটের তথ্য (মাধ্যম ও নম্বর বা ব্যাংকের তথ্য) আর কমিশনের রেকর্ড হিসাব ও পেআউটের জন্য রাখি; পুরোনো পেআউটের তথ্য কার্যক্রমের লগে ঢাকা (masked) আকারে থাকে।",
         ]) },
         { h: "৩. ক্রেতার যে তথ্য দোকানের হয়ে রাখি", body: ul([
           "অর্ডার: নাম, ফোন, ঠিকানা, পণ্য, দাম, ডেলিভারির ধরন আর নোট।",
@@ -250,6 +268,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
     en: {
       title: "Privacy policy",
       lead: "What we keep, why we keep it, who it goes to and how long it stays.",
+      updated: "16 December 2026",
       sections: [
         { h: "1. Who this covers", body: ul([
           "<strong>Sellers and their teams:</strong> people with an Uddokta Commerce account. We are responsible for their data.",
@@ -263,6 +282,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Billing: plan, payment amounts, method and reference. We never ask for card or bank passwords.",
           "Connections: courier API keys (encrypted, never shown again), pixel IDs, your own domain.",
           "Sign-in: dates of active sessions, failed password attempts and verification codes (codes only as a hash, expiring in 10 minutes).",
+          "Partner programme: payout details (method and number or bank details) and commission records for approved referrers and partners, kept for payment and accounting; old payout details stay in the activity log, masked.",
         ]) },
         { h: "3. What we keep about buyers, for the store", body: ul([
           "Orders: name, phone, address, products, prices, delivery option and notes.",
