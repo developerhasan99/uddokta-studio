@@ -1,29 +1,31 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import PageHero from "../../components/PageHero.astro";
 import Cta from "../../components/Cta.astro";
 import { getCollection } from "astro:content";
+import { byNewest, bnDate, bnReadTime } from "../../blog";
 
-const posts = await getCollection("blog");
+const posts = (await getCollection("blog")).sort(byNewest);
 ---
 
-<Layout image={{ src: "/social-poster.png", width: 1731, height: 909 }} title="ব্লগ | উদ্যোক্তা কমার্স" description="অনলাইন সেলারদের জন্য বিক্রি, ডিজাইন আর ব্যবসা চালানোর লেখা।">
+<Layout image={{ src: "/social-poster.png", width: 1731, height: 909 }} title="ব্লগ: অনলাইন ব্যবসার গাইড | উদ্যোক্তা কমার্স" description="অনলাইন ব্যবসা শুরু, ল্যান্ডিং পেজ, ফেক অর্ডার কমানো, বিকাশ-নগদে অগ্রিম পেমেন্ট আর লাভের হিসাব নিয়ে বাংলাদেশের সেলারদের জন্য ধাপে ধাপে গাইড।">
   <PageHero kicker="ব্লগ" title="সেলারদের জন্য লেখা" lead="অনলাইনে বিক্রি, পেজ ডিজাইন আর ব্যবসা চালানো নিয়ে কাজের কথা।" />
   <section class="section py-20 sm:py-28">
     <div class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-      {posts.map((post) => (
+      {posts.map((post, i) => (
         <a href={`/blog/${post.slug}/`} class="group flex flex-col no-underline" data-reveal>
           <div class="overflow-hidden rounded-[16px] border border-rule bg-paper-3">
-            <img src={post.data.image} alt="" loading="lazy" class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+            <Image src={post.data.image} alt={post.data.imageAlt} widths={[400, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" loading={i < 3 ? "eager" : "lazy"} class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
           </div>
           <div class="mt-5 flex items-center gap-3 text-[13px] text-muted">
             <span class="text-primary font-medium">{post.data.category}</span>
             <span>·</span>
-            <span>{post.data.readTime}</span>
+            <span>পড়তে {bnReadTime(post.body)}</span>
           </div>
           <h2 class="mt-2 text-[19px] font-semibold tracking-tight text-ink leading-snug group-hover:text-primary transition-colors">{post.data.title}</h2>
           <p class="mt-2 text-[14.5px] text-muted leading-relaxed line-clamp-3">{post.data.description}</p>
-          <p class="mt-4 text-[13px] text-muted">{post.data.pubDate}</p>
+          <p class="mt-4 text-[13px] text-muted"><time datetime={post.data.pubDate.toISOString()}>{bnDate(post.data.pubDate)}</time></p>
         </a>
       ))}
     </div>
