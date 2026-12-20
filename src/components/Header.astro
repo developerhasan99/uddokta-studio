@@ -1,14 +1,14 @@
 ---
 import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
-import { SIGNUP_URL, LOGIN_URL, type Lang } from "../site";
+import { SIGNUP_URL, LOGIN_URL, WHATSAPP_URL, type Lang } from "../site";
 
 interface Props { lang: Lang; alternates: Partial<Record<Lang, string>>; dark?: boolean }
 const { lang, alternates, dark = false } = Astro.props;
 
 const t = {
-  bn: { features: "ফিচার", how: "কীভাবে কাজ করে", pricing: "দাম", faq: "প্রশ্ন ও উত্তর", blog: "ব্লগ", login: "লগইন", signup: "অ্যাকাউন্ট খুলুন", nav: "প্রধান মেনু", mobileNav: "মোবাইল মেনু", menu: "মেনু" },
-  en: { features: "Features", how: "How it works", pricing: "Pricing", faq: "FAQ", blog: "Blog", login: "Log in", signup: "Sign up", nav: "Main menu", mobileNav: "Mobile menu", menu: "Menu" },
+  bn: { features: "ফিচার", how: "কীভাবে কাজ করে", pricing: "দাম", faq: "প্রশ্ন ও উত্তর", blog: "ব্লগ", login: "লগইন", signup: "অ্যাকাউন্ট খুলুন", nav: "প্রধান মেনু", mobileNav: "মোবাইল মেনু", menu: "মেনু", close: "বন্ধ করুন", help: "প্রশ্ন আছে? হোয়াটসঅ্যাপে লিখুন" },
+  en: { features: "Features", how: "How it works", pricing: "Pricing", faq: "FAQ", blog: "Blog", login: "Log in", signup: "Sign up", nav: "Main menu", mobileNav: "Mobile menu", menu: "Menu", close: "Close", help: "Questions? Message us on WhatsApp" },
 }[lang];
 const home = lang === "en" ? "/en/" : "/";
 const links = [
@@ -42,29 +42,56 @@ const other = langs.find((l) => l.code !== lang)!;
       <a href={LOGIN_URL} class="btn btn-sm">{t.login}</a>
       <a href={SIGNUP_URL} class="btn btn-sm btn-primary">{t.signup}</a>
     </div>
-    <details class="md:hidden group">
-      <summary class="list-none btn btn-sm w-8 px-0 [&::-webkit-details-marker]:hidden" aria-label={t.menu}>
-        <Icon name="menu" class="group-open:hidden" />
-        <Icon name="close" class="hidden group-open:block" />
-      </summary>
-      <div class="absolute left-0 right-0 top-16 bg-paper border-b border-rule px-4 pb-4" style="box-shadow: var(--shadow-menu)">
-        <nav class="flex flex-col py-2" aria-label={t.mobileNav}>
-          {links.map((l) => <a href={l.href} class="py-2.5 text-[15px] font-medium text-ink no-underline border-b border-rule last:border-0">{l.name}</a>)}
-        </nav>
-        <div class="grid grid-cols-2 gap-2 pt-2">
-          <a href={LOGIN_URL} class="btn btn-sm">{t.login}</a>
-          <a href={SIGNUP_URL} class="btn btn-sm btn-primary">{t.signup}</a>
-        </div>
-      </div>
-    </details>
+    <button type="button" class="md:hidden btn btn-sm w-8 px-0" aria-label={t.menu} aria-haspopup="dialog" data-menu-open><Icon name="menu" /></button>
     </div>
   </div>
+  <dialog class="menu-drawer md:hidden" aria-label={t.mobileNav} data-menu>
+    <div class="menu-drawer__panel spot" tabindex="-1" autofocus>
+      <div class="dots absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <div class="spot-light absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <div class="relative flex h-16 items-center justify-between px-5">
+        <Logo lang={lang} dark />
+        <button type="button" class="menu-drawer__close" aria-label={t.close} data-menu-close><Icon name="close" /></button>
+      </div>
+      <nav class="relative flex-1 overflow-y-auto px-5 pt-6" aria-label={t.mobileNav}>
+        {links.map((l, i) => (
+          <a href={l.href} class="menu-drawer__link" style={`--i:${i}`}>
+            <span>{l.name}</span><Icon name="arrow" size={18} />
+          </a>
+        ))}
+      </nav>
+      <div class="menu-drawer__foot relative px-5 pt-5" style={`--i:${links.length}`}>
+        <div class="grid grid-cols-2 gap-2">
+          <a href={LOGIN_URL} class="btn btn-ghost-dark h-11">{t.login}</a>
+          <a href={SIGNUP_URL} class="btn btn-primary h-11">{t.signup}</a>
+        </div>
+        <a href={WHATSAPP_URL} class="mt-5 inline-flex items-center gap-2 text-sm text-frame-muted hover:text-frame-ink no-underline"><Icon name="message" size={16} /> {t.help}</a>
+      </div>
+    </div>
+  </dialog>
 </header>
 <script>
-  // Close the phone menu after a link is tapped (anchor links stay on the same page).
-  document.querySelectorAll("header details a").forEach((a) =>
-    a.addEventListener("click", () => a.closest("details")?.removeAttribute("open")),
-  );
+  // Phone menu: a <dialog> drawer that slides in from the right (CSS in global.css, .menu-drawer). Closing waits for
+  // the slide-out before the dialog really closes; Esc, the backdrop and any link close it.
+  const menu = document.querySelector<HTMLDialogElement>("[data-menu]");
+  if (menu) {
+    const shut = () => {
+      if (!menu.open || menu.dataset.closing) return;
+      menu.dataset.closing = "1";
+      menu.classList.remove("is-open");
+      const done = () => { menu.close(); delete menu.dataset.closing; document.documentElement.style.overflow = ""; };
+      matchMedia("(prefers-reduced-motion: reduce)").matches ? done() : setTimeout(done, 320);
+    };
+    document.querySelector("[data-menu-open]")?.addEventListener("click", () => {
+      menu.showModal();
+      document.documentElement.style.overflow = "hidden";
+      requestAnimationFrame(() => menu.classList.add("is-open"));
+    });
+    menu.querySelector("[data-menu-close]")?.addEventListener("click", shut);
+    menu.addEventListener("cancel", (e) => { e.preventDefault(); shut(); });
+    menu.addEventListener("click", (e) => { if (e.target === menu) shut(); });
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", shut));
+  }
   // Keep the reader's section (#faq etc.) when switching language.
   document.querySelectorAll<HTMLAnchorElement>("[data-lang-switch]").forEach((a) =>
     a.addEventListener("click", () => { if (location.hash) a.hash = location.hash; }),

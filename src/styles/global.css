@@ -165,3 +165,23 @@ body {
 .doc-table tr:first-child td { border-top: 0; }
 .doc-table thead + tbody tr:first-child td { @apply border-t border-rule; }
 [data-doc-link][aria-current] { @apply border-primary font-medium text-ink; }
+
+/* Phone menu drawer (Header.astro): full height from the right, on the hero's dark dotted background with the green
+   glow; links rise in one after another. JS adds .is-open after showModal so the slide runs both ways. */
+.menu-drawer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; }
+.menu-drawer::backdrop { background: oklch(0% 0 0 / 0.5); backdrop-filter: blur(4px); opacity: 0; transition: opacity 320ms ease; }
+.menu-drawer.is-open::backdrop { opacity: 1; }
+.menu-drawer__panel { position: absolute; inset: 0 0 0 auto; display: flex; flex-direction: column; width: min(420px, 88vw); padding-bottom: max(24px, env(safe-area-inset-bottom)); overflow: hidden; background: var(--color-frame); color: var(--color-frame-ink); box-shadow: -40px 0 120px -40px oklch(60% 0.15 155 / 0.45), inset 1px 0 0 var(--color-frame-2); transform: translateX(100%); transition: transform 420ms cubic-bezier(.22, 1, .36, 1); --mx: 80%; --my: 18%; }
+.menu-drawer:not(.is-open) .menu-drawer__panel { transition-duration: 300ms; transition-timing-function: cubic-bezier(.4, 0, 1, 1); }
+.menu-drawer.is-open .menu-drawer__panel { transform: none; }
+.menu-drawer__panel:focus { outline: none; }
+.menu-drawer__close { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 999px; color: var(--color-frame-ink); box-shadow: inset 0 0 0 1px var(--color-frame-3); transition: background 200ms, transform 300ms; }
+.menu-drawer__close:hover { background: var(--color-frame-2); transform: rotate(90deg); }
+.menu-drawer__link { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid var(--color-frame-2); color: var(--color-frame-ink); font-size: 26px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; text-decoration: none; }
+.menu-drawer__link svg { color: var(--color-frame-muted); transition: transform 250ms, color 250ms; }
+.menu-drawer__link:hover svg, .menu-drawer__link:focus-visible svg { color: var(--color-frame-active); transform: translateX(4px); }
+.menu-drawer__link, .menu-drawer__foot { opacity: 0; transform: translateX(24px); transition: opacity 400ms ease, transform 500ms cubic-bezier(.22, 1, .36, 1); }
+.menu-drawer.is-open .menu-drawer__link, .menu-drawer.is-open .menu-drawer__foot { opacity: 1; transform: none; transition-delay: calc(120ms + var(--i) * 50ms); }
+@media (prefers-reduced-motion: reduce) {
+  .menu-drawer__panel, .menu-drawer__link, .menu-drawer__foot, .menu-drawer::backdrop { transition: none !important; }
+}
