@@ -212,10 +212,15 @@ export const groups: Group[] = [
           p(
             "কোড না লিখেই Claude বা ChatGPT-কে দোকানের কাজে লাগান: “আজ কয়টা অর্ডার এসেছে?”, “গত সপ্তাহের বিক্রি কেমন?”, “এই অর্ডারটা কনফার্ম করো”, “মধুর স্টক ২০ করে দাও” বা “এই ছবি দিয়ে একটা পণ্য বানাও”। কোনো কী কপি করতে হয় না।",
           ) + "<ol>" + [
-            "Claude-এ <strong>Settings › Connectors › Add custom connector</strong>-এ যান (ChatGPT-এ Settings › Connectors)।",
+            "Claude-এ <strong>Settings › Connectors › Add custom connector</strong>-এ যান।",
             `নাম দিন <code>Uddokta</code>, ঠিকানা দিন <code>https://admin.uddokta.co/api/mcp</code>।`,
             "<strong>Connect</strong> চাপুন। উদ্যোক্তার পাতা খুলবে: সাইন ইন করুন, কোন দোকান (একাধিকও বাছতে পারেন) আর অনুমতি (শুধু দেখা, বা দেখা ও বদলানো) বেছে <strong>অনুমতি দিন</strong> চাপুন।",
             "চ্যাটে Uddokta চালু করে কাজ বলুন। একাধিক দোকান দিলে বলুন “অমুক দোকানে যাও”।",
+          ].map((i) => `<li>${i}</li>`).join("") + "</ol>" + p("<strong>ChatGPT-এ</strong> (পেইড প্ল্যানে; ব্যবসায়িক অ্যাকাউন্টে অ্যাডমিনকে চালু করতে হতে পারে):") + "<ol>" + [
+            "<strong>Settings › Apps & Connectors › Advanced</strong>-এ গিয়ে <strong>Developer mode</strong> চালু করুন।",
+            `<strong>Apps & Connectors</strong>-এ <strong>Create</strong> চাপুন। নাম দিন <code>Uddokta</code>, ঠিকানা <code>https://admin.uddokta.co/api/mcp</code>, Authentication-এ <strong>OAuth</strong> বেছে নিন।`,
+            "উদ্যোক্তার পাতা খুললে দোকান ও অনুমতি বেছে <strong>অনুমতি দিন</strong> চাপুন।",
+            "নতুন চ্যাটে <strong>+</strong> চেপে Developer mode থেকে Uddokta বেছে কাজ বলুন।",
           ].map((i) => `<li>${i}</li>`).join("") + "</ol>" + ul([
             "যা পারে: অর্ডার খোঁজা ও দেখা, অর্ডারের অবস্থা, নোট ও ট্যাগ বদলানো, নতুন অর্ডার নেওয়া; পণ্য, স্টক, কাস্টমার, কালেকশন আর বিক্রির হিসাব দেখা; স্টক বদলানো; পণ্য বানানো (সবসময় খসড়া হিসেবে, আপনি দেখে চালু করবেন) ও বদলানো; লিংক থেকে ছবি যোগ করা।",
             "যা পারে না: পণ্য বা অর্ডার মোছা, দাম বা মোট টাকা নিজে বসানো (উদ্যোক্তা নিজে হিসাব করে), টিম, বিলিং বা সেটিংস বদলানো।",
@@ -225,10 +230,15 @@ export const groups: Group[] = [
           p(
             "Put Claude or ChatGPT to work on your store without writing code: “How many orders came in today?”, “How were last week's sales?”, “Confirm this order”, “Set the honey's stock to 20” or “Make a product with this picture”. No key to copy.",
           ) + "<ol>" + [
-            "In Claude, go to <strong>Settings › Connectors › Add custom connector</strong> (in ChatGPT, Settings › Connectors).",
+            "In Claude, go to <strong>Settings › Connectors › Add custom connector</strong>.",
             `Name it <code>Uddokta</code> and give the address <code>https://admin.uddokta.co/api/mcp</code>.`,
             "Press <strong>Connect</strong>. An Uddokta page opens: sign in, pick the store (or several) and the access (read only, or read and change), and press <strong>Allow</strong>.",
             "Turn Uddokta on in a chat and ask. With several stores, say “switch to my other store”.",
+          ].map((i) => `<li>${i}</li>`).join("") + "</ol>" + p("<strong>In ChatGPT</strong> (paid plans; on business accounts an admin may need to allow it):") + "<ol>" + [
+            "Go to <strong>Settings › Apps & Connectors › Advanced</strong> and turn on <strong>Developer mode</strong>.",
+            `In <strong>Apps & Connectors</strong>, press <strong>Create</strong>. Name it <code>Uddokta</code>, give the address <code>https://admin.uddokta.co/api/mcp</code> and choose <strong>OAuth</strong> for authentication.`,
+            "When the Uddokta page opens, pick the store and the access and press <strong>Allow</strong>.",
+            "In a new chat, press <strong>+</strong>, choose Uddokta under Developer mode, and ask.",
           ].map((i) => `<li>${i}</li>`).join("") + "</ol>" + ul([
             "What it can do: find and read orders, change an order's status, note and tags, place new orders; read products, stock, customers, collections and sales figures; set stock; create products (always as drafts for you to check and publish) and change them; add pictures from a link.",
             "What it cannot do: delete products or orders, set prices or totals itself (Uddokta works them out), or change your team, billing or settings.",
