@@ -206,6 +206,38 @@ export const groups: Group[] = [
         ),
       },
       {
+        id: "ai-apps",
+        title: L("Claude ও ChatGPT-এ যুক্ত করুন", "Connect Claude or ChatGPT"),
+        body: L(
+          p(
+            "কোড না লিখেই Claude বা ChatGPT-কে দোকানের কাজে লাগান: “আজ কয়টা অর্ডার এসেছে?”, “গত সপ্তাহের বিক্রি কেমন?”, “এই অর্ডারটা কনফার্ম করো”, “মধুর স্টক ২০ করে দাও” বা “এই ছবি দিয়ে একটা পণ্য বানাও”। কোনো কী কপি করতে হয় না।",
+          ) + "<ol>" + [
+            "Claude-এ <strong>Settings › Connectors › Add custom connector</strong>-এ যান (ChatGPT-এ Settings › Connectors)।",
+            `নাম দিন <code>Uddokta</code>, ঠিকানা দিন <code>https://admin.uddokta.co/api/mcp</code>।`,
+            "<strong>Connect</strong> চাপুন। উদ্যোক্তার পাতা খুলবে: সাইন ইন করুন, কোন দোকান (একাধিকও বাছতে পারেন) আর অনুমতি (শুধু দেখা, বা দেখা ও বদলানো) বেছে <strong>অনুমতি দিন</strong> চাপুন।",
+            "চ্যাটে Uddokta চালু করে কাজ বলুন। একাধিক দোকান দিলে বলুন “অমুক দোকানে যাও”।",
+          ].map((i) => `<li>${i}</li>`).join("") + "</ol>" + ul([
+            "যা পারে: অর্ডার খোঁজা ও দেখা, অর্ডারের অবস্থা, নোট ও ট্যাগ বদলানো, নতুন অর্ডার নেওয়া; পণ্য, স্টক, কাস্টমার, কালেকশন আর বিক্রির হিসাব দেখা; স্টক বদলানো; পণ্য বানানো (সবসময় খসড়া হিসেবে, আপনি দেখে চালু করবেন) ও বদলানো; লিংক থেকে ছবি যোগ করা।",
+            "যা পারে না: পণ্য বা অর্ডার মোছা, দাম বা মোট টাকা নিজে বসানো (উদ্যোক্তা নিজে হিসাব করে), টিম, বিলিং বা সেটিংস বদলানো।",
+            "শুধু দোকানের মালিক বা অ্যাডমিন যুক্ত করতে পারেন, আর এটি আছে Growth ও Pro প্ল্যানে। সীমা API-এর মতোই: মিনিটে ৬০টি অনুরোধ।",
+            "সংযোগ বন্ধ করতে: দোকানের <strong>Settings › API keys › Connected AI apps</strong>-এ <strong>বিচ্ছিন্ন করুন</strong>।",
+          ]) + "<blockquote>" + "AI অ্যাপ ক্রেতার নাম, ফোন ও ঠিকানা দেখতে পারে, আর সেগুলো সেই অ্যাপের প্রতিষ্ঠানে যায় (আমাদের গোপনীয়তা নীতি দেখুন)। বদলানোর অনুমতি দিলে, বড় কোনো পরিবর্তনের আগে AI কী করবে তা পড়ে নিন।" + "</blockquote>",
+          p(
+            "Put Claude or ChatGPT to work on your store without writing code: “How many orders came in today?”, “How were last week's sales?”, “Confirm this order”, “Set the honey's stock to 20” or “Make a product with this picture”. No key to copy.",
+          ) + "<ol>" + [
+            "In Claude, go to <strong>Settings › Connectors › Add custom connector</strong> (in ChatGPT, Settings › Connectors).",
+            `Name it <code>Uddokta</code> and give the address <code>https://admin.uddokta.co/api/mcp</code>.`,
+            "Press <strong>Connect</strong>. An Uddokta page opens: sign in, pick the store (or several) and the access (read only, or read and change), and press <strong>Allow</strong>.",
+            "Turn Uddokta on in a chat and ask. With several stores, say “switch to my other store”.",
+          ].map((i) => `<li>${i}</li>`).join("") + "</ol>" + ul([
+            "What it can do: find and read orders, change an order's status, note and tags, place new orders; read products, stock, customers, collections and sales figures; set stock; create products (always as drafts for you to check and publish) and change them; add pictures from a link.",
+            "What it cannot do: delete products or orders, set prices or totals itself (Uddokta works them out), or change your team, billing or settings.",
+            "Only a store's owners and admins can connect it, and it is included in the Growth and Pro plans. The limit is the API's: 60 requests a minute.",
+            "To disconnect: <strong>Settings › API keys › Connected AI apps › Disconnect</strong> in the store's dashboard.",
+          ]) + "<blockquote>" + "An AI app can see buyers' names, phones and addresses, and they go to the company behind it (see our privacy policy). If you allow changes, read what the AI says it will do before a big change." + "</blockquote>",
+        ),
+      },
+      {
         id: "keys",
         title: L("API কী", "API keys"),
         body: L(
