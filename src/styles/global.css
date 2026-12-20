@@ -167,21 +167,30 @@ body {
 [data-doc-link][aria-current] { @apply border-primary font-medium text-ink; }
 
 /* Phone menu drawer (Header.astro): full height from the right, on the hero's dark dotted background with the green
-   glow; links rise in one after another. JS adds .is-open after showModal so the slide runs both ways. */
+   glow; links rise in one after another. JS adds .is-open right after showModal, and .is-closing (instead) for the
+   320ms before close(). Both ways are keyframe animations: a transition cannot start on an element that was hidden a
+   moment ago, nor take over from a finished animation, so either would make the drawer jump. */
 .menu-drawer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; }
-.menu-drawer::backdrop { background: oklch(0% 0 0 / 0.5); backdrop-filter: blur(4px); opacity: 0; transition: opacity 320ms ease; }
-.menu-drawer.is-open::backdrop { opacity: 1; }
-.menu-drawer__panel { position: absolute; inset: 0 0 0 auto; display: flex; flex-direction: column; width: min(420px, 88vw); padding-bottom: max(24px, env(safe-area-inset-bottom)); overflow: hidden; background: var(--color-frame); color: var(--color-frame-ink); box-shadow: -40px 0 120px -40px oklch(60% 0.15 155 / 0.45), inset 1px 0 0 var(--color-frame-2); transform: translateX(100%); transition: transform 420ms cubic-bezier(.22, 1, .36, 1); --mx: 80%; --my: 18%; }
-.menu-drawer:not(.is-open) .menu-drawer__panel { transition-duration: 300ms; transition-timing-function: cubic-bezier(.4, 0, 1, 1); }
-.menu-drawer.is-open .menu-drawer__panel { transform: none; }
+.menu-drawer::backdrop { background: oklch(0% 0 0 / 0.5); backdrop-filter: blur(4px); }
+.menu-drawer__panel { position: absolute; inset: 0 0 0 auto; display: flex; flex-direction: column; width: min(420px, 88vw); padding-bottom: max(24px, env(safe-area-inset-bottom)); overflow: hidden; background: var(--color-frame); color: var(--color-frame-ink); box-shadow: -40px 0 120px -40px oklch(60% 0.15 155 / 0.45), inset 1px 0 0 var(--color-frame-2); will-change: transform; --mx: 80%; --my: 18%; }
 .menu-drawer__panel:focus { outline: none; }
+.menu-drawer.is-open::backdrop { animation: menu-fade 400ms ease both; }
+.menu-drawer.is-open .menu-drawer__panel { animation: menu-slide 560ms cubic-bezier(.22, 1, .36, 1) both; }
+.menu-drawer.is-open .menu-drawer__link, .menu-drawer.is-open .menu-drawer__foot { animation: menu-rise 600ms cubic-bezier(.22, 1, .36, 1) calc(140ms + var(--i) * 55ms) both; }
+.menu-drawer.is-closing::backdrop { animation: menu-fade-out 320ms ease both; }
+.menu-drawer.is-closing .menu-drawer__panel { animation: menu-slide-out 320ms cubic-bezier(.55, 0, .7, .2) both; }
+.menu-drawer.is-closing .menu-drawer__link, .menu-drawer.is-closing .menu-drawer__foot { animation: menu-fade-out 160ms ease both; }
+@keyframes menu-slide { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes menu-rise { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes menu-fade { from { opacity: 0; } to { opacity: 1; } }
+/* Closing has its own names: reusing an opening one would only reverse the finished animation, which snaps. */
+@keyframes menu-slide-out { from { transform: none; } to { transform: translateX(100%); } }
+@keyframes menu-fade-out { from { opacity: 1; } to { opacity: 0; } }
 .menu-drawer__close { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 999px; color: var(--color-frame-ink); box-shadow: inset 0 0 0 1px var(--color-frame-3); transition: background 200ms, transform 300ms; }
 .menu-drawer__close:hover { background: var(--color-frame-2); transform: rotate(90deg); }
 .menu-drawer__link { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid var(--color-frame-2); color: var(--color-frame-ink); font-size: 26px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; text-decoration: none; }
 .menu-drawer__link svg { color: var(--color-frame-muted); transition: transform 250ms, color 250ms; }
 .menu-drawer__link:hover svg, .menu-drawer__link:focus-visible svg { color: var(--color-frame-active); transform: translateX(4px); }
-.menu-drawer__link, .menu-drawer__foot { opacity: 0; transform: translateX(24px); transition: opacity 400ms ease, transform 500ms cubic-bezier(.22, 1, .36, 1); }
-.menu-drawer.is-open .menu-drawer__link, .menu-drawer.is-open .menu-drawer__foot { opacity: 1; transform: none; transition-delay: calc(120ms + var(--i) * 50ms); }
 @media (prefers-reduced-motion: reduce) {
-  .menu-drawer__panel, .menu-drawer__link, .menu-drawer__foot, .menu-drawer::backdrop { transition: none !important; }
+  .menu-drawer::backdrop, .menu-drawer__panel, .menu-drawer__link, .menu-drawer__foot { animation: none !important; }
 }

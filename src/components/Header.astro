@@ -76,16 +76,15 @@ const other = langs.find((l) => l.code !== lang)!;
   const menu = document.querySelector<HTMLDialogElement>("[data-menu]");
   if (menu) {
     const shut = () => {
-      if (!menu.open || menu.dataset.closing) return;
-      menu.dataset.closing = "1";
-      menu.classList.remove("is-open");
-      const done = () => { menu.close(); delete menu.dataset.closing; document.documentElement.style.overflow = ""; };
+      if (!menu.open || menu.classList.contains("is-closing")) return;
+      menu.classList.replace("is-open", "is-closing");
+      const done = () => { menu.close(); menu.classList.remove("is-closing"); document.documentElement.style.overflow = ""; };
       matchMedia("(prefers-reduced-motion: reduce)").matches ? done() : setTimeout(done, 320);
     };
     document.querySelector("[data-menu-open]")?.addEventListener("click", () => {
       menu.showModal();
       document.documentElement.style.overflow = "hidden";
-      requestAnimationFrame(() => menu.classList.add("is-open"));
+      menu.classList.add("is-open"); // the slide in is a CSS animation (global.css, .menu-drawer)
     });
     menu.querySelector("[data-menu-close]")?.addEventListener("click", shut);
     menu.addEventListener("cancel", (e) => { e.preventDefault(); shut(); });
