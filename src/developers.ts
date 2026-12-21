@@ -616,19 +616,49 @@ export const groups: Group[] = [
         ],
       },
       {
+        id: "analytics-media",
+        title: L("হিসাব ও ছবি", "Analytics and pictures"),
+        endpoints: [
+          {
+            method: "GET", path: "/analytics",
+            text: L("বিক্রি, অর্ডার, ডেলিভারি হওয়া বিক্রি, লাভ, ফেরত আর কাস্টমার: এই সময় (<code>now</code>) আর ঠিক আগের একই কয়েক দিন (<code>before</code>), পাশাপাশি দিনভিত্তিক সারি, সেরা পণ্য, উৎস, এলাকা আর ঘণ্টা। দিন গোনা হয় বাংলাদেশের সময়ে, অর্ডার নেওয়ার দিন ধরে।", "Sales, orders, delivered sales, profit, returns and customers for the period (<code>now</code>) and the same number of days just before (<code>before</code>), with the daily series, top products, sources, areas and hours. Days are Bangladesh days, by when the order was placed."),
+            query: [{ name: "days", type: "number", text: L("7, 30, 90 বা 365 (ফাঁকা: 30)", "7, 30, 90 or 365 (default 30)") }],
+            request: curl("GET", "/analytics?days=30"),
+            response: json({
+              days: 30,
+              now: { sales: 184500, orders: 162, delivered: 118, returned: 9, cancelled: 11, revenue: 131200, cost: 78400, profit: 52800, customers: 140, newCustomers: 97 },
+              before: { sales: 151200, orders: 139, delivered: 101, returned: 12, cancelled: 8, revenue: 112900, cost: 68100, profit: 44800, customers: 121, newCustomers: 88 },
+              series: "…", top: "…", sources: "…", areas: "…", hours: "…",
+            }),
+            notes: L("লাভ = ডেলিভারি হওয়া বিক্রি − কেনা দাম।", "Profit = delivered sales − buying price."),
+          },
+          {
+            method: "POST", path: "/media/import",
+            text: L("সর্বজনীন <code>https</code> লিংক থেকে একটি ছবি মিডিয়া গ্যালারিতে যোগ করে (JPG, PNG, WebP বা AVIF; WebP-তে বদলানো হয়, প্ল্যানের স্টোরেজে গোনা হয়)। ফেরত আসা <code>id</code> পণ্যের <code>mediaIds</code>-এ দিন। লেখার অনুমতির কী লাগে।", "Adds a picture to the media gallery from a public <code>https</code> link (JPG, PNG, WebP or AVIF; converted to WebP, counted against the plan's storage). Put the returned <code>id</code> in a product's <code>mediaIds</code>. Needs a write key."),
+            body: [
+              { name: "url", type: "string", text: L("ছবির সর্বজনীন https লিংক", "The picture's public https link") },
+              { name: "alt", type: "string", text: L("ছবির বিবরণ (ঐচ্ছিক)", "Alt text (optional)") },
+            ],
+            request: curl("POST", "/media/import", { url: "https://example.com/panjabi.jpg", alt: "সুতির পাঞ্জাবি" }),
+            response: json({ id: id.media, name: "panjabi.jpg", alt: "সুতির পাঞ্জাবি", width: 1200, height: 1500, sizeBytes: 148231, sourceFormat: "jpeg", source: "store", createdAt: "2026-12-21T06:12:40.112Z", url: "https://…/panjabi.webp", thumbUrl: "https://…/panjabi-thumb.webp" }),
+            notes: L("ব্যক্তিগত বা লোকাল ঠিকানা নেওয়া হয় না। স্টোরেজ ভরা থাকলে <code>storageFull</code>।", "Private and local addresses are refused. A full storage answers <code>storageFull</code>."),
+          },
+        ],
+      },
+      {
         id: "not-yet",
         title: L("এখনো যা নেই", "Not available yet"),
         body: L(
           ul([
             "ওয়েবহুক (নতুন অর্ডার বা অবস্থা বদলালে আপনার সার্ভারে খবর)। এখন নিয়মিত <code>GET /orders</code> দিয়ে দেখে নিন।",
             "API দিয়ে কিছু মোছা।",
-            "ছবি আপলোড (ড্যাশবোর্ডের মিডিয়া গ্যালারিতে তুলে তার ID ব্যবহার করুন)।",
+            "ফাইল থেকে ছবি আপলোড (লিংক থেকে যোগ করতে <code>POST /media/import</code>)।",
             "ডিসকাউন্ট, ল্যান্ডিং পেজ আর স্টোর পেজ।",
           ]),
           ul([
             "Webhooks (a call to your server when an order arrives or changes). For now, check <code>GET /orders</code> on a schedule.",
             "Deleting anything through the API.",
-            "Uploading pictures (upload them in the dashboard's media gallery and use their IDs).",
+            "Uploading picture files (to add one from a link, use <code>POST /media/import</code>).",
             "Discounts, landing pages and store pages.",
           ]),
         ),

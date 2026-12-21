@@ -5,7 +5,7 @@ import type { Lang } from "./site";
 type Pair = { bn: string; en: string };
 export type ToolKey =
   | "onlineStore" | "customDomain" | "courierBooking" | "discounts" | "fakeOrderProtection"
-  | "incompleteOrders" | "repeatSales" | "analytics" | "adTracking" | "api";
+  | "incompleteOrders" | "repeatSales" | "analytics" | "adTracking" | "api" | "liveSupport";
 
 export type Plan = {
   id: string;
@@ -38,14 +38,14 @@ export const plans: Plan[] = [
     name: { bn: "স্টার্টার", en: "Starter" },
     tagline: { bn: "নিয়মিত অর্ডার আসা নতুন ব্যবসার জন্য", en: "For new businesses with regular orders" },
     price: 499, periods: { 3: 1419, 6: 2699, 12: 4999 }, orders: 500, products: 200, landingPages: 15, team: 3, storageMb: 2048, buyerSms: 50,
-    tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "adTracking"],
+    tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "adTracking", "liveSupport"],
   },
   {
     id: "growth",
     name: { bn: "গ্রোথ", en: "Growth" },
     tagline: { bn: "টিম আর নিজের ব্র্যান্ড নিয়ে বাড়তে থাকা ব্যবসার জন্য", en: "For growing brands with a team" },
     price: 999, periods: { 3: 2849, 6: 5399, 12: 9999 }, orders: 1500, products: 300, landingPages: 50, team: 6, storageMb: 10240, buyerSms: 100,
-    tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking", "api"],
+    tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking", "api", "liveSupport"],
     popular: true,
   },
   {
@@ -53,7 +53,7 @@ export const plans: Plan[] = [
     name: { bn: "প্রো", en: "Pro" },
     tagline: { bn: "অনেক পণ্য আর বড় টিমের জন্য", en: "For large catalogues and bigger teams" },
     price: 1999, periods: { 3: 5699, 6: 10799, 12: 19999 }, orders: 3000, products: 500, landingPages: 100, team: 15, storageMb: 30720, buyerSms: 200,
-    tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking", "api"],
+    tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking", "api", "liveSupport"],
   },
 ];
 
@@ -71,16 +71,20 @@ export const tools: { key: ToolKey; name: Pair; about: Pair }[] = [
   { key: "repeatSales", name: { bn: "রিপিট সেল", en: "Repeat sales" }, about: { bn: "আগের ক্রেতাদের আবার কেনার জন্য কল লিস্ট", en: "A call list of past buyers ready to buy again" } },
   { key: "adTracking", name: { bn: "বিজ্ঞাপন ট্র্যাকিং", en: "Ad tracking" }, about: { bn: "Meta ও TikTok পিক্সেল, অর্ডার রিপোর্টসহ", en: "Meta and TikTok pixels, reporting orders" } },
   { key: "analytics", name: { bn: "হিসাব ও লাভ", en: "Analytics and profit" }, about: { bn: "বিক্রি, ফেরত আর কেনা দাম বাদে আসল লাভ", en: "Sales, returns and real profit after buying price" } },
-  { key: "api", name: { bn: "REST API", en: "REST API" }, about: { bn: "নিজের সফটওয়্যার, শিট বা অ্যাপের সাথে পণ্য, স্টক আর অর্ডার জুড়ুন", en: "Connect products, stock and orders to your own software, sheet or app" } },
+  { key: "api", name: { bn: "এআই অ্যাপ আর REST API", en: "AI apps and REST API" }, about: { bn: "Claude বা ChatGPT দিয়ে দোকান চালান, বা নিজের সফটওয়্যার আর শিট জুড়ুন", en: "Run your store from Claude or ChatGPT, or connect your own software and sheets" } },
+  { key: "liveSupport", name: { bn: "লাইভ সাপোর্ট চ্যাট", en: "Live support chat" }, about: { bn: "ড্যাশবোর্ড থেকেই উদ্যোক্তা টিমের সাথে চ্যাট, স্ক্রিনশটসহ", en: "Chat with the Uddokta team from the dashboard, with screenshots" } },
   { key: "customDomain", name: { bn: "নিজের ডোমেইন", en: "Own domain" }, about: { bn: "yourshop.com-এ আপনার স্টোর আর পেজ", en: "Your store and pages on yourshop.com" } },
 ];
 
 // In every plan, free included.
 export const included: Pair[] = [
   { bn: "অর্ডার ফর্মসহ ল্যান্ডিং পেজ বিল্ডার", en: "Landing page builder with order form" },
-  { bn: "অর্ডার ম্যানেজমেন্ট, স্ট্যাটাস আর ইনভয়েস প্রিন্ট", en: "Order management, statuses and printed invoices" },
+  { bn: "অর্ডার ম্যানেজমেন্ট আর স্ট্যাটাস", en: "Order management and statuses" },
   { bn: "পণ্য, ভ্যারিয়েন্ট, স্টক আর মিডিয়া গ্যালারি", en: "Products, variants, stock and media gallery" },
   { bn: "নিজে ডেলিভারি আর ডেলিভারি চার্জের নিয়ম", en: "Self delivery and delivery charge rules" },
+  { bn: "বিকাশ, নগদ, রকেট বা ব্যাংকে অগ্রিম পেমেন্ট", en: "Advance payment by bKash, Nagad, Rocket or bank" },
+  { bn: "থার্মাল প্রিন্টারে বারকোডসহ লেবেল", en: "Barcode labels for thermal printers" },
+  { bn: "Shopify আর WooCommerce থেকে পণ্য ইমপোর্ট", en: "Product import from Shopify and WooCommerce" },
   { bn: "পুরো ড্যাশবোর্ড বাংলা ও ইংরেজিতে", en: "The whole dashboard in Bangla and English" },
   { bn: "প্রতি অর্ডারে কোনো কমিশন নেই", en: "No commission on any order" },
 ];
