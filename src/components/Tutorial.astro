@@ -1,0 +1,127 @@
+---
+// One tutorial: its video, then the written guide. src/pages/tutorials/[slug].astro and src/pages/en/tutorials/[slug].astro.
+// The video loads from YouTube (youtube-nocookie.com) only when the visitor presses play; until then it is our own
+// thumbnail linking to the video, which is also what works without JavaScript.
+import { Image, getImage } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import PageHero from "./PageHero.astro";
+import Cta from "./Cta.astro";
+import Icon from "./Icon.astro";
+import LessonIndex from "./LessonIndex.astro";
+import { BRAND, SIGNUP_URL, type Lang } from "../site";
+import { num } from "../pricing";
+import { topics, lessons, lessonPath, lessonText, lessonThumb, tutorialsPath, type Lesson } from "../tutorials";
+
+interface Props { lang: Lang; lesson: Lesson }
+const { lang, lesson } = Astro.props;
+const { Content } = lessonText(lesson.slug, lang);
+const thumb = lessonThumb(lesson.slug);
+const topic = topics.find((x) => x.key === lesson.topic)!;
+const prev = lessons[lesson.n - 2];
+const next = lessons[lesson.n];
+const t = {
+  bn: {
+    lesson: "পাঠ", minutes: "মিনিট", all: "সব টিউটোরিয়াল", play: "ভিডিও চালান", prev: "আগের পাঠ", next: "পরের পাঠ", videoNote: "",
+    tryTitle: "নিজের দোকানে করে দেখুন", tryLead: "অ্যাকাউন্ট খোলা ফ্রি। এই পাঠের সব কাজ ড্যাশবোর্ডে সাথে সাথে করতে পারবেন।", signup: "ফ্রিতে শুরু করুন",
+    cta: "আজই দোকান চালু করুন", ctaLead: "অ্যাকাউন্ট খুলুন, দোকানের নাম দিন, একটি পণ্য যোগ করুন। বাকিটা এই পাঠগুলোতে আছে।",
+  },
+  en: {
+    lesson: "Lesson", minutes: "min", all: "All tutorials", play: "Play the video", prev: "Previous lesson", next: "Next lesson", videoNote: "The video is narrated in Bangla; the guide below is in English.",
+    tryTitle: "Try it in your own store", tryLead: "Opening an account is free. You can do everything in this lesson in the dashboard straight away.", signup: "Start for free",
+    cta: "Open your store today", ctaLead: "Open an account, name your store and add a product. The rest is in these lessons.",
+  },
+}[lang];
+const share = thumb && (await getImage({ src: thumb, width: 1200, format: "jpg" }));
+const image = share ? { src: share.src, width: Number(share.attributes.width), height: Number(share.attributes.height) } : undefined;
+const alternates = { bn: lessonPath(lesson.slug, "bn"), en: lessonPath(lesson.slug, "en") };
+---
+
+<Layout lang={lang} alternates={alternates} image={image} imageAlt={lesson.title[lang]} title={`${lesson.title[lang]} | ${t.lesson} ${num(lesson.n, lang)} | ${BRAND[lang]}`} description={lesson.summary[lang]}>
+  <PageHero kicker={`${t.lesson} ${num(lesson.n, lang)} · ${topic.title[lang]} · ${num(lesson.minutes, lang)} ${t.minutes}`} title={lesson.title[lang]} lead={lesson.summary[lang]} small class="pb-14 sm:pb-20">
+    <div class="mt-8 text-[14px]" data-reveal>
+      <a href={tutorialsPath(lang)} class="inline-flex items-center gap-1.5 font-medium text-frame-muted hover:text-frame-ink no-underline"><Icon name="back" size={15} /> {t.all}</a>
+    </div>
+  </PageHero>
+  <div class="section pt-8 pb-20 sm:pb-28 lg:pt-14 lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-14">
+  <aside class="hidden lg:block" aria-label={t.all}>
+    <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pb-6 -ml-3 relative" data-lesson-index>
+      <LessonIndex lang={lang} current={lesson.slug} />
+    </div>
+  </aside>
+  <article class="min-w-0 max-w-3xl">
+    <details class="lesson-fold mb-8 rounded-box border border-rule lg:hidden">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[14px] font-semibold text-ink">
+        <span>{t.all} <span class="font-normal text-muted">· {t.lesson} {num(lesson.n, lang)}/{num(lessons.length, lang)}</span></span>
+        <span class="lesson-fold__arrow text-muted" aria-hidden="true">▾</span>
+      </summary>
+      <div class="relative max-h-[60vh] overflow-y-auto border-t border-rule px-1 py-4" data-lesson-index><LessonIndex lang={lang} current={lesson.slug} /></div>
+    </details>
+    {lesson.video ? (
+      <a href={`https://youtu.be/${lesson.video}`} data-yt={lesson.video} aria-label={`${t.play}: ${lesson.title[lang]}`} class="group relative block aspect-video overflow-hidden rounded-[20px] bg-frame shadow-[0_40px_80px_-40px_oklch(0%_0_0/0.5)]">
+        {thumb && <Image src={thumb} alt="" widths={[640, 960, 1280]} sizes="(min-width: 768px) 768px, 100vw" loading="eager" fetchpriority="high" class="h-full w-full object-cover" />}
+        <span class="absolute bottom-5 right-5 sm:bottom-6 sm:right-6 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full bg-primary text-white shadow-lg transition-transform group-hover:scale-110"><Icon name="play" size={26} /></span>
+      </a>
+    ) : thumb && (
+      <Image src={thumb} alt="" widths={[640, 960, 1280]} sizes="(min-width: 768px) 768px, 100vw" loading="eager" class="relative w-full aspect-video object-cover rounded-[20px]" />
+    )}
+    {lesson.video && t.videoNote && <p class="mt-4 text-center text-[13px] text-muted">{t.videoNote}</p>}
+    <div class="article mt-12 text-[17px]"><Content /></div>
+    <div class="mt-14 rounded-box bg-paper-2 px-6 py-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+      <div>
+        <p class="text-[18px] font-semibold text-ink">{t.tryTitle}</p>
+        <p class="mt-1 text-[15px] text-muted">{t.tryLead}</p>
+      </div>
+      <a href={SIGNUP_URL} class="btn btn-primary mt-4 sm:mt-0 h-11 px-5 shrink-0">{t.signup} <Icon name="arrow" size={16} /></a>
+    </div>
+    <nav class="mt-14 grid gap-4 sm:grid-cols-2" aria-label={t.all}>
+      {prev ? (
+        <a href={lessonPath(prev.slug, lang)} class="group rounded-box border border-rule px-5 py-4 no-underline hover:border-rule-strong">
+          <span class="text-[13px] text-muted">← {t.prev}</span>
+          <span class="mt-1 block font-semibold text-ink group-hover:text-primary">{prev.title[lang]}</span>
+        </a>
+      ) : <span />}
+      {next && (
+        <a href={lessonPath(next.slug, lang)} class="group rounded-box border border-rule px-5 py-4 text-right no-underline hover:border-rule-strong">
+          <span class="text-[13px] text-muted">{t.next} →</span>
+          <span class="mt-1 block font-semibold text-ink group-hover:text-primary">{next.title[lang]}</span>
+        </a>
+      )}
+    </nav>
+  </article>
+  </div>
+  <Cta lang={lang} title={t.cta} lead={t.ctaLead} />
+</Layout>
+
+<style>
+  .lesson-fold summary::-webkit-details-marker { display: none; }
+  .lesson-fold[open] .lesson-fold__arrow { transform: rotate(180deg); }
+</style>
+
+<script>
+  // Show the lesson list (sidebar, and the fold on phones when opened) scrolled to the lesson being read.
+  for (const index of document.querySelectorAll<HTMLElement>("[data-lesson-index]")) {
+    const show = () => {
+      const here = index.querySelector<HTMLElement>("[aria-current=page]");
+      if (here) index.scrollTop = here.offsetTop - index.clientHeight / 3;
+    };
+    show();
+    index.closest("details")?.addEventListener("toggle", show);
+  }
+
+  // Press play: swap our thumbnail for the YouTube player. Nothing loads from YouTube before that.
+  for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-yt]")) {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const frame = document.createElement("iframe");
+      frame.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+      frame.title = a.getAttribute("aria-label") ?? "";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.className = "absolute inset-0 h-full w-full";
+      const box = document.createElement("div");
+      box.className = a.className;
+      box.append(frame);
+      a.replaceWith(box);
+    });
+  }
+</script>

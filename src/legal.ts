@@ -190,7 +190,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
     bn: {
       title: "গোপনীয়তা নীতি",
       lead: "আমরা কোন তথ্য রাখি, কেন রাখি, কার সঙ্গে শেয়ার হয় আর কতদিন থাকে, এই পাতায় তা লেখা আছে।",
-      updated: "২০ ডিসেম্বর ২০২৬",
+      updated: "২২ ডিসেম্বর ২০২৬",
       sections: [
         { h: "১. এই নীতি কার জন্য", body: ul([
           "<strong>সেলার ও টিম:</strong> যাঁরা উদ্যোক্তা কমার্সে অ্যাকাউন্ট খোলেন। তাঁদের তথ্যের দায়িত্ব আমাদের।",
@@ -228,6 +228,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "BD Courier (bdcourier.com): ভুয়া অর্ডার সুরক্ষায় অর্ডারের ক্রেতার ফোন নম্বর, কুরিয়ারে তার আগের পার্সেলের হিসাব দেখতে; শুধু নম্বর যায়, নাম বা ঠিকানা নয় (বাংলাদেশ)।",
           "Google Fonts: ওয়েবসাইট ও দোকানের ফন্ট।",
           "Google Analytics: uddokta.co ওয়েবসাইটে ভিজিট আর বাটনে ক্লিকের হিসাব।",
+          "YouTube: uddokta.co-র টিউটোরিয়াল পাতার ভিডিও। আপনি ভিডিও চালালে তবেই YouTube-এর প্লেয়ার (youtube-nocookie.com) লোড হয়, তার আগে কিছু যায় না।",
           "Meta (Facebook) পিক্সেল: আমাদের নিজের বিজ্ঞাপন মাপতে, uddokta.co ওয়েবসাইটে আর ড্যাশবোর্ডের সাইন-আপ পাতায়। অ্যাকাউন্ট খোলা হলে শুধু সেই খবরটুকু যায়; আপনার নাম, ইমেইল, ফোন বা দোকানের কোনো তথ্য যায় না।",
         ]) + p(
           "দোকান নিজে যা চালু করে: কুরিয়ারে অর্ডার বুক করলে ক্রেতার নাম, ফোন, ঠিকানা আর ক্যাশ অন ডেলিভারির টাকার পরিমাণ সেই কুরিয়ারে যায়। দোকান Meta বা TikTok পিক্সেল যোগ করলে দোকানের পাতায় ক্রেতার ব্রাউজিং তথ্য সেই প্রতিষ্ঠানে যায়, দোকানের নিজের অ্যাকাউন্টে। দোকানের মালিক বা অ্যাডমিন কোনো AI অ্যাপ (যেমন Claude বা ChatGPT) দোকানে যুক্ত করলে, সেই অ্যাপ তাঁর কথামতো যে তথ্য চায় (অর্ডার, ক্রেতার নাম, ফোন ও ঠিকানা, পণ্য, স্টক, বিক্রির হিসাব) তা সেই অ্যাপের প্রতিষ্ঠানে যায় এবং তাদের নিজস্ব নীতিতে রাখা হয়। আমরা রাখি সংযোগের রেকর্ড (কোন অ্যাপ, কে যুক্ত করেছেন, শেষ কবে ব্যবহার হয়েছে; টোকেন শুধু হ্যাশ আকারে) আর অ্যাপটি দোকানে কী বদলেছে তার হিসাব (কোন অর্ডার বা পণ্য, কখন; ক্রেতার তথ্য ছাড়া), ৯০ দিন। Settings › API keys থেকে যেকোনো সময় সংযোগ বন্ধ করা যায়।",
@@ -268,7 +269,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
     en: {
       title: "Privacy policy",
       lead: "What we keep, why we keep it, who it goes to and how long it stays.",
-      updated: "20 December 2026",
+      updated: "22 December 2026",
       sections: [
         { h: "1. Who this covers", body: ul([
           "<strong>Sellers and their teams:</strong> people with an Uddokta Commerce account. We are responsible for their data.",
@@ -306,6 +307,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "BD Courier (bdcourier.com): for fake-order protection, an order's buyer phone number, to see that number's past parcels with couriers; only the number is sent, never a name or address (Bangladesh).",
           "Google Fonts: fonts on our website and stores.",
           "Google Analytics: visits and button clicks on the uddokta.co website.",
+          "YouTube: the videos on the uddokta.co tutorial pages. YouTube's player (youtube-nocookie.com) loads only when you press play; nothing is sent before that.",
           "Meta (Facebook) Pixel: measuring our own ads, on the uddokta.co website and the dashboard's sign-up page. When an account is created only that event is sent; never your name, email, phone or anything about your store.",
         ]) + p(
           "What a store turns on itself: booking an order with a courier sends the buyer's name, phone, address and cash-on-delivery amount to that courier. A Meta or TikTok pixel added by a store sends buyers' browsing on that store's pages to that company, under the store's own account. When a store's owner or admin connects an AI app (such as Claude or ChatGPT), whatever that app asks for on their instruction (orders, buyers' names, phones and addresses, products, stock, sales figures) goes to the company behind the app and is kept under its own policy. We keep a record of the connection (which app, who connected it, when it was last used; its tokens only as a hash) and a log of what the app changed in the store (which order or product, and when; no buyer details) for 90 days. It can be disconnected any time in Settings › API keys.",

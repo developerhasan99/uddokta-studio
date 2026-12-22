@@ -1,0 +1,31 @@
+---
+// Every lesson by topic, the open one marked: the lesson page's sidebar (and its fold on phones), like the dashboard's
+// Support › Tutorials index.
+import type { Lang } from "../site";
+import { num } from "../pricing";
+import { topics, lessons, lessonPath } from "../tutorials";
+
+interface Props { lang: Lang; current: string }
+const { lang, current } = Astro.props;
+---
+<div class="space-y-6">
+  {topics.map((topic) => (
+    <div>
+      <p class="px-3 text-[12px] font-semibold uppercase tracking-wide text-muted">{topic.title[lang]}</p>
+      <ul class="mt-2 space-y-0.5">
+        {lessons.filter((l) => l.topic === topic.key).map((l) => (
+          <li>
+            <a
+              href={lessonPath(l.slug, lang)}
+              aria-current={l.slug === current ? "page" : undefined}
+              class={`flex gap-2.5 rounded-[10px] px-3 py-2 text-[14px] leading-snug no-underline transition-colors ${l.slug === current ? "bg-paper-2 font-semibold text-primary" : "text-ink-2 hover:bg-paper-2 hover:text-ink"}`}
+            >
+              <span class="w-5 shrink-0 text-right tabular-nums text-muted">{num(l.n, lang)}</span>
+              <span>{l.title[lang]}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>

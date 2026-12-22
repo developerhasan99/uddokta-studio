@@ -1,0 +1,8 @@
+---
+import Tutorial from "../../../components/Tutorial.astro";
+import { lessons, type Lesson } from "../../../tutorials";
+
+export const getStaticPaths = () => lessons.map((lesson) => ({ params: { slug: lesson.slug }, props: { lesson } }));
+const { lesson } = Astro.props as { lesson: Lesson };
+---
+<Tutorial lang="en" lesson={lesson} />

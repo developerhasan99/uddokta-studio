@@ -1,0 +1,62 @@
+---
+// All tutorials, by topic: src/pages/tutorials/index.astro (Bangla) and src/pages/en/tutorials/index.astro (English).
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import PageHero from "./PageHero.astro";
+import Cta from "./Cta.astro";
+import Icon from "./Icon.astro";
+import { BRAND, type Lang } from "../site";
+import { num } from "../pricing";
+import { topics, lessons, lessonPath, lessonThumb, tutorialsPath } from "../tutorials";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  bn: {
+    title: `টিউটোরিয়াল: উদ্যোক্তা কমার্স ব্যবহারের ভিডিও গাইড | ${BRAND.bn}`,
+    description: `দোকান খোলা থেকে পণ্য, ল্যান্ডিং পেজ, অর্ডার, কুরিয়ার, অনলাইন স্টোর আর হিসাব পর্যন্ত ${num(lessons.length, "bn")}টি ছোট ভিডিও পাঠ, বাংলায়।`,
+    kicker: "টিউটোরিয়াল", heading: "ধাপে ধাপে শিখুন,", accent: "প্রতিটি পাঠ ৫ মিনিটের কম।",
+    lead: `${num(lessons.length, "bn")}টি ভিডিও পাঠ, যে ক্রমে একজন সেলার কাজ শেখেন সেই ক্রমে। প্রতিটির সাথে লেখা গাইডও আছে।`,
+    lesson: "পাঠ", minutes: "মিনিট",
+    cta: "দেখলেন, এবার নিজে করুন", ctaLead: "অ্যাকাউন্ট খুলে প্রথম পাঠের মতো করে দোকান চালু করুন। ড্যাশবোর্ডের সাপোর্ট › টিউটোরিয়ালেও এই পাঠগুলো আছে।",
+  },
+  en: {
+    title: `Tutorials: video guides to Uddokta Commerce | ${BRAND.en}`,
+    description: `${lessons.length} short video lessons, from opening your store to products, landing pages, orders, couriers, your online store and your figures.`,
+    kicker: "Tutorials", heading: "Learn it step by step,", accent: "every lesson under 5 minutes.",
+    lead: `${lessons.length} video lessons in the order a seller learns the work. The videos are narrated in Bangla; each has a written guide in English.`,
+    lesson: "Lesson", minutes: "min",
+    cta: "Seen it? Now try it", ctaLead: "Open an account and set up your store like the first lesson. These lessons are also in the dashboard under Support › Tutorials.",
+  },
+}[lang];
+const alternates = { bn: tutorialsPath("bn"), en: tutorialsPath("en") };
+---
+
+<Layout lang={lang} alternates={alternates} title={t.title} description={t.description}>
+  <PageHero kicker={t.kicker} title={t.heading} accent={t.accent} lead={t.lead} />
+  <div class="section py-20 sm:py-28 space-y-20 sm:space-y-28">
+    {topics.map((topic) => (
+      <section id={topic.key} aria-labelledby={`topic-${topic.key}`}>
+        <h2 id={`topic-${topic.key}`} class="text-2xl sm:text-3xl font-bold tracking-tight text-ink" data-reveal>{topic.title[lang]}</h2>
+        <p class="mt-2 max-w-2xl text-[15px] text-muted" data-reveal>{topic.body[lang]}</p>
+        <div class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {lessons.filter((l) => l.topic === topic.key).map((l) => {
+            const thumb = lessonThumb(l.slug);
+            return (
+              <a href={lessonPath(l.slug, lang)} class="group flex flex-col no-underline" data-reveal>
+                <div class="relative overflow-hidden rounded-[16px] border border-rule bg-paper-3 aspect-video">
+                  {thumb && <Image src={thumb} alt="" widths={[400, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" loading={l.n <= 3 ? "eager" : "lazy"} class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />}
+                  {l.video && <span class="absolute bottom-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-frame/80 text-frame-ink"><Icon name="play" size={18} /></span>}
+                </div>
+                <p class="mt-5 text-[13px] text-muted"><span class="text-primary font-medium">{t.lesson} {num(l.n, lang)}</span> · {num(l.minutes, lang)} {t.minutes}</p>
+                <h3 class="mt-2 text-[19px] font-semibold tracking-tight text-ink leading-snug group-hover:text-primary transition-colors">{l.title[lang]}</h3>
+                <p class="mt-2 text-[14.5px] text-muted leading-relaxed line-clamp-3">{l.summary[lang]}</p>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+  </div>
+  <Cta lang={lang} title={t.cta} lead={t.ctaLead} />
+</Layout>

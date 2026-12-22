@@ -1,0 +1,598 @@
+{
+ "topics": [
+  {
+   "key": "start",
+   "title": {
+    "bn": "শুরু করা",
+    "en": "Getting started"
+   },
+   "body": {
+    "bn": "দোকান খোলা, ড্যাশবোর্ড চেনা আর দোকানের তথ্য।",
+    "en": "Opening your store, finding your way around and your store details."
+   }
+  },
+  {
+   "key": "products",
+   "title": {
+    "bn": "পণ্য ও স্টক",
+    "en": "Products and stock"
+   },
+   "body": {
+    "bn": "পণ্য, ছবি, সাইজ-রং, স্টক, কালেকশন, ফিল্টার, ইমপোর্ট আর মেটা ফিল্ড।",
+    "en": "Products, pictures, sizes and colours, stock, collections, filters, import and meta fields."
+   }
+  },
+  {
+   "key": "selling",
+   "title": {
+    "bn": "ল্যান্ডিং পেজ ও অফার",
+    "en": "Landing pages and offers"
+   },
+   "body": {
+    "bn": "বিজ্ঞাপনের পেজ বানানো, অর্ডার ফর্ম, ছাড় আর প্যাকেজ অফার।",
+    "en": "Pages for your ads, the order form, discounts and pack offers."
+   }
+  },
+  {
+   "key": "orders",
+   "title": {
+    "bn": "অর্ডার",
+    "en": "Orders"
+   },
+   "body": {
+    "bn": "নতুন থেকে ডেলিভারি পর্যন্ত, তালিকা, লেবেল, ফোনের অর্ডার আর ভুয়া অর্ডার।",
+    "en": "From new to delivered, the list, labels, phone orders and fake orders."
+   }
+  },
+  {
+   "key": "delivery",
+   "title": {
+    "bn": "ডেলিভারি ও পেমেন্ট",
+    "en": "Delivery and payment"
+   },
+   "body": {
+    "bn": "ডেলিভারি চার্জ, কুরিয়ার আর বিকাশ-নগদে অগ্রিম।",
+    "en": "Delivery charges, couriers and advance payment by bKash or Nagad."
+   }
+  },
+  {
+   "key": "store",
+   "title": {
+    "bn": "অনলাইন স্টোর",
+    "en": "Online store"
+   },
+   "body": {
+    "bn": "দোকানের সেটিংস, নকশা, টেমপ্লেট, পেজ, মেনু আর ডোমেইন।",
+    "en": "Store settings, your look, templates, pages, menus and domain."
+   }
+  },
+  {
+   "key": "growth",
+   "title": {
+    "bn": "কাস্টমার ও হিসাব",
+    "en": "Customers and figures"
+   },
+   "body": {
+    "bn": "কাস্টমার, রিপিট সেল, রিভিউ, লাভ-ক্ষতি আর বিজ্ঞাপনের পিক্সেল।",
+    "en": "Customers, repeat sales, reviews, profit and ad pixels."
+   }
+  },
+  {
+   "key": "account",
+   "title": {
+    "bn": "টিম, অ্যাকাউন্ট ও বিলিং",
+    "en": "Team, account and billing"
+   },
+   "body": {
+    "bn": "টিম, নোটিফিকেশন, প্ল্যান ও পেমেন্ট, অ্যাকাউন্ট, লাইভ চ্যাট, এআই অ্যাপ আর পার্টনার প্রোগ্রাম।",
+    "en": "Your team, notifications, plans and payment, your account, live chat, AI apps and the partner programme."
+   }
+  }
+ ],
+ "guides": [
+  {
+   "slug": "first-day",
+   "topic": "start",
+   "minutes": 5,
+   "video": "akq72pPsDqQ",
+   "title": {
+    "bn": "উদ্যোক্তায় শুরু করা",
+    "en": "Getting started on Uddokta"
+   },
+   "summary": {
+    "bn": "দোকান খোলা থেকে প্রথম অর্ডার পর্যন্ত ধাপগুলো, আর ড্যাশবোর্ড চেনা: মেনু, খোঁজা, দোকান আর ভাষা।",
+    "en": "The steps from opening the store to your first order, and finding your way: the menu, search, stores and language."
+   }
+  },
+  {
+   "slug": "store-details",
+   "topic": "start",
+   "minutes": 3,
+   "video": "tBfcTGbhaUE",
+   "title": {
+    "bn": "দোকানের তথ্য, লোগো আর ফেভিকন",
+    "en": "Store details, logo and favicon"
+   },
+   "summary": {
+    "bn": "নাম, লোগো, ফেভিকন, হটলাইন, হোয়াটসঅ্যাপ, ঠিকানা আর ব্যবসার নিবন্ধন।",
+    "en": "Name, logo, favicon, hotline, WhatsApp, address and business registration."
+   }
+  },
+  {
+   "slug": "add-product",
+   "topic": "products",
+   "minutes": 6,
+   "video": "JiDV5p5y2hI",
+   "title": {
+    "bn": "দোকানে পণ্য যোগ করা",
+    "en": "Adding products to your store"
+   },
+   "summary": {
+    "bn": "নাম, বিবরণ, ছবি আর মিডিয়া গ্যালারি, দাম, স্টক, ডেলিভারি আর অবস্থা।",
+    "en": "Name, description, pictures and the media gallery, price, stock, delivery and status."
+   }
+  },
+  {
+   "slug": "variants",
+   "topic": "products",
+   "minutes": 3,
+   "video": "EekEMu01Bks",
+   "title": {
+    "bn": "সাইজ আর রং (ভ্যারিয়েন্ট)",
+    "en": "Sizes and colours (variants)"
+   },
+   "summary": {
+    "bn": "সাইজ-রঙের অপশন, প্রতিটির দাম-স্টক, একসাথে বদলানো আর রঙের নিজের ছবি।",
+    "en": "Size and colour options, price and stock for each, changing many at once and a picture per colour."
+   }
+  },
+  {
+   "slug": "inventory",
+   "topic": "products",
+   "minutes": 4,
+   "video": "2pB9rUqZ49A",
+   "title": {
+    "bn": "স্টক আর গুদাম",
+    "en": "Stock and warehouses"
+   },
+   "summary": {
+    "bn": "এক জায়গায় সব স্টক বদলানো, কম স্টকের সতর্কতা আর একাধিক গুদাম।",
+    "en": "Changing all stock in one place, low-stock alerts and several warehouses."
+   }
+  },
+  {
+   "slug": "collections",
+   "topic": "products",
+   "minutes": 5,
+   "video": "hvNNchASAiE",
+   "title": {
+    "bn": "কালেকশন আর দোকানের ফিল্টার",
+    "en": "Collections and store filters"
+   },
+   "summary": {
+    "bn": "কালেকশন বানানো, ক্রম আর অবস্থা, আর উৎস-ওজন-মেয়াদের মতো অ্যাট্রিবিউট দিয়ে ফিল্টার।",
+    "en": "Making collections, sorting and status, and filters from attributes like origin, weight or shelf life."
+   }
+  },
+  {
+   "slug": "import-products",
+   "topic": "products",
+   "minutes": 3,
+   "video": "qq_uX_yhJ-w",
+   "title": {
+    "bn": "পণ্য ইমপোর্ট করা",
+    "en": "Importing products"
+   },
+   "summary": {
+    "bn": "Shopify, WooCommerce বা উদ্যোক্তার CSV ফাইল থেকে ইমপোর্ট।",
+    "en": "Importing a CSV file from Shopify, WooCommerce or Uddokta."
+   }
+  },
+  {
+   "slug": "meta-fields",
+   "topic": "products",
+   "minutes": 5,
+   "video": "On43u9GnEFk",
+   "title": {
+    "bn": "মেটা ফিল্ড: পণ্যের নিজের বাড়তি তথ্য",
+    "en": "Meta fields: your own product details"
+   },
+   "summary": {
+    "bn": "যত্নের নিয়ম, উপাদান বা সাইজ চার্টের মতো ঘর বানানো, পূরণ করা, দোকানে দেখানো আর ডাইনামিক উৎস।",
+    "en": "Fields like care instructions, ingredients or a size chart: making them, filling them in, showing them and dynamic sources."
+   }
+  },
+  {
+   "slug": "meta-objects",
+   "topic": "products",
+   "minutes": 4,
+   "video": "2cpJEQRZutA",
+   "title": {
+    "bn": "মেটা অবজেক্ট, শর্ত আর লুপ",
+    "en": "Meta objects, conditions and loops"
+   },
+   "summary": {
+    "bn": "নিজের ধরনের তথ্য একবার বানিয়ে অনেক পণ্যে বাছাই, আর শর্ত ও লুপ দিয়ে কোন অংশ কখন দেখাবে।",
+    "en": "Your own kinds of content made once and picked on many products, and conditions and loops that decide what shows."
+   }
+  },
+  {
+   "slug": "first-landing-page",
+   "topic": "selling",
+   "minutes": 6,
+   "video": "3dqFR6_XmC0",
+   "title": {
+    "bn": "ল্যান্ডিং পেজ",
+    "en": "Landing pages"
+   },
+   "summary": {
+    "bn": "ডেমো থেকে বানানো, পণ্য বসানো, প্রকাশ আর বিজ্ঞাপনে লিংক, নকল করা আর এক্সপোর্ট-ইমপোর্ট।",
+    "en": "Build from a demo, set your product, publish and use the link in your ad, duplicate, export and import."
+   }
+  },
+  {
+   "slug": "page-builder",
+   "topic": "selling",
+   "minutes": 4,
+   "video": "wvLzcbWMbYE",
+   "title": {
+    "bn": "পেজ এডিটর ভালোভাবে চেনা",
+    "en": "Getting to know the page editor"
+   },
+   "summary": {
+    "bn": "সেকশন, বক্স, এলিমেন্ট আর ব্লক, কনটেন্ট-স্টাইল-আরও ট্যাব, মোবাইলের আলাদা মাপ আর হোভার।",
+    "en": "Sections, boxes, elements and blocks, the Content, Style and More tabs, phone-only sizes and hover."
+   }
+  },
+  {
+   "slug": "editor-tools",
+   "topic": "selling",
+   "minutes": 4,
+   "video": "5a48-PbB1dQ",
+   "title": {
+    "bn": "এডিটরের সময় বাঁচানোর কৌশল",
+    "en": "Editor time savers"
+   },
+   "summary": {
+    "bn": "কপি-পেস্ট, শর্টকাট, স্টাইল পেস্ট, তৈরি সেকশন, পেজ সেটিংস আর নিজের HTML।",
+    "en": "Copy and paste, shortcuts, paste style, ready-made sections, page settings and your own HTML."
+   }
+  },
+  {
+   "slug": "order-form",
+   "topic": "selling",
+   "minutes": 4,
+   "video": "ryJHNSiNNYc",
+   "title": {
+    "bn": "অর্ডার ফর্ম সাজানো",
+    "en": "Setting up the order form"
+   },
+   "summary": {
+    "bn": "পণ্য, শুরুতে বাছাই, কুপন, অফার, দুই কলামের নকশা আর রং।",
+    "en": "Product, first choice, coupon, offer, two-column layout and colours."
+   }
+  },
+  {
+   "slug": "discounts",
+   "topic": "selling",
+   "minutes": 6,
+   "video": "s3glrYPhS2Y",
+   "title": {
+    "bn": "ছাড়, কুপন আর প্যাকেজ অফার",
+    "en": "Discounts, coupons and pack offers"
+   },
+   "summary": {
+    "bn": "চার রকম ছাড়, কুপন কোড আর স্বয়ংক্রিয় ছাড়, শর্ত ও সীমা, আর ১টি-২টি-৩টির প্যাকেজ অফার।",
+    "en": "Four kinds of discount, codes and automatic discounts, conditions and limits, and 1, 2 or 3 piece pack offers."
+   }
+  },
+  {
+   "slug": "order-steps",
+   "topic": "orders",
+   "minutes": 5,
+   "video": "LbT2Tx0Gicw",
+   "title": {
+    "bn": "নতুন থেকে ডেলিভারি পর্যন্ত",
+    "en": "From new to delivered"
+   },
+   "summary": {
+    "bn": "অর্ডারের ধাপ, ক্রেতাকে ফোন করে কনফার্ম, প্যাক আর কুরিয়ারে পাঠানো, ভুল ঠিক করা, বাতিল আর ফেরত।",
+    "en": "Order steps, calling to confirm, packing and sending, fixing mistakes, cancels and returns."
+   }
+  },
+  {
+   "slug": "orders-list",
+   "topic": "orders",
+   "minutes": 3,
+   "video": "gnz5HzadL1c",
+   "title": {
+    "bn": "অর্ডারের তালিকা: খোঁজা, ফিল্টার আর এক্সপোর্ট",
+    "en": "The orders list: search, filters and export"
+   },
+   "summary": {
+    "bn": "ট্যাব, খোঁজা, ফিল্টার, সেভ করা ভিউ, একসাথে অনেকগুলোর অবস্থা বদলানো আর CSV এক্সপোর্ট।",
+    "en": "Tabs, search, filters, saved views, changing many at once and CSV export."
+   }
+  },
+  {
+   "slug": "labels",
+   "topic": "orders",
+   "minutes": 3,
+   "video": "UIThhBDKlTg",
+   "title": {
+    "bn": "লেবেল প্রিন্ট করা",
+    "en": "Printing labels"
+   },
+   "summary": {
+    "bn": "একটি বা অনেক অর্ডারের লেবেল, কাগজের মাপ, ডিজাইন আর থার্মাল প্রিন্টার ঠিক করা।",
+    "en": "Labels for one order or many, paper size, design and setting up a thermal printer."
+   }
+  },
+  {
+   "slug": "new-order",
+   "topic": "orders",
+   "minutes": 5,
+   "video": "xY-FOY__A4M",
+   "title": {
+    "bn": "ফোনের অর্ডার আর অসম্পূর্ণ অর্ডার",
+    "en": "Phone orders and incomplete orders"
+   },
+   "summary": {
+    "bn": "মেসেঞ্জার-ফোনের অর্ডার তোলা, পুরোনো ক্রেতা খোঁজা, আর যারা নম্বর দিয়েও অর্ডার করেননি তাদের ফোন করে অর্ডার নেওয়া।",
+    "en": "Recording Messenger and phone orders, finding past buyers, and calling buyers who typed their number but did not order."
+   }
+  },
+  {
+   "slug": "fake-orders",
+   "topic": "orders",
+   "minutes": 4,
+   "video": "LSQh8ODp6Tw",
+   "title": {
+    "bn": "ভুয়া অর্ডার ঠেকানো",
+    "en": "Stopping fake orders"
+   },
+   "summary": {
+    "bn": "ডেলিভারির রেকর্ড, একই অর্ডার আবার, ব্লক তালিকা আর সীমা।",
+    "en": "Delivery record, repeat orders, the block list and limits."
+   }
+  },
+  {
+   "slug": "delivery-charges",
+   "topic": "delivery",
+   "minutes": 5,
+   "video": "ynUtu_lOQOg",
+   "title": {
+    "bn": "ডেলিভারি চার্জ আর ফ্রি ডেলিভারি",
+    "en": "Delivery charges and free delivery"
+   },
+   "summary": {
+    "bn": "ঢাকার ভেতরে-বাইরে, নতুন অপশন, ওজন অনুযায়ী চার্জ আর ফ্রি ডেলিভারির শর্ত।",
+    "en": "Inside and outside Dhaka, more options, charging by weight and free-delivery conditions."
+   }
+  },
+  {
+   "slug": "steadfast",
+   "topic": "delivery",
+   "minutes": 5,
+   "video": "BXWt0bPm77w",
+   "title": {
+    "bn": "কুরিয়ার: স্টেডফাস্ট বা নিজস্ব ডেলিভারি",
+    "en": "Couriers: Steadfast or your own riders"
+   },
+   "summary": {
+    "bn": "স্টেডফাস্ট যুক্ত করা, এক ক্লিকে বুকিং আর ট্র্যাকিং, আর নিজের রাইডার দিয়ে পাঠানো।",
+    "en": "Connecting Steadfast, one-click booking and tracking, and sending with your own riders."
+   }
+  },
+  {
+   "slug": "payments",
+   "topic": "delivery",
+   "minutes": 5,
+   "video": "Vt6R0Gc6Kks",
+   "title": {
+    "bn": "অগ্রিম আর পেমেন্ট",
+    "en": "Advance payments"
+   },
+   "summary": {
+    "bn": "বিকাশ, নগদ বা ব্যাংক যোগ করা, অর্ডারের সময় অগ্রিম চাওয়া, আর ক্রেতার পেমেন্ট মিলিয়ে নিশ্চিত করা।",
+    "en": "Adding bKash, Nagad or bank, asking for an advance when buyers order, and checking their payments."
+   }
+  },
+  {
+   "slug": "online-store",
+   "topic": "store",
+   "minutes": 6,
+   "video": "kdZZL52vBlY",
+   "title": {
+    "bn": "অনলাইন স্টোরের সেটিংস",
+    "en": "Online store settings"
+   },
+   "summary": {
+    "bn": "ঠিকানা, পাসওয়ার্ড দিয়ে বন্ধ রাখা, ভাষা, গুগল আর সাইটম্যাপ, নিজের কোড, রিডাইরেক্ট, ক্রেতার কেনার পথ আর ক্রেতার অ্যাকাউন্ট।",
+    "en": "Address, closing with a password, language, Google and the sitemap, your own code, redirects, how buyers shop and buyer accounts."
+   }
+  },
+  {
+   "slug": "customize",
+   "topic": "store",
+   "minutes": 4,
+   "video": "1WQmj7xekTs",
+   "title": {
+    "bn": "দোকান সাজানো: রং, ফন্ট আর বাটন",
+    "en": "Customize: colours, fonts and buttons"
+   },
+   "summary": {
+    "bn": "সাইট সেটিংস, প্রতিটি পেজ টাইপের প্রিভিউ আর আগের নকশায় ফেরা।",
+    "en": "Site settings, previewing each page type and going back to the default design."
+   }
+  },
+  {
+   "slug": "templates",
+   "topic": "store",
+   "minutes": 4,
+   "video": "bQ6akCjv7Bk",
+   "title": {
+    "bn": "হেডার আর ফুটার টেমপ্লেট",
+    "en": "Header and footer templates"
+   },
+   "summary": {
+    "bn": "টেমপ্লেটের পেজ, হেডারের সারি, তৈরি নকশা থেকে নতুন হেডার-ফুটার আর ডিফল্ট করা।",
+    "en": "The Templates screen, header rows, a new header or footer from a ready-made design and making it the default."
+   }
+  },
+  {
+   "slug": "shop-templates",
+   "topic": "store",
+   "minutes": 5,
+   "video": "WlBsHuKXI64",
+   "title": {
+    "bn": "পণ্যের পেজ, পণ্যের কার্ড, চেকআউট আর সাইড কার্ট",
+    "en": "Product page, product cards, checkout and side cart"
+   },
+   "summary": {
+    "bn": "কিছু পণ্যের আলাদা নকশা, তালিকায় পণ্যের কার্ড, চেকআউট ফর্ম, ধন্যবাদ পেজ আর সাইড কার্টের অংশগুলো।",
+    "en": "A different design for some products, product cards in lists, the checkout form, the thank-you page and the side cart."
+   }
+  },
+  {
+   "slug": "store-pages",
+   "topic": "store",
+   "minutes": 5,
+   "video": "G1xBt3U_VKc",
+   "title": {
+    "bn": "পেজ আর মেনু",
+    "en": "Pages and menus"
+   },
+   "summary": {
+    "bn": "ফেরত নীতি, যোগাযোগের মতো পেজ, দেখানো-লুকানো, আর হেডার-ফুটারের মেনু, ভেতরের আইটেম আর ভাঙা লিংক।",
+    "en": "Pages like returns and contact, showing and hiding them, and header and footer menus, items inside items and broken links."
+   }
+  },
+  {
+   "slug": "own-domain",
+   "topic": "store",
+   "minutes": 4,
+   "video": "Mc223o7ZA7c",
+   "title": {
+    "bn": "নিজের ডোমেইন যুক্ত করা",
+    "en": "Connecting your own domain"
+   },
+   "summary": {
+    "bn": "ডোমেইন যোগ, DNS রেকর্ড বসানো, যাচাই আর মূল ঠিকানা।",
+    "en": "Adding the domain, DNS records, checking and the main address."
+   }
+  },
+  {
+   "slug": "customers",
+   "topic": "growth",
+   "minutes": 5,
+   "video": "2-aJR1JgNrE",
+   "title": {
+    "bn": "কাস্টমার আর রিপিট সেল",
+    "en": "Customers and repeat sales"
+   },
+   "summary": {
+    "bn": "কে কত কিনেছেন, কাস্টমারের দল, এক্সপোর্ট, আর আবার কেনার জন্য প্রতিদিনের ফোনের তালিকা।",
+    "en": "Who bought what, customer segments, export, and the daily call list that brings buyers back."
+   }
+  },
+  {
+   "slug": "reviews",
+   "topic": "growth",
+   "minutes": 4,
+   "video": "KMBAK91d1wo",
+   "title": {
+    "bn": "ক্রেতার রিভিউ",
+    "en": "Buyer reviews"
+   },
+   "summary": {
+    "bn": "ডেলিভারির পর রিভিউর লিংক পাঠানো, দেখানো-লুকানো, উত্তর দেওয়া আর অনুমোদনের পর দেখানো।",
+    "en": "Sending a review link after delivery, showing or hiding reviews, replying and approving before they show."
+   }
+  },
+  {
+   "slug": "analytics",
+   "topic": "growth",
+   "minutes": 5,
+   "video": "7HskVZb68L8",
+   "title": {
+    "bn": "হিসাব আর বিজ্ঞাপনের পিক্সেল",
+    "en": "Analytics and ad pixels"
+   },
+   "summary": {
+    "bn": "বিক্রি, লাভ আর ফেরতের সংখ্যার মানে, কোথায় নজর দেবেন, আর মেটা-টিকটক পিক্সেল বসানো।",
+    "en": "What sales, profit and return figures mean, where to look, and adding Meta and TikTok pixels."
+   }
+  },
+  {
+   "slug": "team",
+   "topic": "account",
+   "minutes": 5,
+   "video": "qUNK-e3SX2s",
+   "title": {
+    "bn": "টিম, অনুমতি আর নোটিফিকেশন",
+    "en": "Your team, permissions and notifications"
+   },
+   "summary": {
+    "bn": "ইনভাইট লিংক, মালিক-অ্যাডমিন-স্টাফের কাজ, কাউকে সরানো, আর ঘণ্টা, শব্দ ও পপ-আপ।",
+    "en": "Invite links, what owners, admins and staff can do, removing someone, and the bell, sound and pop-ups."
+   }
+  },
+  {
+   "slug": "billing",
+   "topic": "account",
+   "minutes": 4,
+   "video": "eYtvvm3Zx3Q",
+   "title": {
+    "bn": "প্ল্যান আর বিলিং",
+    "en": "Plans and billing"
+   },
+   "summary": {
+    "bn": "এখনকার প্ল্যান, প্ল্যান নেওয়া আর পেমেন্ট, ইনভয়েস, মাসিক অর্ডারের সীমা আর দ্বিতীয় দোকান।",
+    "en": "Your plan now, choosing a plan and paying, invoices, the monthly order limit and a second store."
+   }
+  },
+  {
+   "slug": "ai-and-api",
+   "topic": "account",
+   "minutes": 4,
+   "video": "VWpS6bsWpYM",
+   "title": {
+    "bn": "Claude, ChatGPT আর API",
+    "en": "Claude, ChatGPT and the API"
+   },
+   "summary": {
+    "bn": "এআই অ্যাপকে দিয়ে দোকানের কাজ করানো, কী করল তা দেখা, আর নিজের সফটওয়্যারের জন্য API কী।",
+    "en": "Letting an AI app work in your store, seeing what it did, and API keys for your own software."
+   }
+  },
+  {
+   "slug": "account",
+   "topic": "account",
+   "minutes": 4,
+   "video": "dTIWeJUENSU",
+   "title": {
+    "bn": "আপনার অ্যাকাউন্ট আর লাইভ চ্যাট",
+    "en": "Your account and live chat"
+   },
+   "summary": {
+    "bn": "ছবি, ইমেইল, পাসওয়ার্ড, অন্য ডিভাইস থেকে বের হওয়া, দোকান ও অ্যাকাউন্ট মুছে ফেলা আর উদ্যোক্তা টিমের সাথে লাইভ চ্যাট।",
+    "en": "Picture, email, password, signing out other devices, deleting a store or your account, and live chat with the Uddokta team."
+   }
+  },
+  {
+   "slug": "partners",
+   "topic": "account",
+   "minutes": 3,
+   "video": "VERXyU0XxuE",
+   "title": {
+    "bn": "পার্টনার প্রোগ্রাম",
+    "en": "The partner programme"
+   },
+   "summary": {
+    "bn": "সেলার নিয়ে এসে আয়: রেফারেল আর পার্টনারশিপ, দোকান হস্তান্তর আর পেআউট।",
+    "en": "Earning by bringing sellers: referral and partnership, handing the store over, and payouts."
+   }
+  }
+ ]
+}

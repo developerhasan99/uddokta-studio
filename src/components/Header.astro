@@ -1,14 +1,15 @@
 ---
 import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
+import { tutorialsPath } from "../tutorials";
 import { SIGNUP_URL, LOGIN_URL, WHATSAPP_URL, type Lang } from "../site";
 
 interface Props { lang: Lang; alternates: Partial<Record<Lang, string>>; dark?: boolean }
 const { lang, alternates, dark = false } = Astro.props;
 
 const t = {
-  bn: { features: "ফিচার", how: "কীভাবে কাজ করে", pricing: "দাম", faq: "প্রশ্ন ও উত্তর", blog: "ব্লগ", login: "লগইন", signup: "অ্যাকাউন্ট খুলুন", nav: "প্রধান মেনু", mobileNav: "মোবাইল মেনু", menu: "মেনু", close: "বন্ধ করুন", help: "প্রশ্ন আছে? হোয়াটসঅ্যাপে লিখুন" },
-  en: { features: "Features", how: "How it works", pricing: "Pricing", faq: "FAQ", blog: "Blog", login: "Log in", signup: "Sign up", nav: "Main menu", mobileNav: "Mobile menu", menu: "Menu", close: "Close", help: "Questions? Message us on WhatsApp" },
+  bn: { features: "ফিচার", how: "কীভাবে কাজ করে", pricing: "দাম", faq: "প্রশ্ন ও উত্তর", blog: "ব্লগ", tutorials: "টিউটোরিয়াল", login: "লগইন", signup: "অ্যাকাউন্ট খুলুন", nav: "প্রধান মেনু", mobileNav: "মোবাইল মেনু", menu: "মেনু", close: "বন্ধ করুন", help: "প্রশ্ন আছে? হোয়াটসঅ্যাপে লিখুন" },
+  en: { features: "Features", how: "How it works", pricing: "Pricing", faq: "FAQ", blog: "Blog", tutorials: "Tutorials", login: "Log in", signup: "Sign up", nav: "Main menu", mobileNav: "Mobile menu", menu: "Menu", close: "Close", help: "Questions? Message us on WhatsApp" },
 }[lang];
 const home = lang === "en" ? "/en/" : "/";
 const links = [
@@ -16,6 +17,7 @@ const links = [
   { name: t.how, href: `${home}#how` },
   { name: t.pricing, href: lang === "en" ? "/en/pricing/" : "/pricing/" },
   { name: t.faq, href: `${home}#faq` },
+  { name: t.tutorials, href: tutorialsPath(lang) },
   { name: t.blog, href: "/blog/" },
 ];
 
