@@ -13,6 +13,7 @@ import Cta from "./Cta.astro";
 import { SIGNUP_URL, WHATSAPP_URL, BRAND, type Lang } from "../site";
 import { plans } from "../pricing";
 import { demos } from "../demos";
+import { lessons, tutorialsPath } from "../tutorials";
 import { reviews, companies, showReviews, showCompanies } from "../social-proof";
 import { Image } from "astro:assets";
 
@@ -45,6 +46,7 @@ const copy = {
       ["সাহায্য বাংলায়", "ভিডিও টিউটোরিয়াল, ড্যাশবোর্ডেই লাইভ চ্যাট, আর হোয়াটসঅ্যাপে আমাদের সাথে সরাসরি কথা।"],
     ],
     howTitle: "বিজ্ঞাপন থেকে ডেলিভারি, তিন ধাপে",
+    learnText: "প্রতিটি কাজ ভিডিওতে দেখে নিন: ৫ মিনিটের কম লম্বা ছোট পাঠ, বাংলায়।", learnLink: "টিউটোরিয়াল দেখুন",
     steps: [
       { title: "পণ্য যোগ করে পেজ বানান", body: "ছবি, দাম আর ভ্যারিয়েন্ট দিয়ে পণ্য যোগ করুন, তারপর খালি পাতায় সেকশন টেনে পেজ সাজান। লিংকটি বিজ্ঞাপনে বসিয়ে দিন।", img: "builder", alt: "ল্যান্ডিং পেজ এডিটরে অর্ডার ফর্ম" },
       { title: "অর্ডার আসুক", body: "ক্রেতা প্যাকেজ বেছে নাম, মোবাইল আর ঠিকানা দেন। দাম, ছাড় আর ডেলিভারি চার্জ সিস্টেম নিজেই হিসাব করে।", img: "order-form", alt: "ল্যান্ডিং পেজের অর্ডার ফর্ম" },
@@ -126,6 +128,7 @@ const copy = {
       ["Help in Bangla", "Video tutorials, live chat inside the dashboard, and a direct line to our team on WhatsApp."],
     ],
     howTitle: "From ad to delivery, in three steps",
+    learnText: "Watch every task in short video lessons, each under 5 minutes.", learnLink: "See the tutorials",
     steps: [
       { title: "Add products, build a page", body: "Add products with photos, prices and variants, then drag sections onto a blank page. Drop the link into your ads.", img: "builder", alt: "An order form in the landing page editor" },
       { title: "Orders come in", body: "Buyers pick a package and enter their name, phone and address. Price, discount and delivery are worked out for you.", img: "order-form", alt: "A landing page order form" },
@@ -306,6 +309,10 @@ const num = (n: number) => String(n).padStart(2, "0").replace(/\d/g, (d) => (lan
           </li>
         ))}
       </ol>
+      <div class="mt-14 flex flex-col gap-4 rounded-box border border-rule bg-paper px-6 py-5 sm:flex-row sm:items-center sm:justify-between" data-reveal>
+        <p class="flex items-center gap-3 text-[15px] text-ink-2"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary text-white"><Icon name="play" size={15} /></span><span><strong class="font-semibold text-ink">{num(lessons.length)}{lang === "bn" ? "টি পাঠ" : " lessons"}</strong> · {t.learnText}</span></p>
+        <a href={tutorialsPath(lang)} class="btn h-11 px-5 shrink-0">{t.learnLink} <Icon name="arrow" size={16} /></a>
+      </div>
     </div>
   </section>
 
