@@ -8,8 +8,8 @@ interface Props { lang: Lang; alternates: Partial<Record<Lang, string>>; dark?: 
 const { lang, alternates, dark = false } = Astro.props;
 
 const t = {
-  bn: { features: "ফিচার", how: "কীভাবে কাজ করে", pricing: "দাম", faq: "প্রশ্ন ও উত্তর", blog: "ব্লগ", tutorials: "টিউটোরিয়াল", login: "লগইন", signup: "অ্যাকাউন্ট খুলুন", nav: "প্রধান মেনু", mobileNav: "মোবাইল মেনু", menu: "মেনু", close: "বন্ধ করুন", help: "প্রশ্ন আছে? হোয়াটসঅ্যাপে লিখুন" },
-  en: { features: "Features", how: "How it works", pricing: "Pricing", faq: "FAQ", blog: "Blog", tutorials: "Tutorials", login: "Log in", signup: "Sign up", nav: "Main menu", mobileNav: "Mobile menu", menu: "Menu", close: "Close", help: "Questions? Message us on WhatsApp" },
+  bn: { features: "ফিচার", how: "কীভাবে কাজ করে", pricing: "দাম", faq: "প্রশ্ন ও উত্তর", blog: "ব্লগ", tutorials: "টিউটোরিয়াল", login: "লগইন", signup: "অ্যাকাউন্ট খুলুন", nav: "প্রধান মেনু", mobileNav: "মোবাইল মেনু", menu: "মেনু", close: "বন্ধ করুন", help: "কেনার আগে প্রশ্ন? হোয়াটসঅ্যাপে সেলস টিমকে লিখুন" },
+  en: { features: "Features", how: "How it works", pricing: "Pricing", faq: "FAQ", blog: "Blog", tutorials: "Tutorials", login: "Log in", signup: "Sign up", nav: "Main menu", mobileNav: "Mobile menu", menu: "Menu", close: "Close", help: "Questions before you buy? WhatsApp our sales team" },
 }[lang];
 const home = lang === "en" ? "/en/" : "/";
 const links = [

@@ -4,7 +4,7 @@ import Icon from "./Icon.astro";
 import { SIGNUP_URL, WHATSAPP_URL, type Lang } from "../site";
 interface Props { lang: Lang; title: string; lead: string }
 const { lang, title, lead } = Astro.props;
-const t = { bn: { signup: "ফ্রিতে শুরু করুন", whatsapp: "হোয়াটসঅ্যাপে কথা বলুন" }, en: { signup: "Start for free", whatsapp: "Chat on WhatsApp" } }[lang];
+const t = { bn: { signup: "ফ্রিতে শুরু করুন", whatsapp: "সেলস টিমের সাথে কথা বলুন" }, en: { signup: "Start for free", whatsapp: "Talk to sales" } }[lang];
 ---
 <section id="closing" class="relative overflow-hidden bg-frame text-frame-ink py-24 sm:py-36" data-cta="closing">
   <div class="spot-light absolute inset-0 pointer-events-none" style="--mx: 50%; --my: 40%" aria-hidden="true"></div>

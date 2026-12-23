@@ -45,7 +45,7 @@ export const page = {
   shortened: L("সংক্ষেপ করা", "shortened"),
   copy: L("কপি", "Copy"),
   copied: L("কপি হয়েছে", "Copied"),
-  help: L("প্রশ্ন বা নতুন কিছু দরকার? হোয়াটসঅ্যাপে লিখুন:", "Questions, or need something the API does not do yet? Message us on WhatsApp:"),
+  help: L("আগে থেকেই উদ্যোক্তায় আছেন? প্রশ্ন বা নতুন কিছু দরকার হলে ড্যাশবোর্ডের সাপোর্ট › লাইভ চ্যাটে লিখুন। কেনার আগে প্রশ্ন থাকলে সেলস টিম:", "Already on Uddokta? For questions, or something the API does not do yet, write to us from Support › Live chat in your dashboard. Questions before you buy? Our sales team is on"),
 };
 
 // Sample IDs used in every example.
