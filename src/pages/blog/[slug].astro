@@ -6,10 +6,10 @@ import PageHero from "../../components/PageHero.astro";
 import Cta from "../../components/Cta.astro";
 import { getCollection, render } from "astro:content";
 import { BRAND } from "../../site";
-import { byNewest, bnDate, bnReadTime, type Post } from "../../blog";
+import { byNewest, bnDate, bnReadTime, isPublished, type Post } from "../../blog";
 
 export async function getStaticPaths() {
-  const entries = (await getCollection("blog")).sort(byNewest);
+  const entries = (await getCollection("blog", (post) => isPublished(post))).sort(byNewest);
   return entries.map((entry) => ({
     params: { slug: entry.slug },
     // "Read next": the other posts, newest first, two of them.
