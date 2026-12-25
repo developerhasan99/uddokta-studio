@@ -4,9 +4,9 @@ import Layout from "../../layouts/Layout.astro";
 import PageHero from "../../components/PageHero.astro";
 import Cta from "../../components/Cta.astro";
 import { getCollection } from "astro:content";
-import { byNewest, bnDate, bnReadTime } from "../../blog";
+import { byNewest, bnDate, bnReadTime, isPublished } from "../../blog";
 
-const posts = (await getCollection("blog")).sort(byNewest);
+const posts = (await getCollection("blog", (post) => isPublished(post))).sort(byNewest);
 ---
 
 <Layout image={{ src: "/social-poster.png", width: 1731, height: 909 }} title="ব্লগ: অনলাইন ব্যবসার গাইড | উদ্যোক্তা কমার্স" description="অনলাইন ব্যবসা শুরু, ল্যান্ডিং পেজ, ফেক অর্ডার কমানো, বিকাশ-নগদে অগ্রিম পেমেন্ট আর লাভের হিসাব নিয়ে বাংলাদেশের সেলারদের জন্য ধাপে ধাপে গাইড।">

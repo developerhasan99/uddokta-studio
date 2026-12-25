@@ -12,6 +12,11 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # Rebuilds every morning so blog posts dated today go live on their own (see isPublished in src/blog.ts).
+  # 00:15 UTC is 6:15 AM in Dhaka; GitHub can start a scheduled run a few minutes late.
+  schedule:
+    - cron: "15 0 * * *"
+
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
