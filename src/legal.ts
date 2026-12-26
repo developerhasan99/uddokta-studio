@@ -190,7 +190,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
     bn: {
       title: "গোপনীয়তা নীতি",
       lead: "আমরা কোন তথ্য রাখি, কেন রাখি, কার সঙ্গে শেয়ার হয় আর কতদিন থাকে, এই পাতায় তা লেখা আছে।",
-      updated: "২২ ডিসেম্বর ২০২৬",
+      updated: "২৭ ডিসেম্বর ২০২৬",
       sections: [
         { h: "১. এই নীতি কার জন্য", body: ul([
           "<strong>সেলার ও টিম:</strong> যাঁরা উদ্যোক্তা কমার্সে অ্যাকাউন্ট খোলেন। তাঁদের তথ্যের দায়িত্ব আমাদের।",
@@ -241,6 +241,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "ড্যাশবোর্ড: সাইন-ইন রাখার একটি কুকি।",
           "দোকান: কার্ট, ক্রেতার সাইন-ইন আর পাসওয়ার্ড দেওয়া দোকানে ঢোকার কুকি।",
           "ব্রাউজারের লোকাল স্টোরেজে ছোটখাটো পছন্দ: ভাষা, নোটিফিকেশনের শব্দ, সাম্প্রতিক রং, কপি করা সেকশন।",
+          "দোকানে বিক্রির (POS) পেজ: পণ্যের তালিকা, চলতি ও থামিয়ে রাখা বিক্রি, আর ইন্টারনেট ছাড়া করা বিক্রি আমাদের সার্ভারে না পাঠানো পর্যন্ত, ক্রেতার নাম আর নম্বর দিলে সেগুলোসহ, ওই ডিভাইসের ব্রাউজারে থাকে।",
         ]) + p("uddokta.co ওয়েবসাইট আর ড্যাশবোর্ডের সাইন-আপ পাতা আমাদের নিজের বিজ্ঞাপন আর ভিজিট মাপতে Google Analytics আর Meta পিক্সেলের কুকি ব্যবহার করে। সাইন-ইন করার পর ড্যাশবোর্ডে এগুলো চলে না। দোকানের পাতায় পিক্সেল থাকলে তা দোকানের নিজের সিদ্ধান্ত।") },
         { h: "৮. নিরাপত্তা", body: ul([
           "সব সংযোগ HTTPS-এ। পাসওয়ার্ড, সেশন আর লিংক শুধু হ্যাশ আকারে রাখা হয়।",
@@ -269,7 +270,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
     en: {
       title: "Privacy policy",
       lead: "What we keep, why we keep it, who it goes to and how long it stays.",
-      updated: "22 December 2026",
+      updated: "27 December 2026",
       sections: [
         { h: "1. Who this covers", body: ul([
           "<strong>Sellers and their teams:</strong> people with an Uddokta Commerce account. We are responsible for their data.",
@@ -320,6 +321,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Dashboard: one cookie that keeps you signed in.",
           "Stores: cookies for the cart, buyer sign-in and entry to password-protected stores.",
           "Small preferences in your browser's local storage: language, notification sound, recent colours, copied sections.",
+          "Point of sale: the product list, open and held sales, and sales made without internet until they are sent to our servers, with the buyer's name and number if entered, stay in that device's browser.",
         ]) + p("The uddokta.co website and the dashboard's sign-up page use Google Analytics and Meta Pixel cookies to measure our own ads and visits. They do not run in the dashboard once you are signed in. A pixel on a store's pages is that store's choice.") },
         { h: "8. Security", body: ul([
           "Every connection uses HTTPS. Passwords, sessions and links are stored only as hashes.",
