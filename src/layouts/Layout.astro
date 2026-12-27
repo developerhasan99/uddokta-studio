@@ -73,6 +73,8 @@ const org = {
           gtag("event", name, { section, link_url: url });
           // Meta: a sign-up click is a custom event; the real conversion (CompleteRegistration) is sent by the dashboard.
           if (name === "sign_up_click" && window.fbq) fbq("trackCustom", "SignUpClick", { section });
+          // A WhatsApp click is Meta's standard Contact event, so ads can optimise for it.
+          if (name === "whatsapp_click" && window.fbq) fbq("track", "Contact", { section });
         });
       </script>
     )}
