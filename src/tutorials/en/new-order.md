@@ -18,14 +18,14 @@ When someone orders on Messenger, WhatsApp, by phone or in your shop, record it 
 - From Incomplete orders, **Create order** opens this page with the buyer's details filled in.
 
 ## How incomplete orders arrive
-Many buyers type their name and number into the order form and never finish: the connection drops, they change their mind, or they have a question. Uddokta keeps their details so you can call and take the order.
+Many buyers type their name and number into the order form or the checkout page and never finish: the connection drops, they change their mind, or they have a question. Uddokta keeps their details so you can call and take the order.
 
-As soon as a buyer types a valid mobile number in the order form, what they typed is saved. If they order, it moves to **Ordered** by itself. If they have not ordered after 15 minutes, the bell tells you.
+As soon as a buyer types a valid mobile number there, what they typed is saved. If they order, it moves to **Ordered** by itself. If they have not ordered after 15 minutes, the bell tells you.
 
 ## Call and take the order
 1. Open Orders › Incomplete orders. Everyone is under **To call**.
 2. Press the phone icon to call, or write on WhatsApp. The row shows which product they looked at.
-3. If they agree, press **Create order**: a new order opens with the name, number and address filled in. Pick the exact product and size and save.
+3. If they agree, press **Create order**: a new order opens with the name, number, address and the products they had chosen filled in. Check the products, size and quantity with the buyer and save. (For an offer package, or an older entry, pick the products yourself.)
 4. **Dismiss** those who will not buy. If you dismissed someone by mistake, find them under **Dismissed** and **Move back to call**.
 
 > The sooner you call, the more orders come back. Make a habit of checking the list every evening.

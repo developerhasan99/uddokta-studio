@@ -27,7 +27,7 @@ A notification and a **Check the advance** chip on Home tell you when a buyer ha
 Turn on **Confirm the order when the advance is paid** and a new order is confirmed as soon as you confirm its advance.
 
 ## Payments the team records
-Paid on WhatsApp or by bank? On the order, press **Record payment**. If you give money back, use **Gave money back? Record it**. The courier, printed labels and Steadfast booking always use what is still left to collect.
+Paid on WhatsApp or by bank? On the order, press **Record payment**. If you give money back, use **Gave money back? Record it**. The courier, printed labels and courier booking always use what is still left to collect.
 
 ## Remember
 - Filter Orders by **Payment** to see advances due, to check, paid, or to give back.

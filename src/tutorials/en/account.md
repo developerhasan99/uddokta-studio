@@ -3,8 +3,8 @@ You have one account for all your stores. Click the row with your name and email
 ## Picture and name
 Press **Add picture** and choose any picture; it is cut into a circle for your team list, menu and support chat.
 
-## Email and password
-Email is on the **Account details** tab; password and devices are on **Security**.
+## Email, mobile and password
+**Contact details** on the **Account details** tab holds your email and mobile number; password and devices are on **Security**.
 - **Change email**: a link goes to the new address; the change happens only when it is used (24 hours). Your old address is told.
 - **Change password**: give your current password and the new one. Changing it signs out every other device; you stay signed in here.
 - Forgot it? Press **Forgot password?** on the log in page; a link valid for 30 minutes arrives by email.
@@ -15,7 +15,12 @@ If you stayed signed in on someone else's phone or computer, press **Sign out al
 > Have everyone on your team use their own account rather than sharing passwords. See [Bringing in your team](/en/tutorials/team/).
 
 ## Mobile number
-Important news goes to the number you confirmed at sign-up. To change it, use **Change number** on the code screen after logging in.
+Codes for opening stores and keeping your account safe come to your confirmed number by SMS. To change it:
+1. In **Contact details**, press **Change number** beside the mobile number.
+2. Type the new number and your current password, then press **Send code**.
+3. Type the 6-digit code that arrives on the new number and press **Confirm**.
+
+Your old number stays on the account until the code is confirmed, and your email gets a notice of the change. A number already confirmed on another account cannot be used.
 
 ## Deleting a store
 1. The owner types the store address and their password at the bottom of Settings › Store.

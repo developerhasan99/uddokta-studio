@@ -9,8 +9,9 @@ Opening a store on Uddokta does not take long. Do the steps below in this order 
 
 ## 2. Create the store
 1. Type the **Store name**, for example "Rangin Fashion".
-2. Choose the **Store link name**: small English letters, numbers and hyphens, like `rangin-fashion`. Your store's address becomes `rangin-fashion.uddokta.live`.
-3. Type the delivery charges for inside and outside Dhaka. You can change them later in Settings › Delivery.
+2. Choose the **Store link name**: small English letters, numbers and hyphens, like `rangin-fashion`. Your store's address becomes `rangin-fashion.uddokta.live`. It is checked as you type, so you know at once if it is taken.
+3. **Choose a plan**: your first store can be Free, or start on a paid plan (the plan most sellers take is marked **Popular**). A paid plan is paid later from Settings › Billing, monthly or yearly with 2 months free; until then buyers cannot order. See [Plans and billing](/en/tutorials/billing/).
+4. Type the delivery charges for inside and outside Dhaka. You can change them later in Settings › Delivery.
 
 ## 3. The remaining steps
 1. **Add logo**: shown at the top of your store and on invoices. See [Store details, logo and favicon](/en/tutorials/store-details/).
@@ -45,5 +46,5 @@ A lock beside a menu item means it is not in your current plan. Open it to see w
 
 ## What next
 - If someone on your team handles orders, bring them in: [Bringing in your team](/en/tutorials/team/).
-- If you use Steadfast, connect it: [Couriers: Steadfast or your own riders](/en/tutorials/steadfast/).
+- If you use Steadfast or Pathao, connect it: [Couriers: Steadfast, Pathao or your own riders](/en/tutorials/steadfast/).
 - For a full store (home page, collections, cart): [Online store settings](/en/tutorials/online-store/).

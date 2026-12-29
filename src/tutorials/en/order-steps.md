@@ -16,7 +16,7 @@ Orders only move forward: new to confirmed, on hold or cancelled; on hold to con
 2. Read the **Delivery record**: how many earlier orders from this number arrived. If it says **Risky**, talk carefully.
 3. Press **Call** or **WhatsApp** and check the product, size, address and total with the buyer.
 4. If all is right, **Confirm**. If they will take it later, **Put on hold**.
-5. When the parcel is ready, **Mark packed**, then hand it over. With Steadfast connected, **Send with Steadfast** books it and moves the order to **With courier**. See [Couriers: Steadfast or your own riders](/en/tutorials/steadfast/).
+5. When the parcel is ready, **Mark packed**, then hand it over. With Steadfast or Pathao connected, **Send with Steadfast** or **Send with Pathao** books it and moves the order to **With courier**. See [Couriers: Steadfast, Pathao or your own riders](/en/tutorials/steadfast/).
 6. When it arrives, **Mark delivered**; if it comes back, **Mark returned**.
 
 > **Print** gives you a label to stick on the parcel; select several orders in the list and press **Print labels** to print them together. For the label size and design, see [Printing labels](/en/tutorials/labels/).

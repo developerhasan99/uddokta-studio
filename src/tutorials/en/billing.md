@@ -5,10 +5,10 @@ The top of Settings › Billing shows your plan, until when it runs, and how muc
 
 ## Take or renew a plan
 Everything is in **Make a payment**. The summary on the right shows the total as you choose.
-1. **Choose a plan**: your plan is marked Current.
-2. **How long**: 1, 3, 6 or 12 months. Longer saves more; a year is about two months free, with free setup and priority support.
+1. **Choose a plan**: your plan is marked Current, and the plan most sellers take is marked **Popular**.
+2. **Monthly or yearly**: yearly is marked **Best value**. A year costs 10 months, so 2 months are free (about 17% off), with free setup and priority support.
 3. **Send the money** by bKash, Nagad or bank. Copy buttons are beside the numbers. Use your store address as the reference.
-4. Press **Send on WhatsApp** in the summary: store, plan, months and amount are already written; add your transaction ID.
+4. Press **Send on WhatsApp** in the summary: store, plan, period and amount are already written; add your transaction ID.
 
 To buy extra buyer sign-in texts instead, switch **Plan** to **Extra texts** at the top and choose a pack.
 
@@ -18,9 +18,9 @@ We match the payment and usually turn the plan on within a few hours. It then sh
 Every plan has a monthly order limit. Orders never stop at it: past it, a notice at the top of every screen asks you to move to a bigger plan or contact Uddokta support. The count starts again on the 1st of each month.
 
 ## Your second store
-Each account opens one free store. Any other store you open asks you to choose a plan first. You pay later, from that store's Billing: until then you can set everything up, but buyers cannot order. To test the order form, order with your own verified mobile number.
+Each account opens one free store. When you open a store, choose its plan on the same screen: your first store can be Free or a paid plan, and every other store takes a paid plan. You pay later, from that store's Billing: until then you can set everything up, but buyers cannot order. To test the order form, order with your own verified mobile number. Until the first payment you can still change the plan from Billing with **Change plan**.
 
 ## When a plan ends
 When your free store's plan ends, the free plan's limits apply. A store opened on a plan keeps that plan's tools but stops taking orders until you pay again. Nothing of yours is deleted.
 
-> For every plan side by side, open **Compare all plans** at the top of Billing. If your store needs its own plan, write to us on WhatsApp.
+> For every plan side by side, open **See every feature compared** at the top of Billing. If your store needs its own plan, write to us on WhatsApp.

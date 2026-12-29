@@ -17,6 +17,11 @@ A blank cell means stock is not tracked. Fix red cells with a whole number, or l
 ## Orders and stock
 Orders take stock by themselves. When an order is cancelled or returned, exactly what it took comes back. So you only set stock by hand when new goods arrive or a count does not match.
 
+## Keep selling when stock runs out
+Tick **Keep selling** on a row of this list: each option (size, colour) has its own box, and a product without options has it on its own row. In the product's page, **Keep selling when out of stock** turns it on or off for every option at once; it shows half-ticked when only some options keep selling. Orders keep coming in after stock reaches 0, and the order shows how many items were not in stock, so you know what to bring in.
+
+When new goods arrive, first set aside what those orders need, then type the rest in **Available**.
+
 ## Several warehouses
 If your shop and storeroom are apart, keep their stock separately.
 1. Open Settings › Warehouses and press **Add warehouse**: name, phone and address.

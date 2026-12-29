@@ -142,8 +142,6 @@ body {
 }
 .period-switch [data-period] { display: none; }
 .period-switch:has([data-period-input="1"]:checked) [data-period="1"],
-.period-switch:has([data-period-input="3"]:checked) [data-period="3"],
-.period-switch:has([data-period-input="6"]:checked) [data-period="6"],
 .period-switch:has([data-period-input="12"]:checked) [data-period="12"] { display: block; }
 
 /* Developer docs (components/Developers.astro): code samples, method pills, parameter tables. */

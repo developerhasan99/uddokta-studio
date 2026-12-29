@@ -1,10 +1,11 @@
 Discounts come two ways: a **Code** (buyers type it in the order form, like EID10) or **Automatic** (applied by itself when the conditions are met, with its title shown on the order form).
 
-## Four kinds
+## Five kinds
 - **Amount off order**: a percent or fixed amount off the products total.
 - **Amount off products**: a percent, or a fixed amount per item, off chosen products.
 - **Buy X get Y**: like buy one get one free, or buy two get one half price. The cheapest qualifying items are the ones discounted.
 - **Free delivery**: the whole delivery charge comes off when the conditions are met.
+- **Bundles** have their own screen, Discounts › Bundles. A bundle is a product that holds other products, such as a "Hijab set" at ৳999 that holds 3 hijabs. In New bundle, make a new product right there (name and pictures) or pick one you have without options. Then add the options and quantities it holds and set the price: a fixed price, a percent off, or an amount off the products' total. With a discount the bundle's price follows the products' prices by itself, and you can show their total crossed out. Buyers buy it like any product, on the website, landing pages and the POS counter. Its stock is never typed in: it is worked out from the products inside, every order takes theirs, and a cancel or return puts it back. Orders, labels and receipts list what is inside under the bundle.
 
 ## Make a coupon
 1. Open Discounts, press **Create discount** and pick a type.

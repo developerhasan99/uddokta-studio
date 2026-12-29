@@ -39,7 +39,7 @@ Attributes are facts buyers do not choose but want to know: origin, weight, shel
 - **Yes / no**: like certified organic.
 
 ## Each choice's own page
-Each choice can have a description and a picture, like an author's bio and photo. Every value shown on product pages or used as a filter has its own page listing all its products. Leave **Web address** blank and it is made from the name.
+Each choice can have a description and a picture, like an author's bio and photo. On the product page such a choice shows as a card; the rest go in the table. To put everything in the table, or in both, select the **Product attributes** block in the product template. Every value shown on product pages or used as a filter has its own page listing all its products. Leave **Web address** blank and it is made from the name.
 
 ## Give products their values
 In the attributes section of a product page, set each value, then save the product. Collections, all products and search then offer these filters, each with how many products match.

@@ -343,6 +343,20 @@
    }
   },
   {
+   "slug": "point-of-sale",
+   "topic": "orders",
+   "minutes": 5,
+   "video": "",
+   "title": {
+    "bn": "পস কাউন্টার: দোকানে বসে বিক্রি",
+    "en": "POS Counter: selling in your shop"
+   },
+   "summary": {
+    "bn": "বারকোড স্ক্যান, ছাড়, টাকা নেওয়া, বাকি, রসিদ আর ইন্টারনেট ছাড়া বিক্রি।",
+    "en": "Scanning barcodes, discounts, taking money, dues, receipts and selling without internet."
+   }
+  },
+  {
    "slug": "fake-orders",
    "topic": "orders",
    "minutes": 4,
@@ -376,12 +390,12 @@
    "minutes": 5,
    "video": "BXWt0bPm77w",
    "title": {
-    "bn": "কুরিয়ার: স্টেডফাস্ট বা নিজস্ব ডেলিভারি",
-    "en": "Couriers: Steadfast or your own riders"
+    "bn": "কুরিয়ার: স্টেডফাস্ট, পাঠাও বা নিজস্ব ডেলিভারি",
+    "en": "Couriers: Steadfast, Pathao or your own riders"
    },
    "summary": {
-    "bn": "স্টেডফাস্ট যুক্ত করা, এক ক্লিকে বুকিং আর ট্র্যাকিং, আর নিজের রাইডার দিয়ে পাঠানো।",
-    "en": "Connecting Steadfast, one-click booking and tracking, and sending with your own riders."
+    "bn": "স্টেডফাস্ট বা পাঠাও যুক্ত করা, এক ক্লিকে বুকিং আর ট্র্যাকিং, আর নিজের রাইডার দিয়ে পাঠানো।",
+    "en": "Connecting Steadfast or Pathao, one-click booking and tracking, and sending with your own riders."
    }
   },
   {

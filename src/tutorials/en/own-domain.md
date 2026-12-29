@@ -11,7 +11,7 @@ A domain bought from any registrar (Namecheap, GoDaddy or a local one), with acc
 5. Delete any old A, AAAA or CNAME records with the same names. The TXT record proves the domain is yours; keep it.
 6. Come back and press **Check again**. Records can take from a few minutes to a few hours to work.
 
-Each record shows its state: working, not found yet, or does not match. Once all work, the secure connection (https) turns on by itself; nothing for you to do.
+Each record shows its state: working, not found yet, or does not match. If an old record is in the way, the page names the exact one to delete. Once all work, the secure connection (https) turns on by itself; nothing for you to do.
 
 ## The main address
 **Make this the main address** moves every store link to your domain, and anyone opening the old address is sent there. To go back, **Use uddokta.live as main address**.

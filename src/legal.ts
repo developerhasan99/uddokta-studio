@@ -404,17 +404,17 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
     bn: {
       title: "পার্টনার প্রোগ্রামের শর্ত",
       lead: "উদ্যোক্তা কমার্সের রেফারেল ও পার্টনারশিপ প্রোগ্রামে কে যোগ দিতে পারে, কী থেকে আয় হয়, কখন টাকা পাওয়া যায় আর কী মানতে হয়।",
-      updated: "১৫ ডিসেম্বর ২০২৬",
+      updated: "২৯ ডিসেম্বর ২০২৬",
       sections: [
         { h: "১. কে যোগ দিতে পারে", body: p(
-          "প্রোগ্রামে যোগ দেওয়া হয় হাতে হাতে অনুমোদনের মাধ্যমে, সাইন-আপ করে নয়। আবেদন করতে হয় হোয়াটসঅ্যাপে। আমরা শুধু তাঁদেরই টাকা দিই, যাঁদের আমরা অনুমোদন করেছি।",
+          "প্রোগ্রামে যোগ দেওয়া হয় হাতে হাতে অনুমোদনের মাধ্যমে, সাইন-আপ করে নয়। আবেদন করতে হয় ড্যাশবোর্ডের প্রোফাইল › পার্টনার থেকে। আমরা শুধু তাঁদেরই টাকা দিই, যাঁদের আমরা অনুমোদন করেছি।",
         ) + ul([
           "<strong>রেফারার:</strong> যাচাই করা উদ্যোক্তা কমার্স অ্যাকাউন্ট আর আপনি কে তার পরিচয় (পেজ, গ্রুপ বা চ্যানেল)।",
           "<strong>পার্টনার:</strong> রেফারারের সব শর্ত, সঙ্গে আগের ক্লায়েন্টদের কাজের পোর্টফোলিও বা ফেসবুক পেজ। অনুমোদিত রেফারার পরে পার্টনার হতে পারেন।",
           "আমরা কাউকে অনুমোদন না-ও দিতে পারি, এবং যেকোনো সময় কাউকে বিরতিতে (নতুন দোকান যুক্ত হবে না, আগের পাওনা মিটবে) বা প্রোগ্রাম থেকে বাইরে (নতুন কিছু পাওনা হবে না) রাখতে পারি।",
         ]) },
         { h: "২. কীসে আয় হয়", body: ul([
-          "একটি দোকানের <strong>প্রথম প্ল্যান পেমেন্টে, একবারই</strong>, মেয়াদ ১, ৩, ৬ বা ১২ মাস যা-ই হোক। রিনিউয়াল, আপগ্রেড, পরের মেয়াদ বা এসএমএস প্যাকে কিছু নেই।",
+          "একটি দোকানের <strong>প্রথম প্ল্যান পেমেন্টে, একবারই</strong>, মাসিক বা বার্ষিক যা-ই নেওয়া হোক। রিনিউয়াল, আপগ্রেড, পরের মেয়াদ বা এসএমএস প্যাকে কিছু নেই।",
           "শুধু পেইড পাবলিক প্ল্যানে। কাস্টম প্ল্যানে কখনো কমিশন নেই। কাস্টম প্ল্যানে প্রথম পেমেন্ট হওয়া দোকান কিছু আয় করে না, আর পরে পাবলিক প্ল্যানের পেমেন্ট তার প্রথম পেমেন্ট ধরা হয় না।",
           "একটি দোকান একটিই কমিশন আয় করে, রেফারেল বা পার্টনারশিপ, দুটো নয়।",
           "হার: <strong>রেফারেল ২০%</strong>, <strong>পার্টনারশিপ ৫০%</strong>। হিসাব হয় ক্লায়েন্ট আসলে যা দিয়েছে তার ওপর, অর্থাৎ কনসোলে রেকর্ড করা টাকা, মেয়াদের ছাড় আর অন্য ছাড় বাদ দিয়ে। পুরো টাকায় উপরের দিকে ধরা হয়।",
@@ -458,17 +458,17 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
     en: {
       title: "Partner programme terms",
       lead: "Who can join the Uddokta Commerce referral and partnership programme, what earns, when you are paid and what you agree to.",
-      updated: "15 December 2026",
+      updated: "29 December 2026",
       sections: [
         { h: "1. Who can join", body: p(
-          "People join by approval, not by signing up. Apply on WhatsApp. We pay only people we have approved.",
+          "People join by approval, not by signing up. Apply from Profile › Partners in the dashboard. We pay only people we have approved.",
         ) + ul([
           "<strong>Referrer:</strong> a verified Uddokta Commerce account and who you are (a page, group or channel).",
           "<strong>Partner:</strong> everything a referrer needs, plus a portfolio or Facebook page of past client work. An approved referrer can later be made a partner.",
           "We may decline anyone, and may pause a person (new stores cannot be linked; commissions already due are still paid) or end them (nothing new becomes due) at any time.",
         ]) },
         { h: "2. What earns", body: ul([
-          "A store's <strong>first plan payment, once</strong>, whatever period is bought (1, 3, 6 or 12 months). Renewals, upgrades, later periods and text packs earn nothing.",
+          "A store's <strong>first plan payment, once</strong>, monthly or yearly. Renewals, upgrades, later periods and text packs earn nothing.",
           "Paid public plans only. Custom plans never earn a commission. A store whose first payment is on a custom plan earns nothing, and a later public-plan payment does not count as its first.",
           "A store earns one commission, referral or partnership, never both.",
           "Rates: <strong>referral 20%</strong>, <strong>partnership 50%</strong>. Worked out on what the client actually paid, the amount recorded in our console, with the period saving and any other discount already taken off, rounded up to whole taka.",
