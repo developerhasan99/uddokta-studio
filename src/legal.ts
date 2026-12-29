@@ -352,9 +352,13 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
   refund: {
     bn: {
       title: "রিফান্ড নীতি",
+      updated: "২৯ ডিসেম্বর ২০২৬",
       lead: "উদ্যোক্তা কমার্সের প্ল্যানের জন্য দেওয়া টাকা কখন ফেরত পাবেন আর কীভাবে চাইবেন। কোনো দোকান থেকে কেনা পণ্যের রিফান্ডের জন্য সেই দোকানের সঙ্গে যোগাযোগ করুন।",
       sections: [
-        { h: "১. ফ্রি প্ল্যান", body: p("ফ্রি প্ল্যানে কোনো টাকা লাগে না, তাই রিফান্ডেরও প্রশ্ন নেই। পেইড প্ল্যান নেওয়ার আগে ফ্রিতে সব কিছু চালিয়ে দেখে নিন।") },
+        { h: "১. ফ্রি প্ল্যান ও পেমেন্টের আগে দেখে নেওয়া", body: p(
+          "ফ্রি প্ল্যানে কোনো টাকা লাগে না, তাই রিফান্ডেরও প্রশ্ন নেই। ফ্রি প্ল্যানে সব টুল থাকে না।",
+          "পেইড প্ল্যান বেছে নতুন দোকান খুললে পেমেন্টের আগেই পুরো দোকান সাজাতে আর সেই প্ল্যানের টুলগুলো চালিয়ে দেখতে পারবেন। পেমেন্ট না হওয়া পর্যন্ত শুধু দোকানের টিমের যাচাই করা মোবাইল নম্বর দিয়ে পরীক্ষার অর্ডার করা যায়; আসল ক্রেতারা অর্ডার করতে পারেন না। তাই আগে দেখে নিন, তারপর পেমেন্ট করুন।",
+        ) },
         { h: "২. যখন পুরো টাকা ফেরত পাবেন", body: ul([
           "প্ল্যান চালু করার আগেই মত বদলালে।",
           "ভুল করে দুইবার, বেশি টাকা, বা ভুল দোকানের রেফারেন্সে পাঠালে (বাড়তি অংশ ফেরত, অথবা চাইলে সঠিক দোকানে যোগ করে দিই)।",
@@ -376,9 +380,13 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
     },
     en: {
       title: "Refund policy",
+      updated: "29 December 2026",
       lead: "When money paid for an Uddokta Commerce plan is returned and how to ask. For refunds on goods bought from a store, contact that store.",
       sections: [
-        { h: "1. Free plan", body: p("The Free plan costs nothing, so there is nothing to refund. Try everything on it before you choose a paid plan.") },
+        { h: "1. Free plan and trying before you pay", body: p(
+          "The Free plan costs nothing, so there is nothing to refund. It does not include every tool.",
+          "When you open a new store on a paid plan, you can set up the whole store and try that plan's tools before you pay. Until it is paid, only your team's verified mobile numbers can place test orders; real buyers cannot order. So try it first, then pay.",
+        ) },
         { h: "2. Full refunds", body: ul([
           "You change your mind before we turn the plan on.",
           "You paid twice, paid too much, or used the wrong store as reference (we return the extra, or add it to the right store if you prefer).",
