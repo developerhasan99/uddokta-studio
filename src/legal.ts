@@ -415,7 +415,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
         ]) },
         { h: "২. কীসে আয় হয়", body: ul([
           "একটি দোকানের <strong>প্রথম প্ল্যান পেমেন্টে, একবারই</strong>, মাসিক বা বার্ষিক যা-ই নেওয়া হোক। রিনিউয়াল, আপগ্রেড, পরের মেয়াদ বা এসএমএস প্যাকে কিছু নেই।",
-          "শুধু পেইড পাবলিক প্ল্যানে। কাস্টম প্ল্যানে কখনো কমিশন নেই। কাস্টম প্ল্যানে প্রথম পেমেন্ট হওয়া দোকান কিছু আয় করে না, আর পরে পাবলিক প্ল্যানের পেমেন্ট তার প্রথম পেমেন্ট ধরা হয় না।",
+          "শুধু পেইড পাবলিক প্ল্যানে। কাস্টম প্ল্যানে কখনো কমিশন নেই। প্রতিটি অ্যাকাউন্টের একটি ফ্রি দোকান পার্টনার প্রোগ্রামের অংশ নয়: শুধু পেইড প্যাকেজ বেছে খোলা দোকানই আপনার সাথে যুক্ত হয়। কাস্টম প্ল্যানে প্রথম পেমেন্ট হওয়া দোকান কিছু আয় করে না, আর পরে পাবলিক প্ল্যানের পেমেন্ট তার প্রথম পেমেন্ট ধরা হয় না।",
           "একটি দোকান একটিই কমিশন আয় করে, রেফারেল বা পার্টনারশিপ, দুটো নয়।",
           "হার: <strong>রেফারেল ২০%</strong>, <strong>পার্টনারশিপ ৫০%</strong>। হিসাব হয় ক্লায়েন্ট আসলে যা দিয়েছে তার ওপর, অর্থাৎ কনসোলে রেকর্ড করা টাকা, মেয়াদের ছাড় আর অন্য ছাড় বাদ দিয়ে। পুরো টাকায় উপরের দিকে ধরা হয়।",
           "একজনের জন্য আলাদা হার ঠিক করা হলে সেটি সাধারণ হারের জায়গায় চলে।",
@@ -469,7 +469,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
         ]) },
         { h: "2. What earns", body: ul([
           "A store's <strong>first plan payment, once</strong>, monthly or yearly. Renewals, upgrades, later periods and text packs earn nothing.",
-          "Paid public plans only. Custom plans never earn a commission. A store whose first payment is on a custom plan earns nothing, and a later public-plan payment does not count as its first.",
+          "Paid public plans only. Custom plans never earn a commission. Each account's one free store is not part of the programme: only stores opened on a paid plan are linked to you. A store whose first payment is on a custom plan earns nothing, and a later public-plan payment does not count as its first.",
           "A store earns one commission, referral or partnership, never both.",
           "Rates: <strong>referral 20%</strong>, <strong>partnership 50%</strong>. Worked out on what the client actually paid, the amount recorded in our console, with the period saving and any other discount already taken off, rounded up to whole taka.",
           "A rate agreed for one person replaces the general rate for that person.",
