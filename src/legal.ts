@@ -356,7 +356,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
   refund: {
     bn: {
       title: "রিফান্ড নীতি",
-      updated: "২৯ ডিসেম্বর ২০২৬",
+      updated: "৩০ ডিসেম্বর ২০২৬",
       lead: "উদ্যোক্তা কমার্সের প্ল্যানের জন্য দেওয়া টাকা কখন ফেরত পাবেন আর কীভাবে চাইবেন। কোনো দোকান থেকে কেনা পণ্যের রিফান্ডের জন্য সেই দোকানের সঙ্গে যোগাযোগ করুন।",
       sections: [
         { h: "১. ফ্রি প্ল্যান ও পেমেন্টের আগে দেখে নেওয়া", body: p(
@@ -364,11 +364,11 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "পেইড প্ল্যান বেছে নতুন দোকান খুললে পেমেন্টের আগেই পুরো দোকান সাজাতে আর সেই প্ল্যানের টুলগুলো চালিয়ে দেখতে পারবেন। পেমেন্ট না হওয়া পর্যন্ত শুধু দোকানের টিমের যাচাই করা মোবাইল নম্বর দিয়ে পরীক্ষার অর্ডার করা যায়; আসল ক্রেতারা অর্ডার করতে পারেন না। তাই আগে দেখে নিন, তারপর পেমেন্ট করুন।",
         ) },
         { h: "২. যখন পুরো টাকা ফেরত পাবেন", body: ul([
-          "প্ল্যান চালু করার আগেই মত বদলালে।",
           "ভুল করে দুইবার, বেশি টাকা, বা ভুল দোকানের রেফারেন্সে পাঠালে (বাড়তি অংশ ফেরত, অথবা চাইলে সঠিক দোকানে যোগ করে দিই)।",
           "আমাদের কারণে প্ল্যান চালু করা না গেলে।",
         ]) },
         { h: "৩. যখন ফেরত হয় না", body: ul([
+          "পেমেন্ট করার পর মত বদলালে, প্ল্যান তখনো চালু না হলেও।",
           "প্ল্যান চালু হওয়ার পর পরিশোধ করা মেয়াদের টাকা, আংশিক ব্যবহার হলেও। চালু হওয়ার মুহূর্ত থেকেই প্ল্যানের সব টুল পাওয়া যায়।",
           "মেয়াদের মাঝখানে ছোট প্ল্যানে যেতে চাইলে। নতুন প্ল্যান পরের পেমেন্ট থেকে চালু হয়।",
           "দোকান বা অ্যাকাউন্ট নিজে মুছে ফেললে।",
@@ -384,7 +384,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
     },
     en: {
       title: "Refund policy",
-      updated: "29 December 2026",
+      updated: "30 December 2026",
       lead: "When money paid for an Uddokta Commerce plan is returned and how to ask. For refunds on goods bought from a store, contact that store.",
       sections: [
         { h: "1. Free plan and trying before you pay", body: p(
@@ -392,11 +392,11 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "When you open a new store on a paid plan, you can set up the whole store and try that plan's tools before you pay. Until it is paid, only your team's verified mobile numbers can place test orders; real buyers cannot order. So try it first, then pay.",
         ) },
         { h: "2. Full refunds", body: ul([
-          "You change your mind before we turn the plan on.",
           "You paid twice, paid too much, or used the wrong store as reference (we return the extra, or add it to the right store if you prefer).",
           "We cannot turn the plan on because of a problem on our side.",
         ]) },
         { h: "3. No refunds", body: ul([
+          "Changing your mind after paying, even if the plan is not on yet.",
           "A period already paid for once the plan is on, even if partly used. Every tool of the plan is available from the moment it starts.",
           "Moving to a smaller plan mid-period. The new plan starts with your next payment.",
           "Deleting your store or account yourself.",
