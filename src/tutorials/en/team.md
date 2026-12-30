@@ -27,10 +27,10 @@ New orders, courier news and support replies arrive at the bell. Choose which yo
 
 The bell sits beside the logo on the left (at the end of the top bar on phones). It shows how many are unread; click for the list, and click any to open its order or page. You are never notified about something you did yourself.
 
-## Sound and browser pop-ups
+## Sound and phone notifications
 Open Settings › Notifications.
 - **Sound**: a soft tone for each new notification. On from the start. Browsers allow sound only after one click on the page.
-- **Browser notifications**: a pop-up in the corner even when you are in another tab. Turning it on asks your browser's permission; choose **Allow**.
+- **Phone and browser notifications**: new orders and other news appear on this phone or computer, even when the app is closed. Turning it on asks for permission; choose **Allow**. In the installed app, a **Turn on** bar at the top does the same. On iPhone, add the app to your home screen first (Share, then **Add to Home Screen**). Signing out stops them on that device.
 - **Test** to check.
 
 Sound and pop-ups are set per device: on for the office computer, off on your phone, for example.
