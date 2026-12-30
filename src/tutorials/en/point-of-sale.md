@@ -2,7 +2,7 @@
 
 ## Make a sale
 1. Open POS Counter. The cursor is already in the search box.
-2. Scan the barcode, or type the product's name or SKU and choose it. Scanning it again adds one more.
+2. Scan the barcode, or type the product's name or SKU and choose it. You can also click the empty search box to pick from the products sold lately and the newest ones. Scanning a product again adds one more.
 3. Change the quantity, price or discount in the line if you need to. A discount on the whole sale goes in the panel beside it.
 4. Type the money you received. The change to give back is shown.
 5. Press **Save**. With **Print** on, the receipt prints too.
@@ -34,7 +34,7 @@ Keep selling. Sales are kept on this device and sent by themselves when the inte
 > Do not clear the browser's data while sales are waiting to be sent, or they are lost. Two counters selling offline can both sell the last piece; you are told which products to count.
 
 ## POS settings
-POS settings (owners and admins) has four pages in its left menu. **Selling**: the warehouse every counter starts with, round off, printing on save and a sound on scan. **Payments**: which payment methods the counter offers and whether a sale left due needs a customer. **Staff**: whether staff may change prices and how much they may take off. **Receipt**: an editor like Settings › Invoices and labels, with a live preview beside it. Choose 80 or 58 mm paper, the Classic, Bold or Minimal design and the text size; choose what prints (logo and its width, address, phone, customer, savings, payments, note, the invoice number as a barcode); write a top line and a bottom note; then print a test receipt.
+POS settings (owners and admins) has four pages in its left menu. **Selling**: the warehouse every counter starts with, round off, printing on save, a sound on scan and whether clicking the empty search box lists products. **Payments**: which payment methods the counter offers and whether a sale left due needs a customer. **Staff**: whether staff may change prices and how much they may take off. **Receipt**: an editor like Settings › Invoices and labels, with a live preview beside it. Choose 80 or 58 mm paper, the Classic, Bold or Minimal design and the text size; choose what prints (logo and its width, address, phone, customer, savings, payments, note, the invoice number as a barcode); write a top line and a bottom note; then print a test receipt.
 
 ## Invoices
 POS invoices lists every counter sale with its own number (such as POS-0001), apart from online orders. Reprint a receipt there, or open an invoice to record a payment or mark it returned; a return puts the stock back.
