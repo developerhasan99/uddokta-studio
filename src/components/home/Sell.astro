@@ -1,9 +1,11 @@
 ---
-// Four ways to sell: the page builder, landing pages (live demos), the full online store and the shop counter.
+// Three ways to sell, in two rows: the page builder beside the full online store, then the landing pages (live demos).
+// The shop counter has its own page (feature-pages.ts, "pos"); this section only links there.
 import { Image } from "astro:assets";
 import Deck from "./Deck.astro";
 import Screen from "./Screen.astro";
 import { demos } from "../../demos";
+import { featurePagePath } from "../../feature-pages";
 import { type Lang } from "../../site";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -18,17 +20,14 @@ const store = demos.find((d) => d.kind === "store")!;
 
     <div class="mt-14 sm:mt-20 grid gap-5 lg:grid-cols-12">
       <!-- Page builder -->
-      <article class="scene lg:col-span-12 bg-[#101512] text-white grid lg:grid-cols-12 lg:items-end" data-reveal>
-        <div class="lg:col-span-4 p-7 sm:p-10 flex flex-col lg:self-stretch">
+      <article class="scene lg:col-span-7 bg-[#101512] text-white flex flex-col" data-reveal>
+        <div class="p-7 sm:p-10">
           <h3>{x("কোড ছাড়াই যেমন খুশি পেজ বানান", "Design any page, without code")}</h3>
           <p class="say text-frame-muted">{x("টেনে এনে সাজান, লেখার ওপর ক্লিক করেই লিখুন। পণ্যের নাম, দাম আর ছবি নিজে থেকেই বসে। কম্পিউটার আর ফোনের চেহারা আলাদা করে ঠিক করা যায়।", "Drag things into place and type straight on the page. Product names, prices and pictures fill themselves in, and phones get their own layout.")}</p>
-          <p class="mt-6 lg:mt-auto text-[16px] text-frame-muted">{x("রেডিমেড ডিজাইন থেকে শুরু করতে পারেন, নিজের CSS আর HTML-ও চলে।", "Start from a ready-made design, or bring your own CSS and HTML.")}</p>
+          <p class="mt-4 text-[16px] text-frame-muted">{x("রেডিমেড ডিজাইন থেকে শুরু করতে পারেন, নিজের CSS আর HTML-ও চলে।", "Start from a ready-made design, or bring your own CSS and HTML.")}</p>
         </div>
-        <Screen name="builder" lang={lang} alt={x("পেজ বিল্ডার: মধুর ল্যান্ডিং পেজের শিরোনাম বদলে ফোনের চেহারা দেখা হচ্ছে", "The page builder: a honey landing page's heading is rewritten, then checked on a phone")} class="lg:col-span-8 ml-5 sm:ml-10 lg:ml-0 lg:mt-12 h-[330px] min-[720px]:h-auto min-[720px]:aspect-[1360/800] rounded-tl-[18px] border-l border-t border-[#2b332f]" fit="max-[719px]:!object-[81%_0]" />
+        <Screen name="builder" lang={lang} alt={x("পেজ বিল্ডার: মধুর ল্যান্ডিং পেজের শিরোনাম বদলে ফোনের চেহারা দেখা হচ্ছে", "The page builder: a honey landing page's heading is rewritten, then checked on a phone")} class="mt-auto ml-7 sm:ml-10 h-[330px] min-[720px]:h-auto min-[720px]:aspect-[1360/800] rounded-tl-[14px] border-l border-t border-[#2b332f]" fit="max-[719px]:!object-[81%_0]" />
       </article>
-
-      <!-- Landing pages: five real ones -->
-      <Deck lang={lang} />
 
       <!-- Online store -->
       <article class="scene lg:col-span-5 bg-leaf text-white flex flex-col" data-reveal>
@@ -43,15 +42,10 @@ const store = demos.find((d) => d.kind === "store")!;
         </a>
       </article>
 
-      <!-- POS counter -->
-      <article class="scene lg:col-span-7 bg-white flex flex-col" data-reveal>
-        <div class="p-7 sm:p-10">
-          <h3 class="text-ink">{x("দোকানের কাউন্টারেও একই হিসাব", "Your shop counter, on the same books")}</h3>
-          <p class="say text-muted">{x("বারকোড স্ক্যান, ক্যাশ বা বিকাশ, সাথে সাথে রসিদ। অনলাইন আর দোকানের স্টক এক। ইন্টারনেট গেলেও বিক্রি থামে না।", "Scan, take cash or bKash, print the receipt. One stock for shop and online, and sales go on when the internet drops.")}</p>
-          <p class="mt-4 text-[16px] text-muted">{x("সব প্ল্যানেই আছে", "In every plan")}</p>
-        </div>
-        <Screen name="pos" lang={lang} alt={x("পস কাউন্টার: তিনটি পণ্য যোগ করে ক্যাশ নিয়ে বিক্রি শেষ", "The shop counter: three products added, cash taken, sale saved")} class="mt-auto ml-7 sm:ml-10 h-[330px] min-[720px]:h-auto min-[720px]:aspect-[1360/780] rounded-tl-[14px] bg-frame" fit="max-[719px]:!object-[42%_0]" />
-      </article>
+      <!-- Landing pages: five real ones -->
+      <Deck lang={lang} />
     </div>
+
+    <p class="mt-8 text-[17px] text-muted" data-reveal>{x("দোকানে বসেও বিক্রি করেন?", "Selling in a shop too?")} <a href={featurePagePath("pos", lang)} class="text-primary underline underline-offset-4">{x("পস কাউন্টার দেখুন", "See the POS counter")}</a>{x(", সব প্ল্যানেই আছে।", ", in every plan.")}</p>
   </div>
 </section>

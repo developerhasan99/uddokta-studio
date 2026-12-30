@@ -34,6 +34,11 @@ const others = (Object.keys(featurePages) as FeatureSlug[]).filter((s) => s !== 
           <Image src={shot("label")} alt={x("ছাপানো পার্সেল লেবেল, বারকোডসহ", "The printed parcel label with its barcode")} widths={[320, 640]} sizes="260px" class="absolute right-4 sm:right-10 bottom-6 sm:bottom-10 w-[150px] sm:w-[250px] h-auto rotate-[3deg] shadow-[0_24px_40px_-14px_#06110c8c]" />
         </div>
       )}
+      {slug === "pos" && (
+        <div class="scene bg-mustard pt-6 sm:pt-14 pl-5 sm:pl-14" data-reveal>
+          <Screen name="pos" lang={lang} alt={x("পস কাউন্টার: তিনটি পণ্য যোগ করে ক্যাশ নিয়ে বিক্রি শেষ", "The shop counter: three products added, cash taken, sale saved")} class="h-[420px] min-[720px]:h-auto min-[720px]:aspect-[1360/780] rounded-tl-[14px] bg-frame" fit="max-[719px]:!object-[42%_0]" />
+        </div>
+      )}
       {slug === "profit" && (
         <Fragment>
           <div class="scene bg-frame pt-6 sm:pt-14 pl-5 sm:pl-14" data-reveal>
