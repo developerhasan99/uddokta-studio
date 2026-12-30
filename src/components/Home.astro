@@ -108,6 +108,6 @@ const t = copy[lang];
   <More lang={lang} />
   <Faq id="faq" stage title={t.faqTitle} faqs={t.faqs}>
     <p class="mt-4 text-[17px] text-muted">{t.faqLeadA}<a href={WHATSAPP_URL} class="text-primary underline">{t.faqLeadLink}</a>{t.faqLeadB}</p>
-    <Cta slot="end" card lang={lang} title={t.ctaTitle} lead={t.ctaLead} />
   </Faq>
+  <Cta lang={lang} title={t.ctaTitle} lead={t.ctaLead} />
 </Layout>
