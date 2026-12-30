@@ -1,6 +1,6 @@
 # uddokta.co
 
-Marketing site for Uddokta Commerce (উদ্যোক্তা কমার্স), the Bangla-first commerce platform for online sellers in Bangladesh. Astro + Tailwind, fully static, deployed to GitHub Pages by `.github/workflows/astro.yml` on every push to `main`.
+Marketing site for Uddokta Commerce (উদ্যোক্তা কমার্স), the Bangla-first commerce platform for online sellers in Bangladesh. Astro + Tailwind, fully static, deployed to Railway on every push to `main` and rebuilt there each day (`deploy/start.sh`).
 
 ```sh
 yarn install
