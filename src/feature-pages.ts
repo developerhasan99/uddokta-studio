@@ -5,7 +5,7 @@ import { featuresPath } from "./features";
 // The home page only names these and links here, so each is explained once. Claims must match the app.
 type Pair = Record<Lang, string>;
 const p = (bn: string, en: string): Pair => ({ bn, en });
-export type FeatureSlug = "courier" | "profit" | "ai";
+export type FeatureSlug = "courier" | "pos" | "profit" | "ai";
 export const featurePagePath = (slug: FeatureSlug, lang: Lang) => `${featuresPath(lang)}${slug}/`;
 
 export const featurePages: Record<FeatureSlug, {
@@ -29,6 +29,25 @@ export const featurePages: Record<FeatureSlug, {
       { q: p("আলাদা কুরিয়ার অ্যাকাউন্ট লাগবে?", "Do I need my own courier account?"), a: p("হ্যাঁ, Steadfast বা Pathao-তে আপনার নিজের মার্চেন্ট অ্যাকাউন্ট লাগবে। ডেলিভারির চার্জ আর তোলা টাকার হিসাব আপনার আর কুরিয়ারের মধ্যেই থাকে।", "Yes, your own merchant account with Steadfast or Pathao. Their delivery charges and the cash they collect stay between you and the courier.") },
       { q: p("অন্য কুরিয়ার ব্যবহার করলে?", "What if I use another courier?"), a: p("নিজে ডেলিভারি চালু করুন। বুকিং আর ট্র্যাকিং ছাড়া অর্ডার একইভাবে চলে, ডেলিভারি হলে আপনি চিহ্নিত করেন।", "Turn on self delivery. Orders move the same way without booking or tracking, and you mark them delivered yourself.") },
       { q: p("কোন প্রিন্টারে লেবেল ছাপা যায়?", "Which printers print the labels?"), a: p("থার্মাল লেবেল প্রিন্টার, ৫৮ আর ৮০ মিমি রোল, কিংবা সাধারণ প্রিন্টারে A5। একসাথে অনেক অর্ডারের লেবেলও ছাপা যায়।", "Thermal label printers, 58 and 80 mm rolls, or A5 on an ordinary printer. You can print labels for many orders at once.") },
+    ],
+  },
+  pos: {
+    name: p("পস কাউন্টার", "POS counter"),
+    title: p("দোকানে ক্রেতা এসেছেন?", "A buyer at your counter?"), accent: p("স্ক্যান, টাকা, রসিদ।", "Scan, pay, print."),
+    lead: p("বারকোড স্ক্যান করুন, ক্যাশ বা বিকাশে টাকা নিন, সাথে সাথে রসিদ ছাপুন। দোকান আর অনলাইনের স্টক এক, আর ইন্টারনেট গেলেও বিক্রি থামে না।", "Scan the barcode, take cash or bKash and print the receipt. Your shop and your online store share one stock, and sales go on when the internet drops."),
+    description: p("দোকানে বসে বিক্রির পস কাউন্টার: বারকোড স্ক্যান, ক্যাশ বা বিকাশ, ৫৮ ও ৮০ মিমি রসিদ, বাকির হিসাব আর ইন্টারনেট ছাড়াও বিক্রি। সব প্ল্যানে, ফ্রিতেও।", "A POS counter for your shop: barcode scanning, cash or bKash, 58 and 80 mm receipts, dues, and sales without internet. In every plan, Free too."),
+    points: [
+      { title: p("স্ক্যান করলেই যোগ", "Scan and it's in"), text: p("USB বা ব্লুটুথ স্ক্যানার লাগালেই চলে। কার্সর পেজের যেখানেই থাকুক, পণ্য যোগ হয়।", "A USB or Bluetooth scanner works as soon as it is connected, wherever the cursor is on the screen.") },
+      { title: p("ইন্টারনেট গেলেও বিক্রি", "Keeps selling offline"), text: p("বিক্রি এই ডিভাইসে জমা থাকে, ইন্টারনেট এলে নিজে থেকেই চলে যায়।", "Sales wait on the device and send themselves when the internet is back.") },
+      { title: p("ভাগ করে পেমেন্ট, বাকির খাতা", "Split payments and dues"), text: p("ক্যাশ, বিকাশ বা দুটো মিলিয়ে নিন। কম টাকা নিলে বাকিটা ক্রেতার নামে থাকে।", "Take cash, bKash or both. Take less than the total, and the rest is kept as that customer's due.") },
+      { title: p("নিজের মতো রসিদ", "Receipts your way"), text: p("৫৮ বা ৮০ মিমি কাগজ, তিনটি ডিজাইন, আপনার লোগো আর নিজের লেখা। সেভ করলেই প্রিন্ট।", "58 or 80 mm paper, three designs, your logo and your own lines. It prints when you save.") },
+    ],
+    note: p("সব প্ল্যানে আছে, ফ্রিতেও। কাউন্টারের বিক্রি অনলাইন অর্ডারে গোনা হয় না, তার আলাদা মাসিক সীমা প্ল্যানের অর্ডারের পাঁচ গুণ।", "In every plan, Free too. Counter sales don't use up your online orders: they have their own monthly limit, five times your plan's orders."),
+    guide: "point-of-sale",
+    faqs: [
+      { q: p("কোন স্ক্যানার আর প্রিন্টার লাগবে?", "Which scanner and printer do I need?"), a: p("যেকোনো USB বা ব্লুটুথ বারকোড স্ক্যানার, আলাদা কিছু ঠিক করতে হয় না। রসিদ ছাপা হয় ৫৮ বা ৮০ মিমি রোলের প্রিন্টারে, ক্লাসিক, বোল্ড বা মিনিমাল ডিজাইনে।", "Any USB or Bluetooth barcode scanner, with nothing to set up. Receipts print on 58 or 80 mm rolls, in a Classic, Bold or Minimal design.") },
+      { q: p("ইন্টারনেট না থাকলে কী হয়?", "What happens when the internet goes?"), a: p("বিক্রি চালিয়ে যান। বিক্রি এই ডিভাইসে জমা থাকে, ইন্টারনেট এলে নিজে থেকেই চলে যায়। এর জন্য আগে একবার ইন্টারনেট থাকতে একই ব্রাউজারে বিক্রির পেজটি খুলে রাখুন, আর পাঠানো বাকি থাকতে ব্রাউজারের ডেটা মুছবেন না।", "Keep selling. Sales are kept on the device and sent by themselves when the internet returns. Open the sale screen once with internet first, in the same browser, and don't clear the browser's data while sales are waiting to be sent.") },
+      { q: p("দোকান আর অনলাইনের হিসাব কি মিশে যায়?", "Do shop sales get mixed with online orders?"), a: p("স্টক একটাই, তাই দোকানে বিক্রি হলে অনলাইনেও কমে। তবে কাউন্টারের প্রতিটি বিক্রি পস ইনভয়েসে নিজের নম্বরে থাকে (যেমন POS-0001), অনলাইনের অর্ডারের সাথে মেশে না। ফেরত নিলে স্টকও ফিরে আসে।", "Stock is shared, so a sale in the shop lowers it online too. But every counter sale keeps its own number in POS invoices (such as POS-0001), apart from online orders, and a return puts the stock back.") },
     ],
   },
   profit: {
