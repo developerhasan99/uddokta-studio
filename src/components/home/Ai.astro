@@ -10,7 +10,7 @@ const shots = import.meta.glob<{ default: ImageMetadata }>("../../assets/screens
 const log = shots[`../../assets/screens/${lang}/ai.png`].default;
 const asks = [x("মধুর স্টক ৪০ করে দাও", "Set the honey stock to 40"), x("ঈদের অফারের একটা ল্যান্ডিং পেজ বানাও", "Build a landing page for the Eid offer")];
 ---
-<article id="ai" class="scene mt-14 sm:mt-20 bg-mustard text-[#231a00] p-7 sm:p-10 lg:p-14" data-reveal>
+<article id="ai" class="scene bg-mustard text-[#231a00] p-7 sm:p-10 lg:p-14" data-reveal>
   <div class="grid gap-10 lg:gap-14 lg:grid-cols-12 lg:items-center">
     <div class="min-w-0 lg:col-span-6">
       <h3 class="sm:!text-[42px] !leading-[1.16]">{x("Claude বা ChatGPT-কে বলুন, কাজ হয়ে যাবে।", "Tell Claude or ChatGPT. Consider it done.")}</h3>
