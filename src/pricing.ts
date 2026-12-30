@@ -64,7 +64,7 @@ export const tools: { key: ToolKey; name: Pair; about: Pair }[] = [
   { key: "fakeOrderProtection", name: { bn: "ভুয়া অর্ডার থেকে সুরক্ষা", en: "Fake-order protection" }, about: { bn: "সন্দেহজনক নম্বর ব্লক, একই পণ্যে বারবার অর্ডার চিহ্নিত", en: "Block suspicious numbers, flag repeat orders" } },
   { key: "incompleteOrders", name: { bn: "অসম্পূর্ণ অর্ডার", en: "Incomplete orders" }, about: { bn: "যারা ফর্ম পূরণ করেও অর্ডার দেননি, তাদের কল করুন", en: "Call buyers who filled the form but did not order" } },
   { key: "onlineStore", name: { bn: "অনলাইন স্টোর", en: "Online store" }, about: { bn: "হোম, ক্যাটাগরি, সার্চ, কার্ট আর ক্রেতার অ্যাকাউন্ট", en: "Home, collections, search, cart and buyer accounts" } },
-  { key: "courierBooking", name: { bn: "এক ক্লিকে কুরিয়ার বুকিং", en: "One-click courier booking" }, about: { bn: "Steadfast-এ সরাসরি পার্সেল বুক আর ট্র্যাকিং", en: "Book and track Steadfast parcels directly" } },
+  { key: "courierBooking", name: { bn: "এক ক্লিকে কুরিয়ার বুকিং", en: "One-click courier booking" }, about: { bn: "Steadfast বা Pathao-তে সরাসরি পার্সেল বুক আর ট্র্যাকিং", en: "Book and track Steadfast or Pathao parcels directly" } },
   { key: "discounts", name: { bn: "ডিসকাউন্ট ও কুপন", en: "Discounts and coupons" }, about: { bn: "কুপন কোড, অটো অফার, বাই ওয়ান গেট ওয়ান, ফ্রি ডেলিভারি", en: "Coupon codes, automatic offers, buy X get Y, free delivery" } },
   { key: "repeatSales", name: { bn: "রিপিট সেল", en: "Repeat sales" }, about: { bn: "আগের ক্রেতাদের আবার কেনার জন্য কল লিস্ট", en: "A call list of past buyers ready to buy again" } },
   { key: "adTracking", name: { bn: "বিজ্ঞাপন ট্র্যাকিং", en: "Ad tracking" }, about: { bn: "Meta ও TikTok পিক্সেল, অর্ডার রিপোর্টসহ", en: "Meta and TikTok pixels, reporting orders" } },
