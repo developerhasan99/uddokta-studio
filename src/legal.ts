@@ -203,7 +203,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "আপনার কাজ: পণ্য, কেনা দাম, ছবি, পেজ, মেনু, ডিসকাউন্ট, অর্ডার আর সেটিংস।",
           "বিলিং: প্ল্যান, পেমেন্টের পরিমাণ, মাধ্যম ও রেফারেন্স। কার্ড বা ব্যাংকের পাসওয়ার্ড আমরা কখনো নিই না।",
           "সংযোগ: কুরিয়ারের API কী (এনক্রিপ্ট করে রাখা হয়, কখনো দেখানো হয় না), পিক্সেল আইডি, নিজের ডোমেইন।",
-          "সাইন-ইন: চালু সেশনের তারিখ, ভুল পাসওয়ার্ডের চেষ্টা আর যাচাই কোড (কোড শুধু হ্যাশ আকারে, ১০ মিনিটে মেয়াদ শেষ)।",
+          "সাইন-ইন: চালু সেশনের তারিখ, ভুল পাসওয়ার্ডের চেষ্টা আর তা কোন ইন্টারনেট ঠিকানা (IP) থেকে এসেছে (১ দিন পর মুছে যায়), আর যাচাই কোড (কোড শুধু হ্যাশ আকারে, ১০ মিনিটে মেয়াদ শেষ)।",
           "পার্টনার প্রোগ্রাম: অনুমোদিত রেফারার বা পার্টনারের পেআউটের তথ্য (মাধ্যম ও নম্বর বা ব্যাংকের তথ্য) আর কমিশনের রেকর্ড হিসাব ও পেআউটের জন্য রাখি; পুরোনো পেআউটের তথ্য কার্যক্রমের লগে ঢাকা (masked) আকারে থাকে।",
         ]) },
         { h: "৩. ক্রেতার যে তথ্য দোকানের হয়ে রাখি", body: ul([
@@ -286,7 +286,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Your work: products, buying prices, images, pages, menus, discounts, orders and settings.",
           "Billing: plan, payment amounts, method and reference. We never ask for card or bank passwords.",
           "Connections: courier API keys (encrypted, never shown again), pixel IDs, your own domain.",
-          "Sign-in: dates of active sessions, failed password attempts and verification codes (codes only as a hash, expiring in 10 minutes).",
+          "Sign-in: dates of active sessions, failed password attempts and the internet (IP) address they came from (removed after a day), and verification codes (codes only as a hash, expiring in 10 minutes).",
           "Partner programme: payout details (method and number or bank details) and commission records for approved referrers and partners, kept for payment and accounting; old payout details stay in the activity log, masked.",
         ]) },
         { h: "3. What we keep about buyers, for the store", body: ul([
