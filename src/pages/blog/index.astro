@@ -10,7 +10,7 @@ const posts = (await getCollection("blog", (post) => isPublished(post))).sort(by
 ---
 
 <Layout image={{ src: "/social-poster.png", width: 1731, height: 909 }} title="ব্লগ: অনলাইন ব্যবসার গাইড | উদ্যোক্তা কমার্স" description="অনলাইন ব্যবসা শুরু, ল্যান্ডিং পেজ, ফেক অর্ডার কমানো, বিকাশ-নগদে অগ্রিম পেমেন্ট আর লাভের হিসাব নিয়ে বাংলাদেশের সেলারদের জন্য ধাপে ধাপে গাইড।">
-  <PageHero kicker="ব্লগ" title="সেলারদের জন্য লেখা" lead="অনলাইনে বিক্রি, পেজ ডিজাইন আর ব্যবসা চালানো নিয়ে কাজের কথা।" />
+  <PageHero title="সেলারদের জন্য লেখা" lead="অনলাইনে বিক্রি, পেজ ডিজাইন আর ব্যবসা চালানো নিয়ে কাজের কথা।" />
   <section class="section py-20 sm:py-28">
     <div class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
       {posts.map((post, i) => (

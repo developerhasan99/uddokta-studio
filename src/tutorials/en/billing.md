@@ -15,7 +15,7 @@ To buy extra buyer sign-in texts instead, switch **Plan** to **Extra texts** at 
 We match the payment and usually turn the plan on within a few hours. It then shows in **Payment history**, where **Invoice** on each payment gives you its invoice: choose **Save as PDF** in the window that opens.
 
 ## Orders a month
-Every plan has a monthly order limit. Orders never stop at it: past it, a notice at the top of every screen asks you to move to a bigger plan or contact Uddokta support. The count starts again on the 1st of each month.
+Every plan has a monthly order limit. Orders never stop at it: past it, a notice shows at the top of every screen, and from the next month you need to move to a bigger plan. The count starts again on the 1st of each month. Landing page, online store and typed-in orders count. POS Counter sales have their own limit, five times bigger, and never use up your orders.
 
 ## Your second store
 Each account opens one free store. When you open a store, choose its plan on the same screen: your first store can be Free or a paid plan, and every other store takes a paid plan. You pay later, from that store's Billing: until then you can set everything up, but buyers cannot order. To test the order form, order with your own verified mobile number. Until the first payment you can still change the plan from Billing with **Change plan**.

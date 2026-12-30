@@ -4,10 +4,11 @@
 import Layout from "../layouts/Layout.astro";
 import Icon from "./Icon.astro";
 import PageHero from "./PageHero.astro";
+import { featureCount, featuresPath } from "../features";
 import Faq from "./Faq.astro";
 import Cta from "./Cta.astro";
 import { APP_URL, SIGNUP_URL, BRAND, type Lang } from "../site";
-import { plans, tools, included, num, storage, periods, periodTotal, periodSaving, smsPacks } from "../pricing";
+import { plans, posLimit, tools, num, storage, periods, periodTotal, periodSaving, smsPacks } from "../pricing";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -16,36 +17,36 @@ const L = (p: { bn: string; en: string }) => p[lang];
 const t = {
   bn: {
     title: `দাম ও প্ল্যান | ${BRAND.bn}`,
-    description: "ফ্রিতে শুরু করুন, ব্যবসা বাড়লে প্ল্যান বাড়ান। প্রতি অর্ডারে কোনো কমিশন নেই। বিকাশ, নগদ বা ব্যাংকে মাসিক পেমেন্ট।",
-    eyebrow: "দাম ও প্ল্যান",
-    heroA: "ফ্রিতে শুরু করুন,", heroB: "ব্যবসা বাড়লে প্ল্যান বাড়ান।",
+    description: "মাসে ৳৪৯৯ থেকে সব টুল, ব্যবসা বাড়লে প্ল্যান বাড়ান। প্রতি অর্ডারে কোনো কমিশন নেই। বিকাশ, নগদ বা ব্যাংকে মাসিক পেমেন্ট।",
+    heroA: "৳৪৯৯ থেকেই সব টুল,", heroB: "ব্যবসা বাড়লে প্ল্যান বাড়ান।",
     lead: "প্রতি অর্ডারে কোনো কমিশন নেই, লুকানো খরচ নেই। বিকাশ, নগদ বা ব্যাংকে মাসে মাসে পেমেন্ট করুন, অথবা এক বছরের জন্য একসাথে দিয়ে ২ মাস ফ্রি নিন।",
     period: "পেমেন্টের মেয়াদ", periodNames: { 1: "মাসিক", 12: "বার্ষিক" }, bestValue: "সবচেয়ে লাভজনক", save: (n: string) => `${n}% ছাড়`, twoFree: "২ মাস ফ্রি", yearlyPerks: "ফ্রি সেটআপ আর অগ্রাধিকার সাপোর্টসহ",
     billedEvery: (total: string, m: string) => `${m} মাসে একসাথে ${total}`, payMonthly: "মাসে মাসে পেমেন্ট",
     perMonth: "/ মাস", free: "ফ্রি", forever: "সবসময় ফ্রি",
     startFree: "ফ্রিতে শুরু করুন", start: "শুরু করুন", popular: "সবচেয়ে জনপ্রিয়",
-    startNote: "ফ্রিতে অ্যাকাউন্ট খুলুন, পরে ড্যাশবোর্ডের বিলিং থেকে প্ল্যান নিন।",
+    orderNote: "অর্ডারের সীমা পার হলেও আপনার দোকান বন্ধ হয় না, ওই মাসের সব অর্ডার আসতেই থাকে। পরের মাস থেকে বড় প্ল্যান নিতে হবে। পস কাউন্টারের বিক্রি অর্ডারে গোনা হয় না, তার আলাদা পাঁচ গুণ বড় সীমা আছে।",
+    startNote: "অ্যাকাউন্ট খুলুন, পরে ড্যাশবোর্ডের বিলিং থেকে প্ল্যান নিন।",
     moreStores: "আগে থেকেই উদ্যোক্তায় বিক্রি করছেন? প্রতিটি অ্যাকাউন্টে একটি দোকান ফ্রি; আরেকটি দোকান খুলতে প্ল্যান বেছে নিন।", moreStoresLink: "নতুন দোকান খুলুন",
-    orders: "অর্ডার (মাসে)", products: "পণ্য", landingPages: "ল্যান্ডিং পেজ", team: "টিমের সদস্য", storage: "মিডিয়ার জায়গা", buyerSms: "ক্রেতার লগ ইন SMS (মাসে)",
+    orders: "অর্ডার (মাসে)", posSales: "পস বিক্রি (মাসে)", products: "পণ্য", landingPages: "ল্যান্ডিং পেজ", team: "টিমের সদস্য", storage: "মিডিয়ার জায়গা", buyerSms: "ক্রেতার লগ ইন SMS (মাসে)",
     packs: "আরও SMS লাগলে:", packOf: (n: string, money: string) => `${n}টি ${money}`, stop: "।", packNote: "মাসের SMS শেষ হলে কাজে লাগে, মেয়াদ শেষ হয় না।",
     toolsIn: "যা যা আছে", allTools: "সব টুল",
-    includedTitle: "প্রতিটি প্ল্যানে, ফ্রিতেও",
-    compareEyebrow: "বিস্তারিত তুলনা", compareTitle: "কোন প্ল্যানে কী আছে",
-    compareLead: "সীমা প্রতিটি দোকানের জন্য। ড্যাশবোর্ডে যে টুল আপনার প্ল্যানে নেই, তাতে তালা দেখাবে।",
+    seeAll: (n: string) => `${n}টি ফিচারের পুরো তালিকা`,
+    compareTitle: "কোন প্ল্যানে কী আছে",
+    compareLead: "সব পেইড প্ল্যানে প্রতিটি টুল আছে, স্টার্টার থেকেই। বড় প্ল্যানে বাড়ে শুধু সীমা। সীমা প্রতিটি দোকানের জন্য। ড্যাশবোর্ডে যে টুল আপনার প্ল্যানে নেই, তাতে তালা দেখাবে।",
     feature: "ফিচার", limits: "সীমা", toolsHead: "টুল", yes: "আছে", no: "নেই",
-    payEyebrow: "পেমেন্ট", payTitle: "কীভাবে পেমেন্ট করবেন",
+    payTitle: "কীভাবে পেমেন্ট করবেন",
     paySteps: [
-      { title: "ফ্রিতে অ্যাকাউন্ট খুলুন", body: "কোনো কার্ড বা পেমেন্ট লাগবে না। দোকান খুলে পণ্য আর ল্যান্ডিং পেজ বানানো শুরু করুন।" },
+      { title: "অ্যাকাউন্ট খুলুন", body: "কোনো কার্ড বা পেমেন্ট লাগবে না। দোকান খুলে পণ্য আর ল্যান্ডিং পেজ বানানো শুরু করুন।" },
       { title: "বিলিং থেকে প্ল্যান বেছে পেমেন্ট করুন", body: "ড্যাশবোর্ডের সেটিংস › বিলিং-এ বিকাশ, নগদ আর ব্যাংকের তথ্য পাবেন। রেফারেন্সে দোকানের ঠিকানা লিখুন।" },
       { title: "আমরা প্ল্যান চালু করে দিই", body: "পেমেন্ট মিলিয়ে প্ল্যান চালু করি, বিলিং পেজে পরিশোধের তারিখ দেখাবে। মেয়াদ শেষে আবার পেমেন্ট করলে চলতে থাকে।" },
     ],
     payLead: "কার্ড লাগবে না। দেশের চেনা উপায়ে পেমেন্ট করুন, আমরা মিলিয়ে প্ল্যান চালু করে দিই।",
     payWith: "পেমেন্ট করুন", bank: "ব্যাংক ট্রান্সফার", bkash: "বিকাশ", nagad: "নগদ",
-    faqEyebrow: "প্রশ্ন ও উত্তর", faqTitle: "দাম নিয়ে সাধারণ প্রশ্ন",
+    faqTitle: "দাম নিয়ে সাধারণ প্রশ্ন",
     faqs: [
-      { q: "আরও কম দামের প্ল্যাটফর্ম আছে। উদ্যোক্তা কেন নেব?", a: "শুধু দাম নয়, দামের মধ্যে কী কী পাচ্ছেন মিলিয়ে দেখুন। সব পেইড প্ল্যানে ল্যান্ডিং পেজ, পুরো অনলাইন স্টোর, নিজের ডোমেইন আর এক ক্লিকে Steadfast ও Pathao বুকিং একসাথে পান; গ্রোথ আর প্রো প্ল্যানে আছে আসল লাভের হিসাবও। পস কাউন্টার, ভুয়া অর্ডার থেকে সুরক্ষা আর অসম্পূর্ণ অর্ডারের কল লিস্ট সব প্ল্যানে আছে, ফ্রিতেও। অর্ডারে কোনো কমিশন নেই। ফ্রিতে শুরু করে নিজেই দেখে নিন।" },
+      { q: "আরও কম দামের প্ল্যাটফর্ম আছে। উদ্যোক্তা কেন নেব?", a: "শুধু দাম নয়, দামের মধ্যে কী কী পাচ্ছেন মিলিয়ে দেখুন। সব পেইড প্ল্যানে ল্যান্ডিং পেজ, পুরো অনলাইন স্টোর, নিজের ডোমেইন, এক ক্লিকে Steadfast ও Pathao বুকিং, আসল লাভের হিসাব আর Claude বা ChatGPT দিয়ে দোকান চালানো একসাথে পান। কোনো টুল বড় প্ল্যানের জন্য আটকে রাখা নেই, বাড়ে শুধু সীমা। পস কাউন্টার, ভুয়া অর্ডার থেকে সুরক্ষা আর অসম্পূর্ণ অর্ডারের কল লিস্ট সব প্ল্যানে আছে, ফ্রিতেও। অর্ডারে কোনো কমিশন নেই।" },
       { q: "প্রতি অর্ডারে কি কমিশন বা চার্জ কাটা হয়?", a: "না। শুধু প্ল্যানের মাসিক দাম। অর্ডারের টাকা কুরিয়ার থেকে সরাসরি আপনার কাছে যায়।" },
-      { q: "মাসের অর্ডার সীমা পার হলে কী হয়?", a: "অর্ডার আসা বন্ধ হয় না। ড্যাশবোর্ডে একটি নোটিশ দেখাবে, তখন বড় প্ল্যান নিন বা আমাদের সাথে যোগাযোগ করুন। আরও বেশি অর্ডারের জন্য আপনার দোকানের মাপে আলাদা প্ল্যান করে দিতে পারি। প্রতি মাসের ১ তারিখে গোনা আবার শুরু হয়।" },
+      { q: "মাসের অর্ডার সীমা পার হলে কী হয়?", a: "অর্ডার আসা বন্ধ হয় না, পস কাউন্টারেও বিক্রি চলে। ড্যাশবোর্ডে একটি নোটিশ দেখাবে, আর পরের মাস থেকে বড় প্ল্যান নিতে হবে। আরও বেশি অর্ডারের জন্য আপনার দোকানের মাপে আলাদা প্ল্যান করে দিতে পারি। প্রতি মাসের ১ তারিখে গোনা আবার শুরু হয়। ল্যান্ডিং পেজ, অনলাইন স্টোর আর হাতে তোলা অর্ডার গোনা হয়; পস কাউন্টারের বিক্রির আলাদা সীমা, একই নিয়মে।" },
       { q: "পেমেন্ট না করলে কী হয়?", a: "ফ্রি দোকানের পেইড প্ল্যানের মেয়াদ শেষ হলে দোকান ফ্রি প্ল্যানে চলে যায়। কোনো তথ্য মুছে যায় না: পণ্য, অর্ডার, পেজ সব থাকে। ল্যান্ডিং পেজ অর্ডার নিতেই থাকে, শুধু ফ্রিতে না থাকা টুলগুলো আবার পেমেন্ট না করা পর্যন্ত বন্ধ থাকে। পেইড প্ল্যান নিয়ে খোলা দোকানের তথ্য আর টুল থাকে, তবে আবার পেমেন্ট না করা পর্যন্ত অর্ডার নেয় না।" },
       { q: "বার্ষিক নিলে কী পাব?", a: "১২ মাসের জায়গায় ১০ মাসের দাম: ২ মাস ফ্রি, মানে প্রায় ১৭% ছাড়। সঙ্গে দোকান সাজিয়ে দেওয়ার ফ্রি সেটআপ আর অগ্রাধিকার সাপোর্ট। প্ল্যান দুইভাবেই নেওয়া যায়: মাসিক বা বার্ষিক।" },
       { q: "ফ্রি সেটআপে কী কী করে দেওয়া হয়?", a: "বার্ষিক প্ল্যানে আমরা একবার দোকান চালু করে দিই: আপনার দেওয়া ছবি আর তথ্য দিয়ে পণ্য যোগ, আমাদের ডেমো থেকে একটি ল্যান্ডিং পেজ, দোকানের ডিজাইন সাজানো, নিজের ডোমেইন সংযোগ, Steadfast আর ফেসবুক পিক্সেল সেটআপ। নতুন করে কাস্টম ডিজাইন, কাস্টম কোড আর পরে নিয়মিত পণ্য তোলা এর মধ্যে পড়ে না।" },
@@ -55,40 +56,40 @@ const t = {
       { q: "ফ্রি প্ল্যান কি সত্যিই ফ্রি?", a: "হ্যাঁ, কোনো সময়সীমা নেই। ল্যান্ডিং পেজ, অর্ডার আর ভুয়া অর্ডার সুরক্ষা দিয়ে বিক্রি শুরু করুন, প্রস্তুত হলে প্ল্যান নিন।" },
       { q: "সীমা কি দোকান প্রতি না অ্যাকাউন্ট প্রতি?", a: "দোকান প্রতি। প্রতিটি অ্যাকাউন্টে একটি ফ্রি দোকান খোলা যায়। এরপর নতুন দোকান খুলতে একটি পেইড প্ল্যান বেছে নিতে হয়: দোকান খুলে সাজাতে পারবেন, পেমেন্ট হলে ক্রেতারা অর্ডার করতে পারবেন।" },
     ],
-    ctaTitle: "আজই ফ্রিতে বিক্রি শুরু করুন", ctaBody: "অ্যাকাউন্ট খুলতে এক মিনিট লাগে। কার্ড লাগবে না।",
+    ctaTitle: "আজই বিক্রি শুরু করুন", ctaBody: "অ্যাকাউন্ট খুলতে এক মিনিট লাগে। বিকাশ, নগদ বা ব্যাংকে পেমেন্ট করুন।",
   },
   en: {
     title: `Pricing and plans | ${BRAND.en}`,
-    description: "Start free, upgrade as your business grows. No commission on orders. Pay monthly by bKash, Nagad or bank.",
-    eyebrow: "Pricing and plans",
-    heroA: "Start free,", heroB: "upgrade as you grow.",
+    description: "Every tool from ৳499 a month, upgrade as your business grows. No commission on orders. Pay monthly by bKash, Nagad or bank.",
+    heroA: "Every tool from ৳499,", heroB: "upgrade as you grow.",
     lead: "No commission on orders and no hidden costs. Pay month by month by bKash, Nagad or bank transfer, or pay for a year at once and get 2 months free.",
     period: "Billing period", periodNames: { 1: "Monthly", 12: "Yearly" }, bestValue: "Best value", save: (n: string) => `Save ${n}%`, twoFree: "2 months free", yearlyPerks: "Free setup and priority support included",
     billedEvery: (total: string, m: string) => `${total} billed every ${m} months`, payMonthly: "Pay monthly",
     perMonth: "/ month", free: "Free", forever: "Free forever",
     startFree: "Start free", start: "Get started", popular: "Most popular",
-    startNote: "Open a free account, then pick a plan from Billing in your dashboard.",
+    orderNote: "The order limit is not a hard stop. Pass it and your store keeps taking orders for the rest of the month; from the next month you need a bigger plan. POS counter sales don't use up your orders: they have their own limit, five times bigger.",
+    startNote: "Open an account, then pick a plan from Billing in your dashboard.",
     moreStores: "Already selling on Uddokta? Each account gets one free store; choose a plan to open another.", moreStoresLink: "Open a new store",
-    orders: "Orders (a month)", products: "Products", landingPages: "Landing pages", team: "Team members", storage: "Media storage", buyerSms: "Buyer sign-in texts (a month)",
+    orders: "Orders (a month)", posSales: "POS sales (a month)", products: "Products", landingPages: "Landing pages", team: "Team members", storage: "Media storage", buyerSms: "Buyer sign-in texts (a month)",
     packs: "Need more texts?", packOf: (n: string, money: string) => `${n} for ${money}`, stop: ".", packNote: "Used after the month's texts run out; they never expire.",
     toolsIn: "What's included", allTools: "All tools",
-    includedTitle: "In every plan, Free included",
-    compareEyebrow: "Full comparison", compareTitle: "What each plan includes",
-    compareLead: "Limits apply per store. In the dashboard, tools outside your plan show a lock.",
+    seeAll: (n: string) => `See all ${n} features`,
+    compareTitle: "What each plan includes",
+    compareLead: "Every paid plan has every tool, from Starter. Bigger plans only raise the limits. Limits apply per store. In the dashboard, tools outside your plan show a lock.",
     feature: "Feature", limits: "Limits", toolsHead: "Tools", yes: "Included", no: "Not included",
-    payEyebrow: "Paying", payTitle: "How paying works",
+    payTitle: "How paying works",
     paySteps: [
-      { title: "Open a free account", body: "No card or payment needed. Create your store and start adding products and landing pages." },
+      { title: "Open an account", body: "No card or payment needed. Create your store and start adding products and landing pages." },
       { title: "Pick a plan in Billing and pay", body: "Settings › Billing in your dashboard shows our bKash, Nagad and bank details. Use your store address as the reference." },
       { title: "We turn your plan on", body: "We match your payment and switch your plan on; Billing shows the paid-until date. Pay again when it ends to keep going." },
     ],
     payLead: "No card needed. Pay the way you already do, and we match it and switch your plan on.",
     payWith: "Pay with", bank: "Bank transfer", bkash: "bKash", nagad: "Nagad",
-    faqEyebrow: "FAQ", faqTitle: "Common questions about pricing",
+    faqTitle: "Common questions about pricing",
     faqs: [
-      { q: "I've seen cheaper platforms. Why Uddokta?", a: "Compare what the price includes, not just the price. Every paid plan has landing pages, a full online store, your own domain and one-click Steadfast and Pathao booking together; Growth and Pro add real profit reports. The shop counter (POS), fake-order protection and the abandoned order call list are in every plan, Free too. We take no commission on orders, and you can start free and see for yourself." },
+      { q: "I've seen cheaper platforms. Why Uddokta?", a: "Compare what the price includes, not just the price. Every paid plan has landing pages, a full online store, your own domain, one-click Steadfast and Pathao booking, real profit reports, and running the store from Claude or ChatGPT. No tool is kept for the bigger plans; only the limits grow. The shop counter (POS), fake-order protection and the abandoned order call list are in every plan, Free too. We take no commission on orders." },
       { q: "Do you take a commission or fee per order?", a: "No. You pay only the plan's monthly price. Order money goes from the courier straight to you." },
-      { q: "What happens if I pass the month's order limit?", a: "Orders keep coming in. Your dashboard shows a notice asking you to move to a bigger plan or contact us; for more orders we can make a plan sized for your store. The count starts again on the 1st of each month." },
+      { q: "What happens if I pass the month's order limit?", a: "Orders keep coming in, and the POS counter keeps selling. Your dashboard shows a notice, and from the next month you need to move to a bigger plan. For more orders than Pro includes, we can make a plan sized for your store. The count starts again on the 1st of each month. Landing page, online store and typed-in orders count; POS counter sales have their own limit, with the same rule." },
       { q: "What if I don't renew?", a: "When a paid plan ends on your free store, it moves to the Free plan. Nothing is deleted: products, orders and pages all stay. Landing pages keep taking orders; only tools outside Free pause until you pay again. A store opened on a paid plan keeps its data and tools but stops taking orders until you pay again." },
       { q: "What do I get for paying yearly?", a: "Twelve months for the price of ten: 2 months free, about 17% off. Yearly plans also include free setup of your store and priority support. Every plan is paid monthly or yearly." },
       { q: "What does free setup include?", a: "On a yearly plan we get your store running once: your products added from the pictures and details you send, one landing page from our demos, the store design arranged, your own domain connected, and Steadfast and the Facebook pixel set up. New custom designs, custom code and adding products for you later are not included." },
@@ -98,7 +99,7 @@ const t = {
       { q: "Is the Free plan really free?", a: "Yes, with no time limit. Start selling with landing pages, orders and fake-order protection, and take a plan when you're ready." },
       { q: "Are the limits per store or per account?", a: "Per store. Each account opens one free store. Any other store you open chooses a paid plan: you can set it up right away, and buyers can order once it is paid." },
     ],
-    ctaTitle: "Start selling free today", ctaBody: "Opening an account takes a minute. No card needed.",
+    ctaTitle: "Start selling today", ctaBody: "Opening an account takes a minute. Pay by bKash, Nagad or bank.",
   },
 }[lang];
 
@@ -113,7 +114,7 @@ const savingText = (p: (typeof plans)[number], m: (typeof periods)[number]) => {
 const reference = plans.find((p) => p.popular) ?? plans[plans.length - 1];
 ---
 <Layout title={t.title} description={t.description} lang={lang} alternates={{ bn: "/pricing/", en: "/en/pricing/" }}>
-  <PageHero kicker={t.eyebrow} title={t.heroA} accent={t.heroB} lead={t.lead} class="pb-48 sm:pb-56" />
+  <PageHero title={t.heroA} accent={t.heroB} lead={t.lead} class="pb-48 sm:pb-56" />
 
   <!-- Plans: pulled up over the dark band; the popular plan is the dark card -->
   <section class="relative -mt-32 sm:-mt-40 pb-6 period-switch" data-cta="plans" aria-label={t.eyebrow}>
@@ -133,7 +134,7 @@ const reference = plans.find((p) => p.popular) ?? plans[plans.length - 1];
       {plans.map((p) => {
         const dark = !!p.popular;
         return (
-          <article class={`relative flex flex-col rounded-[20px] p-6 border ${dark ? "bg-frame-2 border-frame-3 text-frame-ink shadow-[0_40px_80px_-30px_oklch(60%_0.15_155/0.45)]" : "bg-paper border-rule shadow-[0_30px_60px_-35px_oklch(20%_0.02_155/0.3)]"}`} data-reveal>
+          <article class={`relative flex flex-col rounded-[28px] p-6 border ${dark ? "bg-leaf border-leaf text-frame-ink" : "bg-paper border-rule"}`} data-reveal>
             <div class="flex items-center justify-between gap-2">
               <h2 class="text-[18px] font-semibold">{L(p.name)}</h2>
               {p.popular && <span class="badge badge-ok">{t.popular}</span>}
@@ -160,12 +161,13 @@ const reference = plans.find((p) => p.popular) ?? plans[plans.length - 1];
             ))}
             <a href={SIGNUP_URL} class={`btn mt-6 w-full ${dark ? "btn-primary" : ""}`}>{p.price ? t.start : t.startFree}</a>
             <dl class={`mt-6 text-[13.5px] border-t ${dark ? "border-frame-3" : "border-rule"}`}>
-              {[[t.orders, limit(p.orders)], [t.products, limit(p.products)], [t.landingPages, limit(p.landingPages)], [t.team, limit(p.team)], [t.storage, storage(p.storageMb, lang)], [t.buyerSms, limit(p.buyerSms)]].map(([k, v]) => (
+              {[[t.orders, limit(p.orders)], [t.posSales, limit(posLimit(p))], [t.products, limit(p.products)], [t.landingPages, limit(p.landingPages)], [t.team, limit(p.team)], [t.storage, storage(p.storageMb, lang)], [t.buyerSms, limit(p.buyerSms)]].map(([k, v]) => (
                 <div class={`flex justify-between gap-3 py-2.5 border-b ${dark ? "border-frame-3" : "border-rule"}`}><dt class={dark ? "text-frame-muted" : "text-muted"}>{k}</dt><dd class="font-semibold">{v}</dd></div>
               ))}
             </dl>
             <p class="mt-6 text-[13px] font-semibold">{p.tools.length === tools.length ? t.allTools : t.toolsIn}</p>
-            <ul class="mt-3 space-y-2 text-[13.5px]">
+            {/* Phones stack the cards, so the list every paid plan shares shows once, on Starter. */}
+            <ul class={`mt-3 space-y-2 text-[13.5px] ${p.price && p.id !== "starter" ? "max-sm:hidden" : ""}`}>
               {tools.map((tool) => {
                 const has = p.tools.includes(tool.key);
                 return (
@@ -176,35 +178,23 @@ const reference = plans.find((p) => p.popular) ?? plans[plans.length - 1];
                 );
               })}
             </ul>
+            <a href={featuresPath(lang)} class={`mt-5 text-[14px] font-medium underline underline-offset-4 ${dark ? "text-frame-ink" : "text-primary"}`}>{t.seeAll(num(p.price ? featureCount.all : featureCount.free, lang))}</a>
           </article>
         );
       })}
     </div>
-    <p class="section mt-6 text-center text-[13px] text-muted">{t.startNote}</p>
+    <p class="section mt-8 text-center text-[15px] sm:text-[16px] leading-relaxed text-ink-2"><span class="block mx-auto max-w-3xl">{t.orderNote}</span></p>
+    <p class="section mt-4 text-center text-[13px] text-muted">{t.startNote}</p>
     <p class="section mt-2 text-center text-[13px] text-muted">{t.moreStores} <a href={`${APP_URL}/stores/new`} class="font-medium text-primary underline underline-offset-2">{t.moreStoresLink}</a></p>
-  </section>
-
-  <!-- In every plan -->
-  <section class="py-20 sm:py-28">
-    <div class="section grid gap-10 lg:grid-cols-12">
-      <div class="lg:col-span-4">
-        <p class="kicker">{t.free}</p>
-        <h2 class="mt-4 text-[26px] sm:text-[32px] leading-[1.2] font-semibold tracking-[-0.02em] text-ink" data-split>{t.includedTitle}</h2>
-      </div>
-      <ul class="lg:col-span-8 grid sm:grid-cols-2 gap-x-10 border-t border-rule">
-        {included.map((i) => <li class="flex items-start gap-3 py-4 border-b border-rule text-[15px] text-ink-2" data-reveal><Icon name="check" size={16} class="mt-[4px] shrink-0 text-primary" />{L(i)}</li>)}
-      </ul>
-    </div>
   </section>
 
   <!-- Full comparison -->
   <section id="compare" class="py-20 sm:py-28 bg-paper-2 border-y border-rule">
     <div class="section">
-      <p class="kicker">{t.compareEyebrow}</p>
       <h2 class="display-sm mt-4 text-ink" data-split>{t.compareTitle}</h2>
       <p class="mt-5 max-w-2xl text-[16px] text-muted leading-relaxed" data-reveal>{t.compareLead}</p>
-      <div class="relative mt-12 overflow-x-auto rounded-[20px] border border-rule bg-paper" data-reveal>
-        <table class="w-full min-w-[500px] sm:min-w-[720px] text-[13px] sm:text-sm border-collapse">
+      <div class="plan-table relative mt-12 sm:overflow-x-auto rounded-[28px] border border-rule bg-paper" data-reveal>
+        <table class="w-full sm:min-w-[720px] text-[13px] sm:text-sm border-collapse">
           <thead>
             <tr>
               <th scope="col" class="sticky left-0 bg-paper text-left font-medium text-muted px-4 sm:px-6 py-5 w-[34%]">{t.feature}</th>
@@ -218,7 +208,7 @@ const reference = plans.find((p) => p.popular) ?? plans[plans.length - 1];
           </thead>
           <tbody>
             <tr><th colspan={plans.length + 1} scope="colgroup" class="text-left pt-6 pb-2 border-t border-rule"><span class="sticky left-0 inline-block px-4 sm:px-6 kicker">{t.limits}</span></th></tr>
-            {[[t.orders, (p: typeof plans[number]) => limit(p.orders)], [t.products, (p: typeof plans[number]) => limit(p.products)], [t.landingPages, (p: typeof plans[number]) => limit(p.landingPages)], [t.team, (p: typeof plans[number]) => limit(p.team)], [t.storage, (p: typeof plans[number]) => storage(p.storageMb, lang)], [t.buyerSms, (p: typeof plans[number]) => limit(p.buyerSms)]].map(([label, value]) => (
+            {[[t.orders, (p: typeof plans[number]) => limit(p.orders)], [t.posSales, (p: typeof plans[number]) => limit(posLimit(p))], [t.products, (p: typeof plans[number]) => limit(p.products)], [t.landingPages, (p: typeof plans[number]) => limit(p.landingPages)], [t.team, (p: typeof plans[number]) => limit(p.team)], [t.storage, (p: typeof plans[number]) => storage(p.storageMb, lang)], [t.buyerSms, (p: typeof plans[number]) => limit(p.buyerSms)]].map(([label, value]) => (
               <tr class="border-t border-rule">
                 <th scope="row" class="sticky left-0 bg-paper text-left font-medium px-4 sm:px-6 py-3.5">{label as string}</th>
                 {plans.map((p) => <td class={`px-2 sm:px-4 py-3.5 text-center font-semibold tabular-nums ${p.popular ? "bg-paper-2" : ""}`}>{(value as (p: typeof plans[number]) => string)(p)}</td>)}
@@ -251,7 +241,6 @@ const reference = plans.find((p) => p.popular) ?? plans[plans.length - 1];
   <!-- How paying works -->
   <section class="py-20 sm:py-28">
     <div class="section">
-      <p class="kicker">{t.payEyebrow}</p>
       <h2 class="display-sm mt-4 text-ink" data-split>{t.payTitle}</h2>
       <p class="mt-5 max-w-2xl text-[16px] text-muted leading-relaxed" data-reveal>{t.payLead}</p>
       <ol class="mt-14 grid md:grid-cols-3 border-t border-rule">
@@ -272,6 +261,22 @@ const reference = plans.find((p) => p.popular) ?? plans[plans.length - 1];
   </section>
 
   <div class="border-t border-rule"></div>
-  <Faq kicker={t.faqEyebrow} title={t.faqTitle} faqs={t.faqs} />
+  <Faq title={t.faqTitle} faqs={t.faqs} />
   <Cta lang={lang} title={t.ctaTitle} lead={t.ctaBody} />
 </Layout>
+
+<style>
+  /* Phones: no sideways scrolling. The plan names stay at the top, and each row is its label over four values. */
+  @media (max-width: 639px) {
+    .plan-table table, .plan-table thead, .plan-table tbody { display: block; }
+    .plan-table tr { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .plan-table thead { position: sticky; top: 64px; z-index: 2; border-radius: 28px 28px 0 0; background: var(--color-paper); border-bottom: 1px solid var(--color-rule-strong); }
+    .plan-table thead th:first-child { display: none; }
+    .plan-table thead th { padding: 14px 2px; background: none; }
+    .plan-table thead th span + span { font-size: 12px; line-height: 1.3; }
+    .plan-table tbody th { position: static; grid-column: 1 / -1; width: auto; padding: 14px 16px 0; font-size: 15px; text-align: left; background: none; }
+    .plan-table tbody th[colspan] { padding: 24px 0 8px; border-top: 0; }
+    .plan-table tbody td { padding: 8px 2px 14px; font-size: 14px; background: none; }
+  }
+</style>
+

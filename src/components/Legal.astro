@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHero from "./PageHero.astro";
+import Cta from "./Cta.astro";
 import { legal, legalNames, legalPath, LEGAL_UPDATED, type LegalKey } from "../legal";
 import { BRAND, EMAIL, PHONE, PHONE_TEL, WHATSAPP_URL, type Lang } from "../site";
 
@@ -37,4 +38,5 @@ const keys = Object.keys(legal) as LegalKey[];
       </ul>
     </div>
   </article>
+  <Cta lang={lang} title={lang === "en" ? "Take your first order tonight." : "আজ রাতেই প্রথম অর্ডার নিন।"} lead={lang === "en" ? "Sign up, add one product, share the link." : "অ্যাকাউন্ট খুলুন, একটি পণ্য দিন, পেজের লিংক শেয়ার করুন।"} />
 </Layout>

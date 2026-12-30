@@ -1,0 +1,62 @@
+---
+// After the order: catch fakes, win back unfinished ones, take the advance, book the courier. Deep green.
+import { Image } from "astro:assets";
+import { featurePagePath } from "../../feature-pages";
+import Screen from "./Screen.astro";
+import { type Lang } from "../../site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const x = (bn: string, en: string) => (lang === "en" ? en : bn);
+const labels = import.meta.glob<{ default: ImageMetadata }>("../../assets/screens/*/label.png", { eager: true });
+const label = labels[`../../assets/screens/${lang}/label.png`].default;
+---
+<section id="how" class="stage bg-leaf text-white pt-24 sm:pt-32 pb-28 sm:pb-36">
+  <div class="section">
+    <h2 class="display-sm max-w-[17ch]" data-split>{x("অর্ডার এলো। এবার টাকাটা ঘরে তুলুন।", "The order is in. Now bring the money home.")}</h2>
+    <p class="mt-6 max-w-[38rem] text-[19px] sm:text-[21px] text-[#b9d3c4]" data-reveal>{x("ক্যাশ অন ডেলিভারিতে ক্ষতি হয় ফেরত আসা পার্সেলে। উদ্যোক্তা কমার্স সেই ক্ষতি কমায় পার্সেল পাঠানোর আগেই।", "With cash on delivery, returned parcels are what cost you. Uddokta Commerce cuts them before the parcel leaves.")}</p>
+
+    <div class="mt-14 sm:mt-20 grid gap-5 lg:grid-cols-12">
+      <article class="scene lg:col-span-7 bg-[#0c5236] grid sm:grid-cols-2 sm:items-end" data-reveal>
+        <div class="p-7 sm:p-10 sm:pr-4 sm:self-start">
+          <h3>{x("কে পার্সেল নেবে, আগেই জানুন", "Know who will take the parcel")}</h3>
+          <p class="say text-[#c6dfd1]">{x("মোবাইল নম্বর দিয়ে সব কুরিয়ারে ক্রেতার আগের রেকর্ড দেখুন। বারবার ফেরত দেওয়া নম্বর এক চাপে ব্লক, একই অর্ডার দুবার এলে সাবধান করে।", "See the buyer's past record at every courier from their number. Block repeat refusers in one tap, and get warned about double orders.")}</p>
+        </div>
+        <div class="mx-auto w-[290px] max-w-[84%] sm:mt-10 rounded-t-[34px] bg-black p-2 pb-0 shadow-[0_24px_60px_-20px_#06110c99]">
+          <Screen name="record" lang={lang} alt={x("অর্ডারের পাতায় ক্রেতার কুরিয়ার রেকর্ড, ১৯টির ১৮টি নিয়েছেন", "An order with the buyer's courier record: 18 of 19 parcels taken")} class="aspect-[390/720] rounded-t-[27px]" />
+        </div>
+      </article>
+
+      <article class="scene lg:col-span-5 bg-[#f3e7d3] text-[#2c1c05] flex flex-col" data-reveal>
+        <div class="p-7 sm:p-10">
+          <h3>{x("মাঝপথে চলে যাওয়া ক্রেতাকে ফেরান", "Win back the ones who left halfway")}</h3>
+          <p class="say text-[#5d4824]">{x("নম্বর লিখে অর্ডার শেষ করেননি? নামটা কলের তালিকায় চলে আসে, পছন্দের পণ্যসহ।", "Typed a number but never finished? They land on your call list, with what they picked.")}</p>
+        </div>
+        <div class="mt-auto mx-auto w-[290px] max-w-[84%] rounded-t-[34px] bg-black p-2 pb-0 shadow-[0_24px_60px_-20px_#06110c99]">
+          <Screen name="lost" lang={lang} alt={x("অসম্পূর্ণ অর্ডারের তালিকা থেকে নতুন অর্ডার তৈরি", "The incomplete orders list, and an order made from it")} class="h-[390px] rounded-t-[27px]" />
+        </div>
+      </article>
+
+      <article class="scene lg:col-span-5 bg-[#062418] min-h-[560px] flex flex-col" data-reveal>
+        <div class="p-7 sm:p-10">
+          <h3>{x("অর্ডারের সময়েই অগ্রিম", "The advance, as they order")}</h3>
+          <p class="say text-[#b9d3c4]">{x("শুধু ডেলিভারি চার্জ, কিছু শতাংশ বা পুরো টাকা, আপনি ঠিক করুন। টাকা সরাসরি আপনার বিকাশ বা নগদে যায়, কুরিয়ার তোলে শুধু বাকিটা।", "Just the delivery charge, a percentage or the full price: you decide. It goes straight to your bKash or Nagad, and the courier collects the rest.")}</p>
+        </div>
+        <div class="mt-auto mx-auto w-[290px] max-w-[84%] rounded-t-[34px] bg-black p-2 pb-0 shadow-[0_24px_60px_-20px_#06110c99]">
+          <Screen name="pay" lang={lang} alt={x("ক্রেতার অগ্রিম দেওয়ার পাতা: নম্বর কপি, ট্রানজেকশন আইডি, তারপর ধন্যবাদ", "The buyer's advance payment page: copy the number, type the transaction ID, then the thank-you page")} class="h-[470px] rounded-t-[27px]" />
+        </div>
+      </article>
+
+      <article class="scene lg:col-span-7 bg-white text-ink flex flex-col" data-reveal>
+        <div class="p-7 sm:p-10 relative z-10">
+          <h3>{x("এক ক্লিকে কুরিয়ার, এক চাপে লেবেল", "One click to the courier, one tap for the label")}</h3>
+          <p class="say text-muted max-w-[34rem]">{x("নাম-ঠিকানা কপি-পেস্ট নয়। Steadfast বা Pathao-তে পার্সেল বুক হয়, বারকোডসহ লেবেল ছাপা হয়।", "No copying names and addresses. The parcel is booked with Steadfast or Pathao, and the barcode label prints.")}</p>
+          <a href={featurePagePath("courier", lang)} class="mt-4 inline-block text-[17px] text-primary underline underline-offset-4">{x("কুরিয়ার বুকিং কীভাবে চলে", "How courier booking works")}</a>
+        </div>
+        <div class="relative mt-auto ml-5 sm:ml-10">
+          <Screen name="ship" phone="ship-m" lang={lang} alt={x("এক ক্লিকে অর্ডারটি স্টেডফাস্টে বুক হচ্ছে", "The order is booked with Steadfast in one click")} class="w-[76%] min-[720px]:w-full aspect-[390/660] min-[720px]:aspect-[1180/700] rounded-tl-[14px] max-[719px]:rounded-tr-[14px] bg-frame" />
+          <Image src={label} alt={x("ছাপানো পার্সেল লেবেল, বারকোডসহ", "The printed parcel label with its barcode")} widths={[320, 640]} sizes="210px" class="absolute right-4 sm:right-8 bottom-6 w-[150px] sm:w-[190px] h-auto rotate-[3deg] shadow-[0_24px_40px_-14px_#06110c8c]" />
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

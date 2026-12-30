@@ -1,0 +1,104 @@
+---
+// The features page: every feature by name, after a closer look at the ones that bring buyers back.
+// src/pages/features.astro renders it in Bangla, src/pages/en/features.astro in English.
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import PageHero from "./PageHero.astro";
+import Screen from "./home/Screen.astro";
+import Faq from "./Faq.astro";
+import Cta from "./Cta.astro";
+import honey from "../assets/photos/honey-jar.webp";
+import khichuri from "../assets/photos/khichuri.webp";
+import caller from "../assets/blog/repeat-customers.jpg";
+import { BRAND, type Lang } from "../site";
+import { featureGroups } from "../features";
+import { featurePages, featurePagePath, type FeatureSlug } from "../feature-pages";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const x = (bn: string, en: string) => (lang === "en" ? en : bn);
+const shots = import.meta.glob<{ default: ImageMetadata }>("../assets/screens/*/review.png", { eager: true });
+const review = shots[`../assets/screens/${lang}/review.png`].default;
+const faqs = {
+  bn: [
+      { q: "দোকানে বসেও কি এটা দিয়ে বিক্রি করা যাবে?", a: "হ্যাঁ। সব প্ল্যানেই পস কাউন্টার আছে, ফ্রি প্ল্যানেও। বারকোড স্ক্যান বা নাম লিখে পণ্য যোগ করুন, টাকা নিন, রসিদ প্রিন্ট করুন। কাউন্টারের বিক্রি মাসিক অর্ডারে গোনা হয় না, তার আলাদা বড় সীমা আছে।" },
+      { q: "কোন কুরিয়ারের সাথে কাজ করে?", a: "Steadfast আর Pathao। আপনার অ্যাকাউন্ট যুক্ত করলে অর্ডার পেজ থেকেই বুক করতে পারবেন। নিজের লোক দিয়ে ডেলিভারি দিলে সেটাও চালু করা যায়।" },
+      { q: "নিজের ডোমেইন ব্যবহার করা যাবে?", a: "হ্যাঁ। শুরুতে আপনার দোকান yourshop.uddokta.live ঠিকানায় থাকে। যেকোনো পেইড প্ল্যানে সেটিংসের ডোমেইন থেকে নিজের ডোমেইন যুক্ত করতে পারবেন।" },
+      { q: "Shopify বা WooCommerce থেকে আসা যাবে?", a: "হ্যাঁ। সেখান থেকে পণ্যের CSV ফাইল নামিয়ে পণ্য › ইমপোর্টে দিন। ছবি, দাম, ভ্যারিয়েন্ট আর বিবরণসহ পণ্য খসড়া হিসেবে চলে আসে, দেখে চালু করবেন।" },
+  ],
+  en: [
+      { q: "Can I use it in my physical shop too?", a: "Yes. Every plan has a POS counter, the Free plan included. Add products by barcode or name, take the payment and print a receipt. Counter sales don't use up your monthly orders; they have their own, bigger limit." },
+      { q: "Which couriers does it work with?", a: "Steadfast and Pathao. Connect your account and book straight from the orders page. You can also turn on self delivery for your own riders." },
+      { q: "Can I use my own domain?", a: "Yes. Your shop starts at yourshop.uddokta.live. On any paid plan, connect your own domain from Settings → Domains." },
+      { q: "Can I move from Shopify or WooCommerce?", a: "Yes. Download your product CSV there and give it to Products → Import. Products arrive with pictures, prices, variants and descriptions, as drafts for you to check and turn on." },
+  ],
+}[lang];
+---
+<Layout title={x(`ফিচার | ${BRAND.bn}`, `Features | ${BRAND.en}`)} description={x("পেজ বিল্ডার, অনলাইন স্টোর, অগ্রিম পেমেন্ট, কুরিয়ার বুকিং, পস কাউন্টার, লাভের হিসাব: উদ্যোক্তা কমার্সের সব ফিচার এক পাতায়।", "Page builder, online store, advance payments, courier booking, shop counter and real profit: every Uddokta Commerce feature on one page.")} lang={lang} alternates={{ bn: "/features/", en: "/en/features/" }}>
+  <PageHero title={x("দোকান চালাতে যা লাগে,", "Everything a shop needs,")} accent={x("সব এক জায়গায়।", "in one place.")} />
+  <section class="py-20 sm:py-28 bg-frame text-frame-ink !pt-0">
+    <div class="section">
+      <p class="mb-10 text-[17px] sm:text-[19px] text-frame-muted" data-reveal>{x("মাসে ৳৪৯৯ থেকে সব ফিচার।", "Every feature from ৳499 a month.")} <a href={lang === "en" ? "/en/pricing/" : "/pricing/"} class="text-frame-ink underline underline-offset-4">{x("প্ল্যান দেখুন", "See the plans")}</a><br />{x("কাছ থেকে দেখুন:", "A closer look:")} {(Object.keys(featurePages) as FeatureSlug[]).map((s, i) => <Fragment>{i > 0 && ", "}<a href={featurePagePath(s, lang)} class="text-frame-ink underline underline-offset-4">{featurePages[s].name[lang]}</a></Fragment>)}</p>
+      <dl>
+        {featureGroups.map((g) => (
+          <div class="grid gap-3 lg:gap-8 lg:grid-cols-12 border-t border-frame-3 py-7" data-reveal>
+            <dt class="lg:col-span-3 text-[21px] sm:text-[24px]">{g[lang]}</dt>
+            <dd class="lg:col-span-9 grid gap-5 lg:grid-cols-2 lg:gap-8">
+              {[{ name: x("সব প্ল্যানে", "In every plan"), items: g.items.filter((i) => !i.paid) }, { name: x("স্টার্টার থেকে সব পেইড প্ল্যানে", "In every paid plan, from Starter"), items: g.items.filter((i) => i.paid) }].map((part) => (
+                <div>
+                  <p class="text-[14px] font-medium text-frame-active">{part.name}</p>
+                  <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-1.5 text-[16px] sm:text-[17px] text-frame-muted">{part.items.map((i) => <li>{i[lang]}</li>)}</ul>
+                </div>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+  <section class="stage bg-paper pt-24 sm:pt-32 pb-24 sm:pb-32">
+    <div class="section">
+    <h2 class="display-sm max-w-[15ch] text-ink" data-split>{x("একবার কিনলে আবার কেনান।", "Turn one order into the next.")}</h2>
+    <div class="mt-14 sm:mt-20 grid gap-5 lg:grid-cols-12">
+      <article class="scene lg:col-span-7 bg-mist min-h-[610px] sm:min-h-[640px]" data-reveal>
+        <div class="p-7 sm:p-10 max-w-[36rem]">
+          <h3 class="text-ink">{x("বেশি কিনলে কম দাম, অর্ডার ফর্মেই", "Buy more, pay less, right on the form")}</h3>
+          <p class="say text-muted">{x("প্যাকেজ, কুপন, একটা কিনলে একটা ফ্রি, ফ্রি ডেলিভারি আর কয়েকটি পণ্যের বান্ডেল। হিসাব সিস্টেমই করে, ভুল হয় না।", "Packages, coupons, buy one get one, free delivery and bundles of several products. The system does the sums.")}</p>
+        </div>
+        <div class="absolute left-5 sm:left-10 bottom-0 z-10 w-[230px] sm:w-[280px] rounded-t-[34px] bg-black p-2 pb-0 shadow-[0_24px_60px_-20px_#06110c99]">
+          <Screen name="offer" lang={lang} alt={x("অর্ডার ফর্মে এক, দুই বা তিন জারের প্যাকেজ", "One, two or three jar packages on the order form")} class="h-[330px] sm:h-[400px] rounded-t-[27px]" />
+        </div>
+        <Image src={honey} alt="" widths={[500, 1000]} sizes="560px" class="absolute right-0 bottom-0 w-[62%] h-[56%] sm:h-[62%] object-cover rounded-tl-[28px]" />
+      </article>
+
+      <article class="scene lg:col-span-5 text-white min-h-[520px] sm:min-h-[560px] flex flex-col justify-between" data-reveal>
+        <Image src={khichuri} alt="" widths={[600, 1200]} sizes="(min-width: 1024px) 540px, 100vw" class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0" style="background: linear-gradient(180deg, #06110ce6 0, #06110c99 42%, transparent 75%)" aria-hidden="true"></div>
+        <div class="relative p-7 sm:p-10">
+          <h3>{x("যিনি হাতে পেয়েছেন, রিভিউ শুধু তাঁর", "Reviews only from real buyers")}</h3>
+          <p class="say text-white/85">{x("ডেলিভারির পর লিংক পাঠান, ক্রেতা ছবিসহ রিভিউ দেন। পণ্যের পাতায় স্টার দেখায়, গুগলের জন্যও তৈরি।", "Send a link after delivery and buyers review with photos. Stars show on the product page, ready for Google.")}</p>
+        </div>
+        <div class="relative m-5 sm:m-7">
+          <div class="rounded-[16px] bg-white p-3 pb-0 overflow-hidden"><Image src={review} alt={x("পণ্যের পাতায় যাচাইকৃত ক্রেতার রিভিউ", "Verified buyers' reviews on a product page")} widths={[500, 780]} sizes="(min-width: 1024px) 480px, 90vw" class="block w-full h-auto" /></div>
+          <p class="mt-2.5 text-[14px] text-white/85">{x("নমুনা রিভিউ", "Sample reviews")}</p>
+        </div>
+      </article>
+
+      <article class="scene lg:col-span-12 bg-[#f1e3d0] text-ink grid lg:grid-cols-12" data-reveal>
+        <div class="lg:col-span-5 p-7 sm:p-10 lg:py-16">
+          <h3>{x("আজ কাকে ফোন করবেন, তালিকা তৈরি", "Today's call list, already made")}</h3>
+          <p class="say text-[#5d4a35]">{x("যাঁদের পণ্য শেষ হওয়ার কথা কিন্তু আবার অর্ডার করেননি, তাঁদের নাম নিজে থেকেই আসে। কে নতুন, কে সেরা ক্রেতা, কে চুপচাপ হয়ে গেছেন, তাও আলাদা।", "Buyers who should be running out but haven't reordered appear by themselves. New, best and gone-quiet customers are sorted for you.")}</p>
+          <p class="mt-3 text-[16px] text-[#5d4a35]">{x("স্টার্টার প্ল্যান থেকে", "From the Starter plan")}</p>
+        </div>
+        <div class="lg:col-span-7 relative min-h-[460px] sm:min-h-[500px] flex justify-end items-end px-5 sm:px-12 pt-10">
+          <Image src={caller} alt="" widths={[700, 1280]} sizes="(min-width: 1024px) 740px, 100vw" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="relative w-[230px] sm:w-[270px] rounded-t-[34px] bg-black p-2 pb-0 shadow-[0_24px_60px_-20px_#06110c99]">
+            <Screen name="repeat" lang={lang} alt={x("রিপিট সেলের কল লিস্ট, আর কলের ফলাফল লেখা", "The repeat sales call list, and logging a call")} class="h-[400px] sm:h-[440px] rounded-t-[27px]" />
+          </div>
+        </div>
+      </article>
+    </div>
+    </div>
+  </section>
+  <Faq id="faq" title={x("ফিচার নিয়ে প্রশ্ন", "Questions about features")} faqs={faqs} />
+  <Cta lang={lang} title={x("আজ রাতেই প্রথম অর্ডার নিন।", "Take your first order tonight.")} lead={x("অ্যাকাউন্ট খুলুন, একটি পণ্য দিন, পেজের লিংক শেয়ার করুন।", "Sign up, add one product, share the link.")} />
+</Layout>

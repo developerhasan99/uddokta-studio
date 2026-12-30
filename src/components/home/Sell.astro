@@ -1,0 +1,57 @@
+---
+// Four ways to sell: the page builder, landing pages (live demos), the full online store and the shop counter.
+import { Image } from "astro:assets";
+import Deck from "./Deck.astro";
+import Screen from "./Screen.astro";
+import { demos } from "../../demos";
+import { type Lang } from "../../site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const x = (bn: string, en: string) => (lang === "en" ? en : bn);
+const shots = import.meta.glob<{ default: ImageMetadata }>("../../assets/demos/*.png", { eager: true });
+const shot = (id: string) => shots[`../../assets/demos/${id}.png`].default;
+const store = demos.find((d) => d.kind === "store")!;
+---
+<section id="sell" class="stage bg-mist pt-24 sm:pt-32 pb-28 sm:pb-36">
+  <div class="section">
+    <h2 class="display-sm max-w-[16ch] text-ink" data-split>{x("যেখানে ক্রেতা, সেখানেই আপনার দোকান।", "Sell wherever your buyers are.")}</h2>
+
+    <div class="mt-14 sm:mt-20 grid gap-5 lg:grid-cols-12">
+      <!-- Page builder -->
+      <article class="scene lg:col-span-12 bg-[#101512] text-white grid lg:grid-cols-12 lg:items-end" data-reveal>
+        <div class="lg:col-span-4 p-7 sm:p-10 flex flex-col lg:self-stretch">
+          <h3>{x("কোড ছাড়াই যেমন খুশি পেজ বানান", "Design any page, without code")}</h3>
+          <p class="say text-frame-muted">{x("টেনে এনে সাজান, লেখার ওপর ক্লিক করেই লিখুন। পণ্যের নাম, দাম আর ছবি নিজে থেকেই বসে। কম্পিউটার আর ফোনের চেহারা আলাদা করে ঠিক করা যায়।", "Drag things into place and type straight on the page. Product names, prices and pictures fill themselves in, and phones get their own layout.")}</p>
+          <p class="mt-6 lg:mt-auto text-[16px] text-frame-muted">{x("রেডিমেড ডিজাইন থেকে শুরু করতে পারেন, নিজের CSS আর HTML-ও চলে।", "Start from a ready-made design, or bring your own CSS and HTML.")}</p>
+        </div>
+        <Screen name="builder" lang={lang} alt={x("পেজ বিল্ডার: মধুর ল্যান্ডিং পেজের শিরোনাম বদলে ফোনের চেহারা দেখা হচ্ছে", "The page builder: a honey landing page's heading is rewritten, then checked on a phone")} class="lg:col-span-8 ml-5 sm:ml-10 lg:ml-0 lg:mt-12 h-[330px] min-[720px]:h-auto min-[720px]:aspect-[1360/800] rounded-tl-[18px] border-l border-t border-[#2b332f]" fit="max-[719px]:!object-[81%_0]" />
+      </article>
+
+      <!-- Landing pages: five real ones -->
+      <Deck lang={lang} />
+
+      <!-- Online store -->
+      <article class="scene lg:col-span-5 bg-leaf text-white flex flex-col" data-reveal>
+        <div class="p-7 sm:p-10">
+          <h3>{x("নিজের নামে পুরো অনলাইন স্টোর", "A whole online store under your own name")}</h3>
+          <p class="say text-[#b9d3c4] max-w-[34rem]">{x("কালেকশন, ফিল্টার, বাংলা সার্চ, সাইড কার্ট, চেকআউট, ব্লগ আর ক্রেতার অ্যাকাউন্ট। হেডার থেকে ফুটার, প্রতিটি অংশ আপনার হাতে।", "Collections, filters, Bangla search, a side cart, checkout, a blog and buyer accounts. Every part, header to footer, is yours to design.")}</p>
+          <p class="mt-4 text-[16px]"><a href={store.url} target="_blank" rel="noopener" data-cta="store-demo" class="text-white underline underline-offset-4 decoration-mustard">{x("ডেমো দোকান ঘুরে দেখুন", "Walk through the demo store")}</a> <span class="text-[#b9d3c4]">· {x("স্টার্টার প্ল্যান থেকে, নিজের ডোমেইনসহ", "from Starter, with your own domain")}</span></p>
+        </div>
+        <a href={store.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="group relative mt-auto ml-7 sm:ml-10 block rounded-tl-[14px] overflow-hidden bg-white h-[320px] sm:h-[420px]">
+          <span class="flex items-center h-9 px-4 gap-1.5 bg-[#e9ecea]"><i class="w-2.5 h-2.5 rounded-full bg-[#c4cac6]"></i><i class="w-2.5 h-2.5 rounded-full bg-[#c4cac6]"></i><i class="w-2.5 h-2.5 rounded-full bg-[#c4cac6]"></i><span class="ml-4 text-[13px] text-[#4a534e]">yourshop.com</span></span>
+          <Image src={shot("store-desktop")} alt="" widths={[900, 1600]} sizes="(min-width: 1024px) 700px, 92vw" class="w-[700px] max-w-none h-auto transition-transform duration-[7s] ease-in-out group-hover:-translate-y-[38%]" />
+        </a>
+      </article>
+
+      <!-- POS counter -->
+      <article class="scene lg:col-span-7 bg-white flex flex-col" data-reveal>
+        <div class="p-7 sm:p-10">
+          <h3 class="text-ink">{x("দোকানের কাউন্টারেও একই হিসাব", "Your shop counter, on the same books")}</h3>
+          <p class="say text-muted">{x("বারকোড স্ক্যান, ক্যাশ বা বিকাশ, সাথে সাথে রসিদ। অনলাইন আর দোকানের স্টক এক। ইন্টারনেট গেলেও বিক্রি থামে না।", "Scan, take cash or bKash, print the receipt. One stock for shop and online, and sales go on when the internet drops.")}</p>
+          <p class="mt-4 text-[16px] text-muted">{x("সব প্ল্যানেই আছে", "In every plan")}</p>
+        </div>
+        <Screen name="pos" lang={lang} alt={x("পস কাউন্টার: তিনটি পণ্য যোগ করে ক্যাশ নিয়ে বিক্রি শেষ", "The shop counter: three products added, cash taken, sale saved")} class="mt-auto ml-7 sm:ml-10 h-[330px] min-[720px]:h-auto min-[720px]:aspect-[1360/780] rounded-tl-[14px] bg-frame" fit="max-[719px]:!object-[42%_0]" />
+      </article>
+    </div>
+  </div>
+</section>

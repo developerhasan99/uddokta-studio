@@ -5,7 +5,7 @@ Let an AI app such as Claude or ChatGPT work in your store for you: ask "which o
 2. Press **Connect**. Uddokta opens: sign in, tick the stores the app may work on, and choose **Read only** or **Read and change**.
 3. Back in the chat, ask. If it works on several stores, say which one ("switch to my second store").
 
-What the AI can do: find orders, products, customers and collections, read a sales summary, change an order's status, note or tags, place an order, create products (always as drafts for you to check), change products and stock, and add a picture from a link. It never sees buying prices unless you could, and it cannot delete anything.
+What the AI can do: find orders, products, customers and collections, read a sales summary, change an order's status, note or tags, place an order, create products (always as drafts for you to check), change products and stock, and add a picture from a link. It never sees buying prices unless you could. Before it deletes something it must have your yes.
 
 ## See and stop what it did
 - Settings › API keys lists **Connected AI apps**. **Disconnect** stops one at once.
@@ -18,4 +18,4 @@ What the AI can do: find orders, products, customers and collections, read a sal
 
 > A key or connection works as the owner or admin who made it. If they leave the team, it stops.
 
-The API and AI connection are on the Growth and Pro plans.
+The API and AI connection are on every paid plan, from Starter.

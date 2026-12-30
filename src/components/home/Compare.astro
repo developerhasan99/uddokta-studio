@@ -1,0 +1,114 @@
+---
+// Uddokta beside Shopify and WooCommerce, by name. Every line about them was read on their own pages in December 2026
+// (shopify.com/bd/pricing, help.shopify.com third-party fees and payments countries, woocommerce.com/pricing and /pos):
+// check them again before changing a line. Phones show one rival at a time, picked with radios (CSS only).
+import Icon from "../Icon.astro";
+import { BRAND, type Lang } from "../../site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const x = (bn: string, en: string) => (lang === "en" ? en : bn);
+// A mark (yes: comes with it, add: needs something extra, no: not there), the answer, and a note only where the answer needs one.
+type Cell = [mark: "yes" | "add" | "no" | "", answer: string, note?: string];
+const icons = { yes: "check", add: "plus", no: "close" };
+const app: Cell = ["add", x("আলাদা অ্যাপ লাগে", "Needs a separate app")];
+const plugin: Cell = ["add", x("আলাদা প্লাগইন লাগে", "Needs a plugin")];
+const rows: [string, Cell, Cell, Cell][] = [
+  [x("বিকাশ, নগদ, রকেটে অগ্রিম", "Advance by bKash, Nagad, Rocket"), ["yes", x("চেকআউটেই আছে", "Built into checkout")], app, plugin],
+  [x("Steadfast আর Pathao বুকিং", "Steadfast and Pathao booking"), ["yes", x("এক ক্লিকে", "One click"), x("স্টার্টার প্ল্যান থেকে", "From the Starter plan")], app, plugin],
+  [x("ক্রেতার কুরিয়ার রেকর্ড", "Buyer's courier record"), ["yes", x("অর্ডারের পাশেই", "Right beside the order")], app, plugin],
+  [x("দোকানের কাউন্টার", "Shop counter"),
+    ["yes", x("সব প্ল্যানে, ইন্টারনেট ছাড়াও", "In every plan, offline too")],
+    ["add", x("পুরো সুবিধা আরও ৮৯ ডলার", "$89 more for POS Pro"), x("প্রতি দোকানে, প্রতি মাসে", "Per shop, per month")],
+    ["no", x("ইন্টারনেট ছাড়া চলে না", "Doesn't work offline"), x("বাছাই করা কিছু দেশে", "In selected countries")]],
+  [x("সার্ভার, আপডেট, ব্যাকআপ", "Server, updates, backups"), ["yes", x("আমরা দেখি", "We look after it")], ["yes", x("Shopify দেখে", "Shopify looks after it")], ["no", x("আপনার দায়িত্ব", "Your job")]],
+  [x("প্রতি বিক্রিতে ফি", "Fee on each sale"),
+    ["yes", x("এক টাকাও না", "Not one taka")],
+    ["add", x("২% পর্যন্ত", "Up to 2%"), x("অন্য গেটওয়েতে টাকা নিলে, ক্যাশ অন ডেলিভারিতে নয়", "Through another gateway, not on cash on delivery")],
+    ["yes", x("নেই", "None"), x("গেটওয়ের চার্জ আলাদা", "Gateway charges are separate")]],
+  [x("মাসের খরচ", "Monthly cost"),
+    ["yes", x("৳০ থেকে", "From ৳0"), x("অনলাইন স্টোরসহ ৳৪৯৯", "৳499 with the online store")],
+    ["", x("২৫ ডলার থেকে", "From $25"), x("বেসিক প্ল্যান, মাসে মাসে দিলে", "Basic plan, paid monthly")],
+    ["", x("প্লাগইন ফ্রি, হোস্টিং আলাদা", "Free plugin, paid hosting"), x("ওদের হিসাবে বেশিরভাগ দোকানে মাসে ২৫–৩৫০ ডলার", "$25–350 a month for most stores, by their figures")]],
+];
+const rivals = [["shopify", "Shopify"], ["woo", "WooCommerce"]];
+---
+<section id="bangladesh" class="stage bg-paper pt-24 sm:pt-32 pb-24 sm:pb-32">
+  <div class="section">
+    <h2 class="display-sm max-w-[30ch] text-ink" data-split>{x("Shopify বা WooCommerce-এ যা জোড়া দিতে হয়, এখানে শুরু থেকেই আছে।", "What you add on to Shopify or WooCommerce is already here.")}</h2>
+    <div class="vs" data-reveal>
+      <fieldset class="vs__pick">
+        <legend class="sr-only">{x("কার সাথে তুলনা", "Compare with")}</legend>
+        {rivals.map(([key, name], i) => <label><input type="radio" name="vs" value={key} checked={i === 0} /><span>{name}</span></label>)}
+      </fieldset>
+      <div class="vs__table" role="table" aria-label={x("তুলনা", "Comparison")}>
+        <div class="vs__row vs__head" role="row">
+          <span class="vs__topic" role="columnheader"><span class="sr-only">{x("বিষয়", "Topic")}</span></span>
+          <span class="vs__us" role="columnheader">{BRAND[lang]}</span>
+          {rivals.map(([key, name]) => <span class={`vs__them vs__${key}`} role="columnheader">{name}</span>)}
+        </div>
+        {rows.map(([topic, us, ...them]) => (
+          <div class="vs__row" role="row">
+            <span class="vs__topic" role="rowheader">{topic}</span>
+            {[us, ...them].map(([mark, answer, note], i) => (
+              <div class={i ? `vs__them vs__${rivals[i - 1][0]}` : "vs__us"} role="cell">
+                <span class={`vs__mark vs__mark--${mark || "none"}`} aria-hidden="true">{mark && <Icon name={icons[mark]} size={14} />}</span>
+                <span><b>{answer}</b>{note && <small>{note}</small>}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <p class="mt-8 max-w-3xl text-[18px] sm:text-[20px] text-ink">{x("আগে থেকেই Shopify বা WooCommerce-এ? একটি ফাইল দিলেই ছবি, দাম আর বিবরণসহ সব পণ্য চলে আসে।", "Already on Shopify or WooCommerce? One file brings every product, with pictures, prices and descriptions.")}</p>
+      <p class="mt-6 max-w-3xl text-[14px] leading-relaxed text-muted">
+        {x("ডিসেম্বর ২০২৬-এ ", "Checked in December 2026 on ")}<a href="https://www.shopify.com/bd/pricing" rel="nofollow noopener" class="underline underline-offset-2">Shopify</a>{x(" আর ", " and ")}<a href="https://woocommerce.com/pricing/" rel="nofollow noopener" class="underline underline-offset-2">WooCommerce</a>{x("-এর নিজের পেজ দেখে লেখা। দাম আর নিয়ম বদলাতে পারে। Shopify আর WooCommerce তাদের নিজ নিজ মালিকের ট্রেডমার্ক, আমাদের সাথে তাদের কোনো সম্পর্ক নেই।", "'s own pages. Prices and rules can change. Shopify and WooCommerce are trademarks of their owners, who have no connection with us.")}
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vs { margin-top: 40px; }
+  .vs__row { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  .vs__us, .vs__them { display: flex; gap: 10px; border-top: 1px solid var(--color-rule); }
+  .vs__us { background: var(--color-leaf); color: #fff; border-color: #ffffff1f; }
+  .vs__them { color: var(--color-ink-2); }
+  .vs b { display: block; font-size: 16.5px; font-weight: 500; line-height: 24px; }
+  .vs small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--color-muted); }
+  .vs__us small { color: #ffffffc7; }
+  .vs__mark { display: grid; place-items: center; flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--color-paper-3); color: var(--color-ink-2); }
+  .vs__mark--add { background: #f7e3b5; color: #6b4700; }
+  .vs__mark--no { background: #f6d9d4; color: #8f1d12; }
+  .vs__mark--none { display: none; }
+  .vs__us .vs__mark { background: var(--color-mustard); color: #231a00; }
+  .vs__head > * { border-top: 0; font-size: 18px; font-weight: 500; }
+
+  /* Phones: two columns, us and the rival picked above; the topic sits over our green column. */
+  @media (max-width: 899px) {
+    .vs__pick { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 16px; border-radius: 999px; background: var(--color-paper-3); }
+    .vs__pick label { position: relative; }
+    .vs__pick input { position: absolute; opacity: 0; }
+    .vs__pick label span { display: grid; place-items: center; height: 42px; border-radius: 999px; font-size: 16px; color: var(--color-muted); cursor: pointer; }
+    .vs__pick input:checked + span { background: var(--color-paper); color: var(--color-ink); font-weight: 500; box-shadow: 0 1px 3px #06110c26; }
+    .vs__pick input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+    .vs:has([value="shopify"]:checked) .vs__woo, .vs:has([value="woo"]:checked) .vs__shopify { display: none; }
+    .vs__head .vs__topic { display: none; }
+    .vs__head { position: sticky; top: 64px; z-index: 2; background: var(--color-paper); }
+    .vs__head .vs__us, .vs__head .vs__them { padding: 14px 12px; }
+    .vs__head .vs__us { border-radius: 18px 18px 0 0; }
+    .vs__row:not(.vs__head) .vs__topic { grid-column: 1 / -1; padding: 10px 12px; font-size: 14.5px; font-weight: 500; line-height: 1.4; color: var(--color-ink); background: var(--color-paper-3); }
+    .vs__us, .vs__them { border-top: 0; padding: 14px 12px 18px; gap: 8px; }
+    .vs__row:last-child .vs__us { border-radius: 0 0 18px 18px; }
+  }
+  @media (min-width: 900px) {
+    .vs { margin-top: 56px; }
+    .vs__pick { display: none; }
+    .vs__row { grid-template-columns: 25% 25% 1fr 1fr; column-gap: 0; }
+    .vs__topic { padding: 17px 20px 17px 0; font-size: 17px; font-weight: 500; line-height: 24px; color: var(--color-ink); border-top: 1px solid var(--color-rule); }
+    .vs__us { padding: 17px 20px 17px 24px; }
+    .vs__them { padding: 17px 0 17px 28px; }
+    .vs__us b { font-size: 18px; }
+    .vs__head > * { padding-block: 22px; font-size: 20px; border-top: 0; }
+    .vs__head .vs__us { border-radius: 24px 24px 0 0; font-weight: 600; }
+    .vs__row:last-child .vs__us { border-radius: 0 0 24px 24px; padding-bottom: 28px; }
+  }
+</style>

@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
+import { playScreens } from "./screens";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 const root = document.documentElement;
@@ -13,7 +14,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 if (reduced) root.classList.remove("motion");
-else start();
+else { start(); playScreens(); }
 
 function start() {
   (window as any).__motion = true;
@@ -25,14 +26,6 @@ function start() {
   const header = document.querySelector<HTMLElement>(".site-header");
   lenis.on("scroll", ({ scroll, direction }: Lenis) =>
     header?.classList.toggle("is-hidden", direction === 1 && scroll > 240 && !header.querySelector("details[open]")));
-
-  // Hero: a soft light follows the pointer.
-  document.querySelectorAll<HTMLElement>(".spot").forEach((el) =>
-    el.addEventListener("pointermove", (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      el.style.setProperty("--my", `${e.clientY - r.top}px`);
-    }));
 
   document.fonts.ready.then(() => {
     // Headings rise line by line from behind a mask.

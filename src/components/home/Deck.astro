@@ -1,0 +1,105 @@
+---
+// The five real landing pages as a 3D deck: the front phone scrolls its page down towards the packages, then the next
+// one turns to the front. CSS does the moving; the script only changes places. Choosing one stops the slideshow.
+import Icon from "../Icon.astro";
+import Phone from "../Phone.astro";
+import { demos } from "../../demos";
+import type { Lang } from "../../site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const x = (bn: string, en: string) => (lang === "en" ? en : bn);
+const shots = import.meta.glob<{ default: ImageMetadata }>("../../assets/demos/*.png", { eager: true });
+const pages = demos.filter((d) => d.kind === "landing");
+// The card takes the colour of the page in front.
+const tones: Record<string, string> = { "khejur-gur": "#5a210f", "mustard-oil-ghee": "#4a300b", "sheeter-achar": "#2b3a12", "khati-kaca-modhu": "#0c3324", "boi-bundle": "#1c2740" };
+const n = pages.length, half = Math.floor(n / 2);
+const place = (k: number) => ((k + n + half) % n) - half;
+---
+<article class="scene deck lg:col-span-12 text-white" data-deck data-reveal style={`background:${tones[pages[0].id]}`}>
+  <div class="deck__text">
+    <h3>{x("বিজ্ঞাপনের লিংকে এক পেজ, সেখানেই অর্ডার", "One page behind your ad, with the order form on it")}</h3>
+    <p class="say text-white/80">{x("ছবি, প্যাকেজ, কাউন্টডাউন, রিভিউ আর অর্ডার ফর্ম। ক্রেতা পেজ না ছেড়েই অর্ডার করেন।", "Pictures, packages, a countdown, reviews and the form. Buyers never leave the page.")}</p>
+  </div>
+  <div class="deck__stage" aria-hidden="true">
+    {pages.map((d, i) => <div class="deck__phone" data-pos={place(i)}><Phone src={shots[`../../assets/demos/${d.id}.png`].default} alt="" class="!w-full" /></div>)}
+  </div>
+  <ul class="deck__list">
+    {pages.map((d, i) => (
+      <li data-tone={tones[d.id]} class={i ? "" : "on"}>
+        <button type="button" aria-expanded={i ? "false" : "true"}>{d.name[lang]}</button>
+        <div class="deck__more"><div>
+          <p>{d.pitch[lang]}</p>
+          <a href={d.url} target="_blank" rel="noopener" data-cta={`landing-${d.id}`}>{x("আসল পেজটি খুলুন", "Open the real page")} <Icon name="arrow" size={15} /></a>
+        </div></div>
+        <i class="deck__time" aria-hidden="true"></i>
+      </li>
+    ))}
+  </ul>
+</article>
+
+<style>
+  .deck { --turn: 8s; display: grid; transition: background-color 1s; }
+  .deck__text { padding: 28px 28px 0; }
+  .deck__stage { position: relative; height: 470px; margin-top: 28px; perspective: 1300px; overflow: hidden; }
+  .deck__phone { position: absolute; top: 14px; left: 50%; width: 236px; margin-left: -118px; transition: transform 1.1s cubic-bezier(.2, .8, .2, 1), opacity .8s; will-change: transform; }
+  .deck__phone::after { content: ""; position: absolute; inset: 0; border-radius: 44px; background: #06110c; opacity: 0; transition: opacity .8s; }
+  .deck__phone[data-pos="0"] { z-index: 3; }
+  .deck__phone[data-pos="1"] { z-index: 2; transform: translateX(74%) translateZ(-200px) rotateY(-34deg); }
+  .deck__phone[data-pos="-1"] { z-index: 2; transform: translateX(-74%) translateZ(-200px) rotateY(34deg); }
+  .deck__phone[data-pos="2"] { z-index: 1; transform: translateX(142%) translateZ(-430px) rotateY(-46deg); }
+  .deck__phone[data-pos="-2"] { z-index: 1; transform: translateX(-142%) translateZ(-430px) rotateY(46deg); }
+  .deck__phone:is([data-pos="1"], [data-pos="-1"])::after { opacity: .3; }
+  .deck__phone:is([data-pos="2"], [data-pos="-2"])::after { opacity: .55; }
+
+  .deck__list { padding: 12px 28px 28px; }
+  .deck__list li { position: relative; border-top: 1px solid #ffffff2e; }
+  .deck__list button { width: 100%; padding: 13px 0; text-align: left; font-size: 18px; color: #ffffffb3; transition: color .3s; }
+  .deck__list button:hover, .deck__list .on button { color: #fff; }
+  .deck__more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .5s cubic-bezier(.2, .8, .2, 1), visibility .5s; }
+  .deck__more > div { overflow: hidden; }
+  .deck__list .on .deck__more { grid-template-rows: 1fr; visibility: visible; }
+  .deck__more p { font-size: 16px; line-height: 1.5; color: #ffffffcc; }
+  .deck__more a { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 18px; font-size: 16px; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  .deck__time { position: absolute; left: 0; top: -1px; width: 100%; height: 1px; background: #fff; transform: scaleX(0); transform-origin: left; }
+  @media (prefers-reduced-motion: no-preference) {
+    .deck.playing .on .deck__time { animation: deck-time var(--turn) linear both; }
+    .deck.playing .deck__phone[data-pos="0"] :global(img) { animation: deck-read var(--turn) cubic-bezier(.45, 0, .3, 1) both; }
+    .deck.waiting .deck__time, .deck.waiting .deck__phone :global(img) { animation-play-state: paused !important; }
+  }
+  @keyframes deck-time { to { transform: scaleX(1); } }
+  @keyframes deck-read { 0%, 14% { transform: none; } 92%, 100% { transform: translateY(-58%); } }
+  @media (prefers-reduced-motion: reduce) { .deck, .deck * { transition: none !important; } }
+
+  @media (min-width: 1024px) {
+    .deck { grid-template: auto 1fr / 5fr 8fr; min-height: 680px; }
+    .deck__text { padding: 48px 24px 0 40px; }
+    .deck__stage { grid-area: 1 / 2 / 3 / 3; height: auto; margin: 0; mask-image: linear-gradient(90deg, transparent, #000 16%); }
+    .deck__phone { top: 52px; width: 296px; margin-left: -148px; }
+    .deck__list { align-self: end; padding: 40px 0 40px 40px; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-deck]").forEach((deck) => {
+    const phones = [...deck.querySelectorAll<HTMLElement>(".deck__phone")];
+    const items = [...deck.querySelectorAll<HTMLElement>("li")];
+    const n = items.length, half = Math.floor(n / 2);
+    let seen = false;
+    const show = (i: number) => {
+      items.forEach((li, k) => {
+        li.classList.toggle("on", k === i);
+        li.querySelector("button")!.setAttribute("aria-expanded", String(k === i));
+        phones[k].dataset.pos = String(((k - i + n + half) % n) - half);
+      });
+      deck.style.backgroundColor = items[i].dataset.tone!;
+    };
+    const wait = () => deck.classList.toggle("waiting", !seen || deck.matches(":hover") || deck.matches(":focus-within"));
+    items.forEach((li, i) => {
+      li.querySelector("button")!.addEventListener("click", () => { deck.classList.remove("playing"); show(i); });
+      li.querySelector(".deck__time")!.addEventListener("animationend", () => show((i + 1) % n));
+    });
+    deck.classList.add("playing", "waiting");
+    ["pointerenter", "pointerleave", "focusin", "focusout"].forEach((e) => deck.addEventListener(e, () => setTimeout(wait)));
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; wait(); }, { threshold: 0.35 }).observe(deck);
+  });
+</script>

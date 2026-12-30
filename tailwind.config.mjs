@@ -5,10 +5,11 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Inter", '"Noto Sans Bengali"', "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ['"Anek Bangla"', '"Noto Sans Bengali"', "ui-sans-serif", "system-ui", "sans-serif"],
       },
       colors: {
         frame: { DEFAULT: "var(--color-frame)", 2: "var(--color-frame-2)", 3: "var(--color-frame-3)", ink: "var(--color-frame-ink)", muted: "var(--color-frame-muted)", rule: "var(--color-frame-rule)", active: "var(--color-frame-active)" },
+        leaf: "var(--color-leaf)", mustard: "var(--color-mustard)", mist: "var(--color-mist)",
         paper: { DEFAULT: "var(--color-paper)", 2: "var(--color-paper-2)", 3: "var(--color-paper-3)" },
         ink: { DEFAULT: "var(--color-ink)", 2: "var(--color-ink-2)" },
         muted: "var(--color-muted)",
@@ -20,7 +21,7 @@ export default {
         error: { DEFAULT: "var(--color-error)", soft: "var(--color-error-soft)" },
       },
       borderRadius: { control: "999px", card: "12px", box: "12px", media: "8px", panel: "16px" },
-      maxWidth: { site: "1200px" },
+      maxWidth: { site: "1320px" },
     },
   },
   plugins: [],

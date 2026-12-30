@@ -1,0 +1,68 @@
+---
+// One short page per big feature (src/feature-pages.ts): what it does, the real screen, four points, questions.
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import PageHero from "./PageHero.astro";
+import Screen from "./home/Screen.astro";
+import Faq from "./Faq.astro";
+import Cta from "./Cta.astro";
+import { BRAND, SIGNUP_URL, type Lang } from "../site";
+import { featuresPath } from "../features";
+import { featurePages, featurePagePath, type FeatureSlug } from "../feature-pages";
+import { lessonPath } from "../tutorials";
+interface Props { lang: Lang; slug: FeatureSlug }
+const { lang, slug } = Astro.props;
+const x = (bn: string, en: string) => (lang === "en" ? en : bn);
+const d = featurePages[slug];
+const shots = import.meta.glob<{ default: ImageMetadata }>("../assets/screens/*/{ai,label}.png", { eager: true });
+const shot = (n: string) => shots[`../assets/screens/${lang}/${n}.png`].default;
+const asks = [x("গত মাসের সেরা ৫টি পণ্য কী?", "What were last month's top five products?"), x("মধুর স্টক ৪০ করে দাও", "Set the honey stock to 40"), x("ঈদের অফারের একটা ল্যান্ডিং পেজ বানাও", "Build a landing page for the Eid offer"), x("সব আচারে ১০% ছাড় দাও", "Take 10% off every pickle")];
+const others = (Object.keys(featurePages) as FeatureSlug[]).filter((s) => s !== slug);
+---
+<Layout title={`${d.name[lang]} | ${BRAND[lang]}`} description={d.description[lang]} lang={lang} alternates={{ bn: featurePagePath(slug, "bn"), en: featurePagePath(slug, "en") }}>
+  <PageHero kicker={d.name[lang]} title={d.title[lang]} accent={d.accent[lang]} lead={d.lead[lang]} class="pb-28 sm:pb-36">
+    <div class="mt-9 flex flex-wrap gap-3" data-reveal>
+      <a href={SIGNUP_URL} class="btn btn-white btn-lg">{x("শুরু করুন", "Get started")}</a>
+      <a href={lessonPath(d.guide, lang)} class="btn btn-ghost-dark btn-lg">{x("কীভাবে করবেন দেখুন", "See how it works")}</a>
+    </div>
+  </PageHero>
+  <section class="stage bg-paper pt-16 sm:pt-24 pb-4">
+    <div class="section">
+      {slug === "courier" && (
+        <div class="scene bg-leaf pt-6 sm:pt-14 pl-5 sm:pl-14" data-reveal>
+          <Screen name="ship" phone="ship-m" lang={lang} alt={x("এক ক্লিকে অর্ডারটি স্টেডফাস্টে বুক হচ্ছে", "The order is booked with Steadfast in one click")} class="w-[76%] min-[720px]:w-full aspect-[390/660] min-[720px]:aspect-[1180/700] rounded-tl-[14px] max-[719px]:rounded-tr-[14px] bg-frame" />
+          <Image src={shot("label")} alt={x("ছাপানো পার্সেল লেবেল, বারকোডসহ", "The printed parcel label with its barcode")} widths={[320, 640]} sizes="260px" class="absolute right-4 sm:right-10 bottom-6 sm:bottom-10 w-[150px] sm:w-[250px] h-auto rotate-[3deg] shadow-[0_24px_40px_-14px_#06110c8c]" />
+        </div>
+      )}
+      {slug === "profit" && (
+        <Fragment>
+          <div class="scene bg-frame pt-6 sm:pt-14 pl-5 sm:pl-14" data-reveal>
+            <Screen name="profit" phone="profit-m" lang={lang} alt={x("হিসাবের পাতা: বিক্রি, লাভ, ফেরতের হার, সেরা পণ্য আর এলাকা", "Analytics: sales, profit, return rate, top products and areas")} class="aspect-[390/640] min-[720px]:aspect-[1240/760] rounded-tl-[16px]" />
+          </div>
+          <p class="mt-3 text-[14px] text-muted">{x("নমুনা দোকানের হিসাব", "Figures from a sample shop")}</p>
+        </Fragment>
+      )}
+      {slug === "ai" && (
+        <div class="scene bg-mustard text-[#231a00] p-7 sm:p-10 lg:p-14 grid gap-10 lg:gap-14 lg:grid-cols-12 lg:items-center" data-reveal>
+          <ul class="min-w-0 lg:col-span-5 flex flex-col items-start gap-2.5">
+            {asks.map((a) => <li class="rounded-[20px] rounded-bl-[5px] bg-[#231a00]/[.09] px-5 py-2.5 text-[18px]">{a}</li>)}
+          </ul>
+          <div class="min-w-0 lg:col-span-7 overflow-hidden rounded-[22px] bg-white shadow-[0_30px_60px_-30px_#231a00b3]"><Image src={shot("ai")} alt={x("ড্যাশবোর্ডে এআইয়ের কাজের হিসাব: কোন অ্যাপ কী বদলেছে, কখন", "AI activity in the dashboard: which app changed what, and when")} widths={[720, 1444]} sizes="(min-width: 1024px) 720px, 600px" class="block w-[600px] sm:w-full max-w-none h-auto" /></div>
+        </div>
+      )}
+      <ul class="mt-14 sm:mt-20 grid gap-x-12 sm:grid-cols-2 border-t border-rule-strong">
+        {d.points.map((i) => (
+          <li class="border-b border-rule py-7" data-reveal>
+            <h2 class="text-[23px] sm:text-[27px] leading-snug text-ink">{i.title[lang]}</h2>
+            <p class="mt-2 text-[17px] sm:text-[18px] leading-relaxed text-muted">{i.text[lang]}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 text-[16px] text-muted">{d.note[lang]} <a href={x("/pricing/", "/en/pricing/")} class="text-primary underline underline-offset-4">{x("প্ল্যান দেখুন", "See the plans")}</a></p>
+    </div>
+  </section>
+  <Faq title={x("সাধারণ প্রশ্ন", "Common questions")} faqs={d.faqs.map((f) => ({ q: f.q[lang], a: f.a[lang] }))}>
+    <p class="mt-6 text-[16px] leading-relaxed text-muted">{x("আরও দেখুন:", "See also:")} {others.map((s, i) => <Fragment>{i > 0 && ", "}<a href={featurePagePath(s, lang)} class="text-primary underline underline-offset-4">{featurePages[s].name[lang]}</a></Fragment>)}</p>
+  </Faq>
+  <Cta lang={lang} title={x("আজ রাতেই প্রথম অর্ডার নিন।", "Take your first order tonight.")} lead={x("অ্যাকাউন্ট খুলুন, একটি পণ্য দিন, পেজের লিংক শেয়ার করুন।", "Sign up, add one product, share the link.")} />
+</Layout>

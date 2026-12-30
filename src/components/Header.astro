@@ -2,10 +2,11 @@
 import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
 import { tutorialsPath } from "../tutorials";
+import { featuresPath } from "../features";
 import { SIGNUP_URL, LOGIN_URL, WHATSAPP_URL, type Lang } from "../site";
 
-interface Props { lang: Lang; alternates: Partial<Record<Lang, string>>; dark?: boolean }
-const { lang, alternates, dark = false } = Astro.props;
+interface Props { lang: Lang; alternates: Partial<Record<Lang, string>>; dark?: boolean; overlay?: boolean }
+const { lang, alternates, dark = false, overlay = false } = Astro.props;
 
 const t = {
   bn: { features: "ফিচার", how: "কীভাবে কাজ করে", pricing: "দাম", faq: "প্রশ্ন ও উত্তর", blog: "ব্লগ", tutorials: "টিউটোরিয়াল", login: "লগইন", signup: "অ্যাকাউন্ট খুলুন", nav: "প্রধান মেনু", mobileNav: "মোবাইল মেনু", menu: "মেনু", close: "বন্ধ করুন", help: "কেনার আগে প্রশ্ন? হোয়াটসঅ্যাপে সেলস টিমকে লিখুন" },
@@ -13,7 +14,7 @@ const t = {
 }[lang];
 const home = lang === "en" ? "/en/" : "/";
 const links = [
-  { name: t.features, href: `${home}#features` },
+  { name: t.features, href: featuresPath(lang) },
   { name: t.how, href: `${home}#how` },
   { name: t.pricing, href: lang === "en" ? "/en/pricing/" : "/pricing/" },
   { name: t.faq, href: `${home}#faq` },
@@ -28,11 +29,11 @@ const langs = [
 ];
 const other = langs.find((l) => l.code !== lang)!;
 ---
-<header class={`site-header sticky top-0 z-50 border-b ${dark ? "bg-frame border-frame-2" : "bg-paper border-rule"}`}>
+<header class={`site-header sticky top-0 z-50 ${dark ? "bg-frame" : "bg-paper"} ${overlay ? "is-over" : ""}`} data-over={overlay ? "" : undefined}>
   <div class="section h-16 flex items-center justify-between gap-6">
     <Logo lang={lang} dark={dark} />
-    <nav class="hidden md:flex items-center gap-7" aria-label={t.nav}>
-      {links.map((l) => <a href={l.href} class={`text-sm font-medium no-underline transition-colors ${dark ? "text-frame-muted hover:text-frame-ink" : "text-ink-2 hover:text-primary"}`}>{l.name}</a>)}
+    <nav class="hidden lg:flex items-center gap-7" aria-label={t.nav}>
+      {links.map((l) => <a href={l.href} class={`text-[16px] no-underline transition-colors ${dark ? "text-white/80 hover:text-frame-ink" : "text-ink-2 hover:text-primary"}`}>{l.name}</a>)}
     </nav>
     <div class="flex items-center gap-2">
     <a href={other.href} hreflang={other.code} lang={other.code} aria-label={other.name} title={other.name} class={`group/lang inline-flex items-center rounded-full p-0.5 ${dark ? "bg-frame-2" : "bg-paper-3"} text-[12px] font-semibold leading-none no-underline`} data-lang-switch>
@@ -40,17 +41,15 @@ const other = langs.find((l) => l.code !== lang)!;
         <span aria-hidden="true" class={`inline-flex items-center h-6 px-2.5 rounded-full transition-colors ${l.code === lang ? "bg-paper text-ink shadow-sm" : dark ? "text-frame-muted group-hover/lang:text-frame-ink" : "text-muted group-hover/lang:text-ink"}`}>{l.short}</span>
       ))}
     </a>
-    <div class="hidden md:flex items-center gap-2">
-      <a href={LOGIN_URL} class="btn btn-sm">{t.login}</a>
-      <a href={SIGNUP_URL} class="btn btn-sm btn-primary">{t.signup}</a>
+    <div class="hidden lg:flex items-center gap-2">
+      <a href={LOGIN_URL} class="btn btn-sm h-9 px-4 text-[15px] btn-ghost-dark">{t.login}</a>
+      <a href={SIGNUP_URL} class="btn btn-sm h-9 px-4 text-[15px] btn-white">{t.signup}</a>
     </div>
-    <button type="button" class="md:hidden btn btn-sm w-8 px-0" aria-label={t.menu} aria-haspopup="dialog" data-menu-open><Icon name="menu" /></button>
+    <button type="button" class={`lg:hidden grid place-items-center h-11 w-11 -mr-2.5 ${dark ? "text-white" : "text-ink"}`} aria-label={t.menu} aria-haspopup="dialog" data-menu-open><Icon name="menu" size={26} /></button>
     </div>
   </div>
-  <dialog class="menu-drawer md:hidden" aria-label={t.mobileNav} data-menu>
-    <div class="menu-drawer__panel spot" tabindex="-1" autofocus>
-      <div class="dots absolute inset-0 pointer-events-none" aria-hidden="true"></div>
-      <div class="spot-light absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+  <dialog class="menu-drawer lg:hidden" aria-label={t.mobileNav} data-menu>
+    <div class="menu-drawer__panel" tabindex="-1" autofocus>
       <div class="relative flex h-16 items-center justify-between px-5">
         <Logo lang={lang} dark />
         <button type="button" class="menu-drawer__close" aria-label={t.close} data-menu-close><Icon name="close" /></button>
@@ -73,6 +72,13 @@ const other = langs.find((l) => l.code !== lang)!;
   </dialog>
 </header>
 <script>
+  // Over an opening picture the bar is clear at the top and solid once the page moves.
+  const bar = document.querySelector<HTMLElement>("[data-over]");
+  if (bar) {
+    const set = () => bar.classList.toggle("is-over", scrollY < 40);
+    addEventListener("scroll", set, { passive: true });
+    set();
+  }
   // Phone menu: a <dialog> drawer that slides in from the right (CSS in global.css, .menu-drawer). Closing waits for
   // the slide-out before the dialog really closes; Esc, the backdrop and any link close it.
   const menu = document.querySelector<HTMLDialogElement>("[data-menu]");

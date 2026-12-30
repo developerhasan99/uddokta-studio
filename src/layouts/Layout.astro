@@ -12,6 +12,7 @@ interface Props {
   image?: { src: string; width: number; height: number }; imageAlt?: string; noindex?: boolean;
   article?: { published: Date; modified?: Date; author: string; section: string; tags?: string[] };
   jsonLd?: Record<string, unknown>;
+  overlay?: boolean; // the header lies over the page's opening picture until the reader scrolls
 }
 const t = {
   bn: {
@@ -29,7 +30,7 @@ const t = {
     locale: "en_US",
   },
 };
-const { lang = "bn", alternates = {}, image = { src: "/og.png", width: 1200, height: 630 }, imageAlt, noindex = false, article, jsonLd } = Astro.props;
+const { lang = "bn", alternates = {}, image = { src: "/og.png", width: 1200, height: 630 }, imageAlt, noindex = false, article, jsonLd, overlay = false } = Astro.props;
 const { title, description = t[lang].description } = Astro.props;
 const analytics = import.meta.env.PROD && GA_ID;
 const pixel = import.meta.env.PROD && META_PIXEL_ID;
@@ -122,11 +123,11 @@ const org = {
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Noto+Sans+Bengali:wght@400..700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@300..700&family=Inter:wght@400..700&family=Noto+Sans+Bengali:wght@400..700&display=swap" rel="stylesheet" />
   </head>
   <body class="min-h-screen flex flex-col">
     {pixel && <noscript><img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`} /></noscript>}
-    <Header lang={lang} alternates={alternates} dark />
+    <Header lang={lang} alternates={alternates} dark overlay={overlay} />
     <main class="flex-grow"><slot /></main>
     <Footer lang={lang} />
     <a

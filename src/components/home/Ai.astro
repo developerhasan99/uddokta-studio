@@ -1,0 +1,27 @@
+---
+// Run the store from Claude or ChatGPT: a mustard card inside Grow.astro, with the real activity list.
+import { Image } from "astro:assets";
+import { featurePagePath } from "../../feature-pages";
+import type { Lang } from "../../site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const x = (bn: string, en: string) => (lang === "en" ? en : bn);
+const shots = import.meta.glob<{ default: ImageMetadata }>("../../assets/screens/*/ai.png", { eager: true });
+const log = shots[`../../assets/screens/${lang}/ai.png`].default;
+const asks = [x("মধুর স্টক ৪০ করে দাও", "Set the honey stock to 40"), x("ঈদের অফারের একটা ল্যান্ডিং পেজ বানাও", "Build a landing page for the Eid offer")];
+---
+<article id="ai" class="scene mt-14 sm:mt-20 bg-mustard text-[#231a00] p-7 sm:p-10 lg:p-14" data-reveal>
+  <div class="grid gap-10 lg:gap-14 lg:grid-cols-12 lg:items-center">
+    <div class="min-w-0 lg:col-span-6">
+      <h3 class="sm:!text-[42px] !leading-[1.16]">{x("Claude বা ChatGPT-কে বলুন, কাজ হয়ে যাবে।", "Tell Claude or ChatGPT. Consider it done.")}</h3>
+      <p class="mt-6 max-w-[33rem] text-[17px] sm:text-[19px] text-[#4b3a00]">{x("আপনার দোকান এআই অ্যাপের সাথে জুড়ে দিন, তারপর বাংলায় কথা বলুন।", "Connect your store to an AI app and just talk.")}</p>
+      <ul class="mt-9 flex flex-col items-start gap-2.5">
+        {asks.map((a) => <li class="rounded-[20px] rounded-bl-[5px] bg-[#231a00]/[.09] px-5 py-2.5 text-[18px]">{a}</li>)}
+      </ul>
+      <a href={featurePagePath("ai", lang)} class="mt-8 inline-block text-[17px] underline underline-offset-4">{x("এআই কী কী পারে দেখুন", "See what it can do")}</a>
+    </div>
+    <div class="min-w-0 max-sm:hidden lg:col-span-6">
+      <div class="overflow-hidden rounded-[22px] bg-white shadow-[0_30px_60px_-30px_#231a00b3]"><Image src={log} alt={x("ড্যাশবোর্ডে এআইয়ের কাজের হিসাব: কোন অ্যাপ কী বদলেছে, কখন", "AI activity in the dashboard: which app changed what, and when")} widths={[720, 1444]} sizes="(min-width: 1024px) 620px, 600px" class="block w-[600px] sm:w-full max-w-none h-auto" /></div>
+    </div>
+  </div>
+</article>

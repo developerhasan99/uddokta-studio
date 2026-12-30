@@ -1,0 +1,12 @@
+---
+// A recording of our real dashboard or store (tools/screens writes them to public/screens). It plays only while it is
+// on screen (scripts/screens.ts); before that, and under reduced motion, its first frame shows.
+import type { Lang } from "../../site";
+interface Props { name: string; lang: Lang; alt: string; phone?: string; class?: string; fit?: string }
+const { name, lang, alt, phone, class: cls = "", fit = "" } = Astro.props;
+const src = (n: string, ext: string) => `/screens/${n}-${lang}.${ext}`;
+---
+<div class={`relative overflow-hidden ${cls}`} role="img" aria-label={alt}>
+  <picture>{phone && <source media="(max-width: 719px)" srcset={src(phone, "jpg")} />}<img src={src(name, "jpg")} alt="" loading="lazy" decoding="async" class={`absolute inset-0 w-full h-full object-cover object-top ${fit}`} /></picture>
+  <video data-screen={src(name, "mp4")} data-screen-phone={phone && src(phone, "mp4")} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" class={`absolute inset-0 w-full h-full object-cover object-top ${fit}`}></video>
+</div>

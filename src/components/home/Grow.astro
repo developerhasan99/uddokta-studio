@@ -1,0 +1,42 @@
+---
+// Running it smarter: real profit, the store run from an AI app, then packages, reviews and repeat sales in a line each.
+import { featuresPath } from "../../features";
+import { featurePagePath } from "../../feature-pages";
+import Ai from "./Ai.astro";
+import Screen from "./Screen.astro";
+import { SIGNUP_URL, type Lang } from "../../site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const x = (bn: string, en: string) => (lang === "en" ? en : bn);
+const grows = [x("প্যাকেজ, কুপন আর ফ্রি ডেলিভারি", "Packages, coupons and free delivery"), x("যিনি হাতে পেয়েছেন, তাঁর রিভিউ", "Reviews from real buyers"), x("আবার বিক্রির কল লিস্ট", "A call list for repeat sales")];
+---
+<section id="profit" class="stage bg-mist pt-24 sm:pt-32 pb-28 sm:pb-36">
+  <div class="section">
+    <div>
+      <div class="max-w-[44rem]">
+        <h2 class="display-sm text-ink" data-split>{x("বিক্রি অনেক। লাভ কত?", "Sales look good. What did you keep?")}</h2>
+        <p class="mt-6 max-w-[33rem] text-[19px] sm:text-[21px] text-muted" data-reveal>{x("ফেরত আর কেনা দাম বাদ দিয়ে আসল লাভ দেখুন, প্রতি পণ্যের।", "See real profit after returns and buying price, by product.")} <a href={featurePagePath("profit", lang)} class="text-primary underline underline-offset-4">{x("লাভের হিসাব দেখুন", "How profit works")}</a></p>
+      </div>
+    </div>
+
+    <div class="mt-14 sm:mt-20 relative rounded-[28px] overflow-hidden bg-frame pt-6 sm:pt-14 pl-5 sm:pl-14" data-reveal>
+      <Screen name="profit" phone="profit-m" lang={lang} alt={x("হিসাবের পাতা: বিক্রি, লাভ, ফেরতের হার, সেরা পণ্য আর এলাকা", "Analytics: sales, profit, return rate, top products and areas")} class="aspect-[390/640] min-[720px]:aspect-[1240/760] rounded-tl-[16px]" />
+    </div>
+    <p class="mt-3 text-[14px] text-muted">{x("নমুনা দোকানের হিসাব", "Figures from a sample shop")}</p>
+
+    <Ai lang={lang} />
+
+    <!-- The rest of growing a shop, by name; they are explained on the features page -->
+    <div id="features" class="mt-20 sm:mt-28 border-t border-rule-strong">
+      <div class="grid gap-x-12 lg:grid-cols-3">
+      {grows.map((title) => (
+        <a href={featuresPath(lang)} class="border-b border-rule py-5 text-[21px] sm:text-[23px] leading-snug text-ink hover:text-primary no-underline" data-reveal>{title}</a>
+      ))}
+      </div>
+      <div class="mt-8 flex flex-wrap gap-3" data-cta="grow">
+        <a href={SIGNUP_URL} class="btn btn-primary btn-lg">{x("শুরু করুন", "Get started")}</a>
+        <a href={featuresPath(lang)} class="btn btn-lg">{x("সব ফিচার দেখুন", "See every feature")}</a>
+      </div>
+    </div>
+  </div>
+</section>

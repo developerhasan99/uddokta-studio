@@ -3,6 +3,7 @@
 // phones, then every section with its endpoints, parameters and examples. One page per language.
 import Layout from "../layouts/Layout.astro";
 import PageHero from "./PageHero.astro";
+import Cta from "./Cta.astro";
 import CodeBlock from "./DocCode.astro";
 import Params from "./DocParams.astro";
 import { BASE_URL, DEVELOPERS_LISTED, devPath, groups, page, type Code, type Endpoint } from "../developers";
@@ -24,7 +25,7 @@ const codeBlocks = (e: Endpoint): Code[] => [
   alternates={{ bn: devPath("bn"), en: devPath("en") }}
   noindex={!DEVELOPERS_LISTED}
 >
-  <PageHero kicker={t(page.kicker)} title={t(page.title)} lead={t(page.lead)} small class="pb-16 sm:pb-20">
+  <PageHero title={t(page.title)} lead={t(page.lead)} small class="pb-16 sm:pb-20">
     <p class="mt-8 inline-flex max-w-full items-center gap-3 rounded-control bg-frame-2 px-4 h-10 font-mono text-[13px] text-frame-ink overflow-x-auto" data-reveal>
       <span class="text-frame-active">BASE</span><span class="whitespace-nowrap">{BASE_URL}</span>
     </p>
@@ -83,6 +84,7 @@ const codeBlocks = (e: Endpoint): Code[] => [
       <p class="text-[15px] text-ink-2">{t(page.help)} <a class="text-primary underline" href={WHATSAPP_URL}>WhatsApp</a></p>
     </div>
   </div>
+  <Cta lang={lang} title={lang === "en" ? "Take your first order tonight." : "আজ রাতেই প্রথম অর্ডার নিন।"} lead={lang === "en" ? "Sign up, add one product, share the link." : "অ্যাকাউন্ট খুলুন, একটি পণ্য দিন, পেজের লিংক শেয়ার করুন।"} />
 </Layout>
 
 <script define:vars={{ copied: t(page.copied), copy: t(page.copy) }}>

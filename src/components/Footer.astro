@@ -5,6 +5,8 @@ import { legal, legalNames, legalPath, type LegalKey } from "../legal";
 import { devPath } from "../developers";
 import { partnersPath } from "../partners";
 import { tutorialsPath } from "../tutorials";
+import { featuresPath } from "../features";
+import { featurePages, featurePagePath, type FeatureSlug } from "../feature-pages";
 import { SIGNUP_URL, LOGIN_URL, PHONE, PHONE_TEL, WHATSAPP_URL, EMAIL, BRAND, type Lang } from "../site";
 
 interface Props { lang: Lang }
@@ -34,7 +36,8 @@ const home = lang === "en" ? "/en/" : "/";
     <div class="md:col-span-2">
       <h2 class="text-xs font-semibold text-frame-ink mb-4">{t.product}</h2>
       <ul class="space-y-2.5 text-sm">
-        <li><a href={`${home}#features`} class="hover:text-frame-ink no-underline">{t.features}</a></li>
+        <li><a href={featuresPath(lang)} class="hover:text-frame-ink no-underline">{t.features}</a></li>
+        {(Object.keys(featurePages) as FeatureSlug[]).map((s) => <li><a href={featurePagePath(s, lang)} class="hover:text-frame-ink no-underline">{featurePages[s].name[lang]}</a></li>)}
         <li><a href={`${home}#how`} class="hover:text-frame-ink no-underline">{t.how}</a></li>
         <li><a href={lang === "en" ? "/en/pricing/" : "/pricing/"} class="hover:text-frame-ink no-underline">{t.pricing}</a></li>
         <li><a href={`${home}#faq`} class="hover:text-frame-ink no-underline">{t.faq}</a></li>

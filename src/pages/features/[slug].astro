@@ -1,0 +1,6 @@
+---
+import FeaturePage from "../../components/FeaturePage.astro";
+import { featurePages, type FeatureSlug } from "../../feature-pages";
+export const getStaticPaths = () => (Object.keys(featurePages) as FeatureSlug[]).map((slug) => ({ params: { slug }, props: { slug } }));
+---
+<FeaturePage lang="bn" slug={Astro.props.slug} />

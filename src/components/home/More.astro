@@ -1,0 +1,66 @@
+---
+// The app on the phone and help in Bangla, then the plans. Near-black.
+import { Image } from "astro:assets";
+import field from "../../assets/blog/online-business-ideas-low-investment.jpg";
+import learn from "../../assets/blog/facebook-page-security.jpg";
+import { lessons, tutorialsPath } from "../../tutorials";
+import { plans, num } from "../../pricing";
+import { SIGNUP_URL, BRAND, type Lang } from "../../site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const x = (bn: string, en: string) => (lang === "en" ? en : bn);
+const shots = import.meta.glob<{ default: ImageMetadata }>("../../assets/screens/*/push.png", { eager: true });
+const push = shots[`../../assets/screens/${lang}/push.png`].default;
+const forWho: Record<string, string> = {
+  free: x("ল্যান্ডিং পেজে অর্ডার আর দোকানের কাউন্টার", "Landing page orders and the shop counter"),
+  starter: x("সব টুল: অনলাইন স্টোর, কুরিয়ার বুকিং, লাভের হিসাব আর এআই অ্যাপ", "Every tool: online store, courier booking, profit and AI apps"),
+  growth: x("মাসে ১,৫০০ অর্ডার আর ৬ জনের টিম", "1,500 orders a month and a team of 6"),
+  pro: x("মাসে ৩,০০০ অর্ডার আর ১৫ জনের টিম", "3,000 orders a month and a team of 15"),
+};
+const pricingHref = lang === "en" ? "/en/pricing/" : "/pricing/";
+---
+<section class="stage bg-frame text-frame-ink pt-24 sm:pt-32 pb-28 sm:pb-36">
+  <div class="section">
+    <div class="grid gap-5 lg:grid-cols-12">
+      <article class="scene max-sm:[--fade:44%] lg:col-span-7 min-h-[560px] sm:min-h-[620px]" data-reveal>
+        <Image src={field} alt="" widths={[700, 1280]} sizes="(min-width: 1024px) 760px, 100vw" class="absolute inset-x-0 bottom-0 w-full h-[56%] sm:h-[72%] object-cover object-left" />
+        <div class="absolute inset-0" style="background: linear-gradient(180deg, #16241d var(--fade, 28%), #16241d00 calc(var(--fade, 28%) + 18%))" aria-hidden="true"></div>
+        <div class="relative p-7 sm:p-10 max-w-[36rem]">
+          <h2 class="text-[34px] sm:text-[48px] leading-[1.14] font-light">{x("মাঠে থাকুন, হাটে থাকুন, দোকান পকেটেই।", "In the field or at the market, the shop stays in your pocket.")}</h2>
+          <p class="say text-white/85">{x("ফোনে অ্যাপের মতো ইনস্টল করুন। নতুন অর্ডার বা টাকা এলে অ্যাপ বন্ধ থাকলেও ফোনে জানায়।", "Install it on your phone like any app. New orders and payments reach you even when it is closed.")}</p>
+        </div>
+        <Image src={push} alt={x("নোটিফিকেশন: নতুন অর্ডার আর অসম্পূর্ণ অর্ডার", "Notifications: new orders and an unfinished order")} widths={[374, 748]} sizes="380px" class="absolute right-5 sm:right-10 bottom-6 sm:bottom-10 w-[calc(100%-2.5rem)] sm:w-[380px] h-auto rounded-[18px] shadow-[0_24px_48px_-20px_#06110c99]" />
+      </article>
+
+      <div class="lg:col-span-5 grid gap-5">
+        <a href={tutorialsPath(lang)} class="scene block no-underline text-white min-h-[340px] group" data-reveal>
+          <Image src={learn} alt="" widths={[600, 1200]} sizes="(min-width: 1024px) 540px, 100vw" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]" />
+          <div class="absolute inset-0" style="background: linear-gradient(0deg, #06110ce6 0, #06110c99 35%, transparent 65%)" aria-hidden="true"></div>
+          <div class="absolute inset-x-0 bottom-0 p-7 sm:p-10">
+            <h3>{x(`${num(lessons.length, lang)}টি ভিডিওতে পুরো কাজ শিখুন`, `Learn it all in ${lessons.length} short videos`)}</h3>
+            <p class="say text-white/80">{x("প্রতিটি ৫ মিনিটের কম, বাংলায়। পেইড প্ল্যানে আমাদের টিমের সাথে লাইভ চ্যাটও আছে।", "Each under 5 minutes, in Bangla. Paid plans add live chat with our team.")}</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div id="plans" class="pt-24 sm:pt-32" data-cta="home-plans">
+      <h2 class="display-sm max-w-[20ch]" data-split>{x("মাসে ৳৪৯৯ থেকে সব টুল। বিক্রি বাড়লে বাড়ুন।", "Every tool from ৳499. Move up when sales do.")}</h2>
+      <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {plans.map((p) => (
+          <li class={`rounded-[28px] p-7 sm:p-8 flex flex-col sm:min-h-[290px] ${p.popular ? "bg-mustard text-[#231a00]" : "bg-frame-2"}`} data-reveal>
+            <h3 class="flex items-center justify-between text-[22px]">{p.name[lang]}{p.popular && <span class="text-[15px]">{x("জনপ্রিয়", "Popular")}</span>}</h3>
+            <p class="mt-4 text-[52px] leading-none font-light num">৳{num(p.price, lang)}<span class={`text-[17px] ${p.popular ? "text-[#4b3a00]" : "text-frame-muted"}`}>{p.price ? x(" /মাস", " /month") : ""}</span></p>
+            <p class={`mt-auto pt-5 sm:pt-8 text-[17px] ${p.popular ? "text-[#4b3a00]" : "text-frame-muted"}`}>{forWho[p.id]}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4" data-reveal>
+        <a href={SIGNUP_URL} class="btn btn-white btn-lg">{x("শুরু করুন", "Get started")}</a>
+        <a href={pricingHref} class="text-[18px] text-frame-ink underline underline-offset-4 decoration-frame-3">{x("সব প্ল্যান মিলিয়ে দেখুন", "Compare every plan")}</a>
+        <span class="text-[16px] text-frame-muted">{x("এক বছরের দাম একসাথে দিলে ২ মাস ফ্রি।", "Pay for a year and two months are free.")}</span>
+      </div>
+      <p class="mt-14 text-[14px] text-frame-muted">{x("ছবির নাম, নম্বর আর হিসাব নমুনা। দোকানের পেজগুলো আসল।", `Names, numbers and figures in the pictures are samples. The store pages are real. ${BRAND.en} is not affiliated with Shopify or WooCommerce.`)}</p>
+    </div>
+  </div>
+</section>

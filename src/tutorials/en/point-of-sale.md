@@ -39,4 +39,4 @@ POS settings (owners and admins) has four pages in its left menu. **Selling**: t
 ## Invoices
 POS invoices lists every counter sale with its own number (such as POS-0001), apart from online orders. Reprint a receipt there, or open an invoice to record a payment or mark it returned; a return puts the stock back.
 
-Counter sales count towards your plan's monthly orders.
+Counter sales have their own monthly limit, five times your plan's orders, and never use up your online orders.

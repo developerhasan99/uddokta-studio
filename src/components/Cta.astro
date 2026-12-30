@@ -1,19 +1,28 @@
 ---
-// Closing call to action on a dark band that runs into the footer.
+// Closing call to action over a photograph, running into the footer, on every page; with `card`, a card inside another section (home). `action` replaces the sign-up button (partners).
+// Owner's rule: buttons and headlines never promote the Free plan, so nobody ready to pay is sent to it.
+import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
+import photo from "../assets/blog/start-online-business-bangladesh.jpg";
+import { featuresPath } from "../features";
 import { SIGNUP_URL, WHATSAPP_URL, type Lang } from "../site";
-interface Props { lang: Lang; title: string; lead: string }
-const { lang, title, lead } = Astro.props;
-const t = { bn: { signup: "ফ্রিতে শুরু করুন", whatsapp: "সেলস টিমের সাথে কথা বলুন" }, en: { signup: "Start for free", whatsapp: "Talk to sales" } }[lang];
+interface Props { lang: Lang; title: string; lead: string; card?: boolean; action?: { href: string; label: string } }
+const { lang, title, lead, card = false, action } = Astro.props;
+// Features are explained once, on their own page; every page links there from here.
+const onFeatures = Astro.url.pathname.replace(/\/?$/, "/") === featuresPath(lang);
+const Tag = card ? "div" : "section";
+const t = { bn: { signup: "শুরু করুন", whatsapp: "সেলস টিমের সাথে কথা বলুন", features: "সব ফিচার দেখুন" }, en: { signup: "Get started", whatsapp: "Talk to sales", features: "See every feature" } }[lang];
 ---
-<section id="closing" class="relative overflow-hidden bg-frame text-frame-ink py-24 sm:py-36" data-cta="closing">
-  <div class="spot-light absolute inset-0 pointer-events-none" style="--mx: 50%; --my: 40%" aria-hidden="true"></div>
-  <div class="section relative text-center">
-    <h2 class="display mx-auto max-w-4xl" data-split>{title}</h2>
-    <p class="mt-6 mx-auto max-w-xl text-[16px] sm:text-[18px] text-frame-muted" data-reveal>{lead}</p>
-    <div class="mt-10 flex flex-col sm:flex-row gap-3 justify-center" data-reveal>
-      <a href={SIGNUP_URL} class="btn btn-primary h-12 px-6 text-[15px]" data-magnetic>{t.signup} <Icon name="arrow" size={16} /></a>
-      <a href={WHATSAPP_URL} class="btn btn-ghost-dark h-12 px-6 text-[15px]" data-magnetic><Icon name="message" size={16} /> {t.whatsapp}</a>
+<Tag id="closing" class={`overflow-hidden bg-frame text-frame-ink ${card ? "scene mt-16 sm:mt-24 px-7 sm:px-14 pt-36 sm:pt-44 pb-9 sm:pb-14" : "stage pt-32 sm:pt-48 pb-28 sm:pb-40"}`} data-cta="closing">
+  <Image src={photo} alt="" widths={[720, 1280]} sizes="100vw" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+  <div class="absolute inset-0" style="background: linear-gradient(180deg, #06110c66 0, #06110c99 50%, #06110c 100%), linear-gradient(90deg, #06110cb3, transparent 80%)" aria-hidden="true"></div>
+  <div class={card ? "relative" : "section relative"}>
+    <h2 class={`${card ? "display-sm" : "display"} max-w-[14ch]`} data-split>{title}</h2>
+    <p class="mt-6 max-w-xl text-[19px] sm:text-[22px] text-white/80" data-reveal>{lead}</p>
+    <div class="mt-9 flex flex-wrap gap-3" data-reveal>
+      <a href={action?.href ?? SIGNUP_URL} class="btn btn-white btn-lg">{action?.label ?? t.signup}</a>
+      {!card && <a href={WHATSAPP_URL} class="btn btn-ghost-dark btn-lg"><Icon name="message" size={18} /> {t.whatsapp}</a>}
     </div>
+    {!onFeatures && <p class="mt-6" data-reveal><a href={featuresPath(lang)} class="text-[17px] text-white/80 underline underline-offset-4 decoration-white/40 hover:text-white">{t.features}</a></p>}
   </div>
-</section>
+</Tag>

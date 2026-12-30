@@ -193,7 +193,7 @@ export const groups: Group[] = [
             "স্টক: গুদাম অনুযায়ী দেখা ও বদলানো",
             "অর্ডার: তালিকা, একটি অর্ডার, নতুন অর্ডার, অবস্থা বদলানো",
             "কাস্টমার আর কালেকশন: দেখা",
-          ]) + p("API আছে Growth আর Pro প্ল্যানে।"),
+          ]) + p("API আছে সব পেইড প্ল্যানে, Starter থেকেই।"),
           p(
             "The Uddokta REST API connects a store to other software: send orders to your accounting tool, sync stock with your own warehouse system, pull each day's orders into Google Sheets, or take orders from your own app.",
             `Every request goes to <code>${BASE_URL}</code> and every answer is JSON. A key works for one store only.`,
@@ -202,7 +202,7 @@ export const groups: Group[] = [
             "Stock: read and set per warehouse",
             "Orders: list, get one, place, change status",
             "Customers and collections: read",
-          ]) + p("The API is included in the Growth and Pro plans."),
+          ]) + p("The API is included in every paid plan, from Starter."),
         ),
       },
       {
@@ -224,7 +224,7 @@ export const groups: Group[] = [
           ].map((i) => `<li>${i}</li>`).join("") + "</ol>" + ul([
             "যা পারে: অর্ডার খোঁজা ও দেখা, অর্ডারের অবস্থা, নোট ও ট্যাগ বদলানো, নতুন অর্ডার নেওয়া; পণ্য, স্টক, কাস্টমার, কালেকশন আর বিক্রির হিসাব দেখা; স্টক বদলানো; পণ্য বানানো (সবসময় খসড়া হিসেবে, আপনি দেখে চালু করবেন) ও বদলানো; লিংক থেকে ছবি যোগ করা।",
             "যা পারে না: পণ্য বা অর্ডার মোছা, দাম বা মোট টাকা নিজে বসানো (উদ্যোক্তা নিজে হিসাব করে), টিম, বিলিং বা সেটিংস বদলানো।",
-            "শুধু দোকানের মালিক বা অ্যাডমিন যুক্ত করতে পারেন, আর এটি আছে Growth ও Pro প্ল্যানে। সীমা API-এর মতোই: মিনিটে ৬০টি অনুরোধ।",
+            "শুধু দোকানের মালিক বা অ্যাডমিন যুক্ত করতে পারেন, আর এটি আছে সব পেইড প্ল্যানে, Starter থেকেই। সীমা API-এর মতোই: মিনিটে ৬০টি অনুরোধ।",
             "সংযোগ বন্ধ করতে: দোকানের <strong>Settings › API keys › Connected AI apps</strong>-এ <strong>বিচ্ছিন্ন করুন</strong>।",
           ]) + "<blockquote>" + "AI অ্যাপ ক্রেতার নাম, ফোন ও ঠিকানা দেখতে পারে, আর সেগুলো সেই অ্যাপের প্রতিষ্ঠানে যায় (আমাদের গোপনীয়তা নীতি দেখুন)। বদলানোর অনুমতি দিলে, বড় কোনো পরিবর্তনের আগে AI কী করবে তা পড়ে নিন।" + "</blockquote>",
           p(
@@ -242,7 +242,7 @@ export const groups: Group[] = [
           ].map((i) => `<li>${i}</li>`).join("") + "</ol>" + ul([
             "What it can do: find and read orders, change an order's status, note and tags, place new orders; read products, stock, customers, collections and sales figures; set stock; create products (always as drafts for you to check and publish) and change them; add pictures from a link.",
             "What it cannot do: delete products or orders, set prices or totals itself (Uddokta works them out), or change your team, billing or settings.",
-            "Only a store's owners and admins can connect it, and it is included in the Growth and Pro plans. The limit is the API's: 60 requests a minute.",
+            "Only a store's owners and admins can connect it, and it is included in every paid plan, from Starter. The limit is the API's: 60 requests a minute.",
             "To disconnect: <strong>Settings › API keys › Connected AI apps › Disconnect</strong> in the store's dashboard.",
           ]) + "<blockquote>" + "An AI app can see buyers' names, phones and addresses, and they go to the company behind it (see our privacy policy). If you allow changes, read what the AI says it will do before a big change." + "</blockquote>",
         ),

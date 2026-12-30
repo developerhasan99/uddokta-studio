@@ -1,0 +1,30 @@
+---
+// The opening: a film and one line. Full screen from 1024px; on smaller screens the film is a block above the words,
+// so its screens and captions are never covered.
+// The film (tools/screens/film.mjs; every version is kept in films/): one order told with people and our real screens, silent; phones get a tall cut.
+// Under reduced motion only the first frame (the .jpg) shows.
+import { SIGNUP_URL, type Lang } from "../../site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const x = (bn: string, en: string) => (lang === "en" ? en : bn);
+---
+<section class="relative -mt-16 min-h-[100svh] flex flex-col justify-end overflow-hidden bg-frame text-frame-ink" data-cta="hero">
+  <div class="relative w-full min-[720px]:max-lg:mt-12 aspect-[720/680] min-[720px]:aspect-video lg:aspect-auto lg:absolute lg:inset-0 overflow-hidden shrink-0" aria-hidden="true">
+    <picture><source media="(max-width: 719px)" srcset={`/hero-${lang}-m.jpg`} /><img src={`/hero-${lang}.jpg`} alt="" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-right" /></picture>
+    <video class="absolute inset-0 w-full h-full object-cover object-right motion-reduce:hidden" autoplay muted loop playsinline><source media="(max-width: 719px)" src={`/hero-${lang}-m.mp4`} type="video/mp4" /><source src={`/hero-${lang}.mp4`} type="video/mp4" /></video>
+    <div class="absolute inset-x-0 top-0 h-24" style="background: linear-gradient(180deg, #06110cb3, transparent)"></div>
+    <div class="absolute inset-x-0 bottom-0 h-10 lg:hidden" style="background: linear-gradient(0deg, #06110c, transparent)"></div>
+    <div class="absolute inset-0 hidden lg:block" style="background: linear-gradient(90deg, #06110ce6 8%, #06110c99 44%, transparent 66%)"></div>
+  </div>
+  <div class="section relative w-full pt-6 lg:pt-32 pb-24 sm:pb-28 grid gap-10 lg:grid-cols-12 lg:items-end">
+    <div class="lg:col-span-8">
+      <h1 class="display lg:max-w-[60vw] lg:max-xl:!text-[60px]" data-split data-split-now>{x("অর্ডার থেকে কুরিয়ার, কুরিয়ার থেকে লাভ।", "From order to courier to profit.")}<br />{x("সব এক জায়গায়।", "All in one place.")}</h1>
+      <p class="mt-6 max-w-[36rem] lg:max-xl:max-w-[30rem] text-[19px] sm:text-[22px] leading-[1.45] text-white/80" data-reveal>{x("নিজের অনলাইন স্টোর আর ল্যান্ডিং পেজে অর্ডার নিন, বিকাশ-নগদে অগ্রিম রাখুন, এক ক্লিকে কুরিয়ার বুক করুন। পুরোটাই বাংলায়।", "Take orders on your own store and landing pages, collect advances by bKash and Nagad, and book the courier in one click. In Bangla or English.")}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-3" data-reveal>
+        <a href={SIGNUP_URL} class="btn btn-white btn-lg">{x("শুরু করুন", "Get started")}</a>
+        <a href="#sell" class="btn btn-lg btn-ghost-dark !bg-black/30 !border-white/40">{x("ঘুরে দেখুন", "Take a look")}</a>
+      </div>
+      <p class="mt-5 text-[16px] text-white/70" data-reveal>{x("মাসে ৳৪৯৯ থেকে সব টুল। কোনো অর্ডারে কমিশন নেই।", "Every tool from ৳499 a month. No commission on any order.")}</p>
+    </div>
+  </div>
+</section>

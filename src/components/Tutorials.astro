@@ -15,7 +15,7 @@ const t = {
   bn: {
     title: `টিউটোরিয়াল: উদ্যোক্তা কমার্স ব্যবহারের ভিডিও গাইড | ${BRAND.bn}`,
     description: `দোকান খোলা থেকে পণ্য, ল্যান্ডিং পেজ, অর্ডার, কুরিয়ার, অনলাইন স্টোর আর হিসাব পর্যন্ত ${num(lessons.length, "bn")}টি ছোট ভিডিও পাঠ, বাংলায়।`,
-    kicker: "টিউটোরিয়াল", heading: "ধাপে ধাপে শিখুন,", accent: "প্রতিটি পাঠ ৫ মিনিটের কম।",
+    heading: "ধাপে ধাপে শিখুন,", accent: "প্রতিটি পাঠ ৫ মিনিটের কম।",
     lead: `${num(lessons.length, "bn")}টি ভিডিও পাঠ, যে ক্রমে একজন সেলার কাজ শেখেন সেই ক্রমে। প্রতিটির সাথে লেখা গাইডও আছে।`,
     lesson: "পাঠ", minutes: "মিনিট",
     cta: "দেখলেন, এবার নিজে করুন", ctaLead: "অ্যাকাউন্ট খুলে প্রথম পাঠের মতো করে দোকান চালু করুন। ড্যাশবোর্ডের সাপোর্ট › টিউটোরিয়ালেও এই পাঠগুলো আছে।",
@@ -23,7 +23,7 @@ const t = {
   en: {
     title: `Tutorials: video guides to Uddokta Commerce | ${BRAND.en}`,
     description: `${lessons.length} short video lessons, from opening your store to products, landing pages, orders, couriers, your online store and your figures.`,
-    kicker: "Tutorials", heading: "Learn it step by step,", accent: "every lesson under 5 minutes.",
+    heading: "Learn it step by step,", accent: "every lesson under 5 minutes.",
     lead: `${lessons.length} video lessons in the order a seller learns the work. The videos are narrated in Bangla; each has a written guide in English.`,
     lesson: "Lesson", minutes: "min",
     cta: "Seen it? Now try it", ctaLead: "Open an account and set up your store like the first lesson. These lessons are also in the dashboard under Support › Tutorials.",
@@ -33,7 +33,7 @@ const alternates = { bn: tutorialsPath("bn"), en: tutorialsPath("en") };
 ---
 
 <Layout lang={lang} alternates={alternates} title={t.title} description={t.description}>
-  <PageHero kicker={t.kicker} title={t.heading} accent={t.accent} lead={t.lead} />
+  <PageHero title={t.heading} accent={t.accent} lead={t.lead} />
   <div class="section py-20 sm:py-28 space-y-20 sm:space-y-28">
     {topics.map((topic) => (
       <section id={topic.key} aria-labelledby={`topic-${topic.key}`}>

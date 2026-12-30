@@ -3,7 +3,9 @@
 import type { Lang } from "./site";
 
 type Pair = { bn: string; en: string };
+// "pos" is no console tool: the shop counter is in every plan, listed here so buyers see it on every card.
 export type ToolKey =
+  | "pos"
   | "onlineStore" | "customDomain" | "courierBooking" | "discounts" | "fakeOrderProtection"
   | "incompleteOrders" | "repeatSales" | "analytics" | "adTracking" | "api" | "liveSupport";
 
@@ -29,21 +31,21 @@ export const plans: Plan[] = [
     name: { bn: "ফ্রি", en: "Free" },
     tagline: { bn: "প্রথম পণ্য বিক্রি শুরু করতে", en: "To start selling your first product" },
     price: 0, orders: 50, products: 25, landingPages: 3, team: 1, storageMb: 300, buyerSms: 0,
-    tools: ["fakeOrderProtection", "incompleteOrders"],
+    tools: ["pos", "fakeOrderProtection", "incompleteOrders"],
   },
   {
     id: "starter",
     name: { bn: "স্টার্টার", en: "Starter" },
     tagline: { bn: "নিয়মিত অর্ডার আসা নতুন ব্যবসার জন্য", en: "For new businesses with regular orders" },
     price: 499, orders: 500, products: 200, landingPages: 15, team: 3, storageMb: 2048, buyerSms: 50,
-    tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "adTracking", "liveSupport"],
+    tools: ["pos", "onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking", "api", "liveSupport"],
   },
   {
     id: "growth",
     name: { bn: "গ্রোথ", en: "Growth" },
     tagline: { bn: "টিম আর নিজের ব্র্যান্ড নিয়ে বাড়তে থাকা ব্যবসার জন্য", en: "For growing brands with a team" },
     price: 999, orders: 1500, products: 300, landingPages: 50, team: 6, storageMb: 10240, buyerSms: 100,
-    tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking", "api", "liveSupport"],
+    tools: ["pos", "onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking", "api", "liveSupport"],
     popular: true,
   },
   {
@@ -51,7 +53,7 @@ export const plans: Plan[] = [
     name: { bn: "প্রো", en: "Pro" },
     tagline: { bn: "অনেক পণ্য আর বড় টিমের জন্য", en: "For large catalogues and bigger teams" },
     price: 1999, orders: 3000, products: 500, landingPages: 100, team: 15, storageMb: 30720, buyerSms: 200,
-    tools: ["onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking", "api", "liveSupport"],
+    tools: ["pos", "onlineStore", "customDomain", "courierBooking", "discounts", "fakeOrderProtection", "incompleteOrders", "repeatSales", "analytics", "adTracking", "api", "liveSupport"],
   },
 ];
 
@@ -60,7 +62,10 @@ export const plans: Plan[] = [
 // apps/storefront/src/plans.ts by hand.
 export const smsPacks = [{ texts: 500, price: 300 }, { texts: 1000, price: 550 }, { texts: 5000, price: 2500 }];
 
+// POS counter sales a month: a soft limit of their own, five times the orders (posLimit in the app's storefront/src/plans.ts).
+export const posLimit = (p: { orders: number }) => p.orders * 5;
 export const tools: { key: ToolKey; name: Pair; about: Pair }[] = [
+  { key: "pos", name: { bn: "পস কাউন্টার", en: "POS counter" }, about: { bn: "দোকানে বসে বিক্রি, বারকোড আর রসিদ, ইন্টারনেট ছাড়াও", en: "Sell in your shop with barcodes and receipts, without internet too" } },
   { key: "fakeOrderProtection", name: { bn: "ভুয়া অর্ডার থেকে সুরক্ষা", en: "Fake-order protection" }, about: { bn: "সন্দেহজনক নম্বর ব্লক, একই পণ্যে বারবার অর্ডার চিহ্নিত", en: "Block suspicious numbers, flag repeat orders" } },
   { key: "incompleteOrders", name: { bn: "অসম্পূর্ণ অর্ডার", en: "Incomplete orders" }, about: { bn: "যারা ফর্ম পূরণ করেও অর্ডার দেননি, তাদের কল করুন", en: "Call buyers who filled the form but did not order" } },
   { key: "onlineStore", name: { bn: "অনলাইন স্টোর", en: "Online store" }, about: { bn: "হোম, ক্যাটাগরি, সার্চ, কার্ট আর ক্রেতার অ্যাকাউন্ট", en: "Home, collections, search, cart and buyer accounts" } },
@@ -72,20 +77,6 @@ export const tools: { key: ToolKey; name: Pair; about: Pair }[] = [
   { key: "api", name: { bn: "এআই অ্যাপ আর REST API", en: "AI apps and REST API" }, about: { bn: "Claude বা ChatGPT দিয়ে দোকান চালান, বা নিজের সফটওয়্যার আর শিট জুড়ুন", en: "Run your store from Claude or ChatGPT, or connect your own software and sheets" } },
   { key: "liveSupport", name: { bn: "লাইভ সাপোর্ট চ্যাট", en: "Live support chat" }, about: { bn: "ড্যাশবোর্ড থেকেই উদ্যোক্তা টিমের সাথে চ্যাট, স্ক্রিনশটসহ", en: "Chat with the Uddokta team from the dashboard, with screenshots" } },
   { key: "customDomain", name: { bn: "নিজের ডোমেইন", en: "Own domain" }, about: { bn: "yourshop.com-এ আপনার স্টোর আর পেজ", en: "Your store and pages on yourshop.com" } },
-];
-
-// In every plan, free included.
-export const included: Pair[] = [
-  { bn: "অর্ডার ফর্মসহ ল্যান্ডিং পেজ বিল্ডার", en: "Landing page builder with order form" },
-  { bn: "অর্ডার ম্যানেজমেন্ট আর স্ট্যাটাস", en: "Order management and statuses" },
-  { bn: "দোকানে বিক্রির পস কাউন্টার, ইন্টারনেট ছাড়াও চলে", en: "POS counter for your shop, works without internet too" },
-  { bn: "পণ্য, ভ্যারিয়েন্ট, স্টক আর মিডিয়া গ্যালারি", en: "Products, variants, stock and media gallery" },
-  { bn: "নিজে ডেলিভারি আর ডেলিভারি চার্জের নিয়ম", en: "Self delivery and delivery charge rules" },
-  { bn: "বিকাশ, নগদ, রকেট বা ব্যাংকে অগ্রিম পেমেন্ট", en: "Advance payment by bKash, Nagad, Rocket or bank" },
-  { bn: "থার্মাল প্রিন্টারে বারকোডসহ লেবেল", en: "Barcode labels for thermal printers" },
-  { bn: "Shopify আর WooCommerce থেকে পণ্য ইমপোর্ট", en: "Product import from Shopify and WooCommerce" },
-  { bn: "পুরো ড্যাশবোর্ড বাংলা ও ইংরেজিতে", en: "The whole dashboard in Bangla and English" },
-  { bn: "প্রতি অর্ডারে কোনো কমিশন নেই", en: "No commission on any order" },
 ];
 
 const bnDigits = (s: string) => s.replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]);

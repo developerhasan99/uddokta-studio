@@ -1,13 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
+import Cta from "../components/Cta.astro";
 ---
 
 <Layout title="পাতাটি পাওয়া যায়নি | উদ্যোক্তা কমার্স">
-  <PageHero kicker="৪০৪" title="এই পাতাটি" accent="খুঁজে পাওয়া যায়নি" lead="লিংকটি হয়তো ভুল, অথবা পাতাটি সরিয়ে ফেলা হয়েছে। হোমপেজ থেকে আবার শুরু করুন।" class="pb-32 sm:pb-44">
+  <PageHero title="এই পাতাটি" accent="খুঁজে পাওয়া যায়নি" lead="লিংকটি হয়তো ভুল, অথবা পাতাটি সরিয়ে ফেলা হয়েছে। হোমপেজ থেকে আবার শুরু করুন।" class="pb-32 sm:pb-44">
     <div class="mt-10 flex flex-col sm:flex-row gap-3" data-reveal>
       <a href="/" class="btn btn-primary h-12 px-6 text-[15px]" data-magnetic>হোমপেজে যান</a>
       <a href="/blog/" class="btn btn-ghost-dark h-12 px-6 text-[15px]" data-magnetic>ব্লগ পড়ুন</a>
     </div>
   </PageHero>
+  <Cta lang="bn" title="আজ রাতেই প্রথম অর্ডার নিন।" lead="অ্যাকাউন্ট খুলুন, একটি পণ্য দিন, পেজের লিংক শেয়ার করুন।" />
 </Layout>

@@ -4,8 +4,11 @@
 
 /* Same values as the dashboard's tokens.css, so the site and the app look like one product. */
 :root {
-  --color-frame: oklch(14% 0 0); --color-frame-2: oklch(26% 0 0); --color-frame-3: oklch(32% 0 0);
-  --color-frame-ink: oklch(98% 0 0); --color-frame-muted: oklch(78% 0 0); --color-frame-rule: oklch(40% 0 0);
+  /* The dark stage: near-black with our green in it. */
+  --color-frame: #06110c; --color-frame-2: #15241c; --color-frame-3: #2a3b32;
+  --color-frame-ink: oklch(98% 0 0); --color-frame-muted: #a9b8af; --color-frame-rule: #22332a;
+  /* The site's own colours: deep leaf green, mustard-flower yellow and a cool pale page. */
+  --color-leaf: #053b26; --color-mustard: #f7bd1c; --color-mist: #eef1ed;
   --color-frame-active: oklch(80% 0.15 155);
 
   --color-paper: oklch(100% 0 0); --color-paper-2: oklch(97.5% 0.002 155); --color-paper-3: oklch(94.5% 0.003 155);
@@ -31,8 +34,8 @@ body {
   margin: 0;
   background: var(--color-paper);
   color: var(--color-ink);
-  font-family: Inter, "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
-  font-size: 15px;
+  font-family: "Anek Bangla", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+  font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -53,12 +56,14 @@ body {
   .btn-primary:active { background: linear-gradient(180deg, oklch(40% 0.12 155) 0%, oklch(45% 0.13 155) 100%); box-shadow: var(--shadow-btn-fill-pressed); }
   .btn-ghost-dark { background: transparent; color: var(--color-frame-ink); box-shadow: inset 0 0 0 1px var(--color-frame-3); }
   .btn-ghost-dark:hover { background: var(--color-frame-2); }
+  .btn-white { background: #fff; color: #06110c; box-shadow: none; }
+  .btn-lg { @apply h-[52px] px-7 text-[17px]; }
   .btn-sm { @apply h-8 px-3 text-[13px]; }
 
   .card { @apply rounded-card border border-rule bg-paper; box-shadow: var(--shadow-card); }
   .eyebrow { @apply inline-flex items-center gap-2 text-[13px] font-semibold text-primary; }
   .section { @apply max-w-site mx-auto px-4 sm:px-6; }
-  .section-title { @apply text-[26px] sm:text-[36px] leading-[1.25] font-bold tracking-tight text-ink; }
+  .section-title { @apply text-[30px] sm:text-[44px] leading-[1.15] font-normal text-ink; }
   .section-lead { @apply mt-3 text-[15px] sm:text-base text-muted max-w-2xl; }
 
   /* Status pills: small caps labels. Bangla has no capitals, so it keeps a readable size. */
@@ -71,13 +76,11 @@ body {
   .badge-plain { background: var(--color-paper-3); color: var(--color-ink-2); }
   .badge-soon { background: var(--color-ink-2); color: var(--color-paper); }
 
-  /* Landing page type: big, tight display headings and small monospace labels. Bangla keeps open spacing. */
-  .display { @apply text-[38px] sm:text-[60px] lg:text-[76px] leading-[1.04] font-semibold tracking-[-0.035em]; }
-  .display-sm { @apply text-[30px] sm:text-[44px] lg:text-[52px] leading-[1.08] font-semibold tracking-[-0.03em]; }
-  :lang(bn) .display, :lang(bn) .display-sm { line-height: 1.28; letter-spacing: -0.005em; }
-  .kicker { @apply inline-flex items-center gap-2.5 font-mono text-[11.5px] uppercase tracking-[.14em] text-muted; }
-  .kicker::before { content: ""; @apply w-1.5 h-1.5 rounded-full bg-primary; }
-  :lang(bn) .kicker { @apply font-sans text-[13.5px] normal-case tracking-normal; }
+  /* Big, light headings in Anek Bangla, which draws Bangla and Latin alike. */
+  .display { @apply text-[44px] sm:text-[68px] lg:text-[88px] leading-[1.02] font-light tracking-[-0.03em]; }
+  .display-sm { @apply text-[36px] sm:text-[52px] lg:text-[64px] leading-[1.05] font-light tracking-[-0.025em]; }
+  :lang(bn) .display, :lang(bn) .display-sm { line-height: 1.16; letter-spacing: -0.01em; }
+  .kicker { @apply text-[15px] font-medium text-muted; }
 
   /* Screenshot frames: a thin tray around the image, light or dark. */
   .shot { @apply p-1.5 rounded-[16px] border border-rule-strong; background: var(--color-paper-2); box-shadow: 0 30px 60px -30px oklch(20% 0.02 155 / 0.25); }
@@ -91,35 +94,22 @@ body {
 /* Landing page motion (src/scripts/motion.ts). */
 .motion [data-reveal], .motion [data-split], .motion [data-words], .motion [data-tilt] { visibility: hidden; }
 .split-line-mask { padding-bottom: .16em; margin-bottom: -.16em; }
-.site-header { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.site-header { transition: transform .45s cubic-bezier(.2,.7,.2,1), background-color .3s; }
+.site-header.is-over { background-color: transparent; }
 .site-header.is-hidden { transform: translateY(-100%); }
 
-/* Hero: a faint dot grid, lit around the pointer. */
-.spot { --mx: 50%; --my: 30%; }
-.dots { background-image: radial-gradient(oklch(100% 0 0 / .14) 1px, transparent 1px); background-size: 26px 26px; mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%); }
-.spot-light { background: radial-gradient(420px circle at var(--mx) var(--my), oklch(80% 0.15 155 / .14), transparent 70%); }
 .sheen { background: linear-gradient(105deg, transparent 40%, oklch(100% 0 0 / .1) 50%, transparent 60%) no-repeat; background-size: 250% 100%; }
 
 
-/* Blog article text */
-.article h2 { @apply text-2xl font-bold mt-10 mb-4 text-ink; }
-.article h3 { @apply text-xl font-bold mt-8 mb-3 text-ink; }
-.article p { @apply my-4 text-ink-2 leading-[1.85]; }
-.article ul, .article ol { @apply my-4 pl-6 text-ink-2; }
-.article ul { list-style: disc; }
-.article ol { list-style: decimal; }
-.article li { @apply my-1.5; }
-.article a { @apply text-primary underline; }
-.article blockquote { @apply my-6 border-l-4 border-primary bg-paper-2 px-5 py-4 rounded-r-box text-ink font-medium; }
-.article strong { @apply text-ink font-semibold; }
-.article table { @apply my-6 w-full border-collapse text-[15px] text-ink-2; display: block; overflow-x: auto; }
-.article th, .article td { @apply border border-rule px-3 py-2 text-left align-top; }
-.article th { @apply bg-paper-2 text-ink font-semibold; }
+/* ---- Home page cards (components/home). The app in them is always real: recordings (Screen.astro) or pictures. ---- */
+.stage { position: relative; border-radius: 36px 36px 0 0; margin-top: -36px; }
+.scene { position: relative; overflow: hidden; border-radius: 28px; }
+.scene h3 { font-size: 27px; line-height: 1.2; font-weight: 400; letter-spacing: -.012em; }
+.scene p.say { margin-top: 10px; font-size: 17px; line-height: 1.5; }
+@media (min-width: 1024px) { .scene h3 { font-size: 34px; } .scene p.say { font-size: 18px; } }
+.num { font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-/* Hero ribbon: quiet but readable grey on the dark band. */
-.marquee-word { color: oklch(62% 0 0); }
 
 /* Pricing: the billing period switch (Pricing.astro). One price block per period in each card; the checked radio
    shows its own, with no script. Monthly shows when nothing else is checked. */
