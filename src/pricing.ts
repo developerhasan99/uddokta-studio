@@ -78,6 +78,7 @@ export const tools: { key: ToolKey; name: Pair; about: Pair }[] = [
 export const included: Pair[] = [
   { bn: "অর্ডার ফর্মসহ ল্যান্ডিং পেজ বিল্ডার", en: "Landing page builder with order form" },
   { bn: "অর্ডার ম্যানেজমেন্ট আর স্ট্যাটাস", en: "Order management and statuses" },
+  { bn: "দোকানে বিক্রির পস কাউন্টার, ইন্টারনেট ছাড়াও চলে", en: "POS counter for your shop, works without internet too" },
   { bn: "পণ্য, ভ্যারিয়েন্ট, স্টক আর মিডিয়া গ্যালারি", en: "Products, variants, stock and media gallery" },
   { bn: "নিজে ডেলিভারি আর ডেলিভারি চার্জের নিয়ম", en: "Self delivery and delivery charge rules" },
   { bn: "বিকাশ, নগদ, রকেট বা ব্যাংকে অগ্রিম পেমেন্ট", en: "Advance payment by bKash, Nagad, Rocket or bank" },
