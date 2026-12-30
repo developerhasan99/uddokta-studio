@@ -190,7 +190,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
     bn: {
       title: "গোপনীয়তা নীতি",
       lead: "আমরা কোন তথ্য রাখি, কেন রাখি, কার সঙ্গে শেয়ার হয় আর কতদিন থাকে, এই পাতায় তা লেখা আছে।",
-      updated: "২৭ ডিসেম্বর ২০২৬",
+      updated: "৩০ ডিসেম্বর ২০২৬",
       sections: [
         { h: "১. এই নীতি কার জন্য", body: ul([
           "<strong>সেলার ও টিম:</strong> যাঁরা উদ্যোক্তা কমার্সে অ্যাকাউন্ট খোলেন। তাঁদের তথ্যের দায়িত্ব আমাদের।",
@@ -198,7 +198,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "<strong>ভিজিটর:</strong> যাঁরা uddokta.co ওয়েবসাইট দেখেন।",
         ]) },
         { h: "২. সেলারের যে তথ্য রাখি", body: ul([
-          "অ্যাকাউন্ট: নাম, ইমেইল, মোবাইল নম্বর, ভাষা আর পাসওয়ার্ড (পাসওয়ার্ড শুধু হ্যাশ আকারে, আসল পাসওয়ার্ড আমরা দেখতে পাই না)।",
+          "অ্যাকাউন্ট: নাম, ইমেইল, মোবাইল নম্বর, ভাষা, দিলে প্রোফাইল ছবি আর পাসওয়ার্ড (পাসওয়ার্ড শুধু হ্যাশ আকারে, আসল পাসওয়ার্ড আমরা দেখতে পাই না)।",
           "দোকান: নাম, লোগো, ঠিকানা, যোগাযোগ, চাইলে ট্রেড লাইসেন্স ও BIN নম্বর, টিমের সদস্য ও তাঁদের ভূমিকা।",
           "আপনার কাজ: পণ্য, কেনা দাম, ছবি, পেজ, মেনু, ডিসকাউন্ট, অর্ডার আর সেটিংস।",
           "বিলিং: প্ল্যান, পেমেন্টের পরিমাণ, মাধ্যম ও রেফারেন্স। কার্ড বা ব্যাংকের পাসওয়ার্ড আমরা কখনো নিই না।",
@@ -210,6 +210,8 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "অর্ডার: নাম, ফোন, ঠিকানা, পণ্য, দাম, ডেলিভারির ধরন আর নোট।",
           "অসম্পূর্ণ অর্ডার: ফোন নম্বর সঠিক হলে অর্ডার ফর্মে যা লেখা হয়েছে তা সেভ হয়, যাতে দোকান পরে যোগাযোগ করতে পারে। ৯০ দিন পর মুছে যায়।",
           "ক্রেতার অ্যাকাউন্ট (দোকান চালু রাখলে): মোবাইল নম্বর, নাম আর ঠিকানা। লগ ইন হয় নম্বরে পাঠানো এসএমএস কোড দিয়ে; কোড শুধু হ্যাশ আকারে থাকে, ১০ মিনিটে মেয়াদ শেষ, আর দোকানের মাসিক এসএমএস হিসাবের জন্য ৪০ দিন পর মুছে যায়।",
+          "পেমেন্ট: অর্ডারের পেমেন্টের পরিমাণ, মাধ্যম আর ক্রেতার দেওয়া ট্রানজেকশন আইডি।",
+          "রিভিউ: ক্রেতার নাম, স্টার, লেখা আর ছবি। এগুলো দোকানের পাতায় সবাই দেখতে পান।",
           "দোকান যে নম্বর ব্লক করে, সেই তালিকা।",
         ]) },
         { h: "৪. কেন ব্যবহার করি", body: ul([
@@ -242,7 +244,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "দোকান: কার্ট, ক্রেতার সাইন-ইন আর পাসওয়ার্ড দেওয়া দোকানে ঢোকার কুকি।",
           "ব্রাউজারের লোকাল স্টোরেজে ছোটখাটো পছন্দ: ভাষা, নোটিফিকেশনের শব্দ, সাম্প্রতিক রং, কপি করা সেকশন।",
           "দোকানে বিক্রির (POS) পেজ: পণ্যের তালিকা, চলতি ও থামিয়ে রাখা বিক্রি, আর ইন্টারনেট ছাড়া করা বিক্রি আমাদের সার্ভারে না পাঠানো পর্যন্ত, ক্রেতার নাম আর নম্বর দিলে সেগুলোসহ, ওই ডিভাইসের ব্রাউজারে থাকে।",
-        ]) + p("uddokta.co ওয়েবসাইট আর ড্যাশবোর্ডের সাইন-আপ পাতা আমাদের নিজের বিজ্ঞাপন আর ভিজিট মাপতে Google Analytics আর Meta পিক্সেলের কুকি ব্যবহার করে। সাইন-ইন করার পর ড্যাশবোর্ডে এগুলো চলে না। দোকানের পাতায় পিক্সেল থাকলে তা দোকানের নিজের সিদ্ধান্ত।") },
+        ]) + p("uddokta.co ওয়েবসাইট আমাদের নিজের বিজ্ঞাপন আর ভিজিট মাপতে Google Analytics আর Meta পিক্সেলের কুকি ব্যবহার করে। ড্যাশবোর্ডের সাইন-আপ পাতায় শুধু Meta পিক্সেল চলে। সাইন-ইন করার পর ড্যাশবোর্ডে এগুলো চলে না। দোকানের পাতায় পিক্সেল থাকলে তা দোকানের নিজের সিদ্ধান্ত।") },
         { h: "৮. নিরাপত্তা", body: ul([
           "সব সংযোগ HTTPS-এ। পাসওয়ার্ড, সেশন আর লিংক শুধু হ্যাশ আকারে রাখা হয়।",
           "প্রতিটি দোকানের তথ্য ডেটাবেস স্তরেই আলাদা, এক দোকান অন্য দোকানের তথ্য দেখতে পারে না। স্টাফ ভূমিকায় কেনা দাম লুকানো থাকে।",
@@ -252,7 +254,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
         { h: "৯. কতদিন রাখি", body: ul([
           "অ্যাকাউন্টের তথ্য: অ্যাকাউন্ট থাকা পর্যন্ত।",
           "দোকানের সব তথ্য ও ফাইল: দোকান থাকা পর্যন্ত। মুছে ফেলার অনুরোধের ৩০ দিন পর স্থায়ীভাবে মুছে যায়।",
-          "অসম্পূর্ণ অর্ডার: ৯০ দিন। ক্রেতার সেশন: ৩০ দিন। যাচাই কোড: ১০ মিনিট।",
+          "অসম্পূর্ণ অর্ডার: ৯০ দিন। ক্রেতার সেশন: ৩০ দিন। যাচাই কোড ১০ মিনিট কাজ করে; সেলারের কোড ব্যবহারের পর বা ১ দিন পর, আর ক্রেতার কোড ৪০ দিন পর মুছে যায়।",
           "পাঠানো ইমেইলের লেখা পাঠানোর পরই মুছে যায়। যে ঠিকানায় ইমেইল ফেরত আসে বা অভিযোগ হয়, সেটি আর ইমেইল না পাঠানোর তালিকায় থাকে।",
           "পেমেন্টের রেকর্ড: হিসাব আর আইনের প্রয়োজন যতদিন।",
           "ব্যাকআপে থাকা কপি নিয়মিত নতুন ব্যাকআপে বদলে যায়।",
@@ -270,7 +272,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
     en: {
       title: "Privacy policy",
       lead: "What we keep, why we keep it, who it goes to and how long it stays.",
-      updated: "27 December 2026",
+      updated: "30 December 2026",
       sections: [
         { h: "1. Who this covers", body: ul([
           "<strong>Sellers and their teams:</strong> people with an Uddokta Commerce account. We are responsible for their data.",
@@ -278,7 +280,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "<strong>Visitors:</strong> people browsing uddokta.co.",
         ]) },
         { h: "2. What we keep about sellers", body: ul([
-          "Account: name, email, mobile number, language and password (only as a hash; we cannot see the password itself).",
+          "Account: name, email, mobile number, language, a profile picture if you add one, and password (only as a hash; we cannot see the password itself).",
           "Store: name, logo, address, contact details, optional trade licence and BIN, team members and their roles.",
           "Your work: products, buying prices, images, pages, menus, discounts, orders and settings.",
           "Billing: plan, payment amounts, method and reference. We never ask for card or bank passwords.",
@@ -290,6 +292,8 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Orders: name, phone, address, products, prices, delivery option and notes.",
           "Incomplete orders: once a valid phone number is typed, what the buyer entered on the order form is saved so the store can follow up. It is deleted after 90 days.",
           "Buyer accounts (where the store offers them): mobile number, name and address. Buyers sign in with a code texted to their number; codes are kept only as a hash, expire in 10 minutes and are deleted after 40 days (they count the store's monthly texts).",
+          "Payments: the amount and method of an order's payments, and the transaction ID the buyer sends.",
+          "Reviews: the buyer's name, stars, words and photos. These are public on the store's pages.",
           "Numbers the store has blocked.",
         ]) },
         { h: "4. Why we use it", body: ul([
@@ -322,7 +326,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Stores: cookies for the cart, buyer sign-in and entry to password-protected stores.",
           "Small preferences in your browser's local storage: language, notification sound, recent colours, copied sections.",
           "Point of sale: the product list, open and held sales, and sales made without internet until they are sent to our servers, with the buyer's name and number if entered, stay in that device's browser.",
-        ]) + p("The uddokta.co website and the dashboard's sign-up page use Google Analytics and Meta Pixel cookies to measure our own ads and visits. They do not run in the dashboard once you are signed in. A pixel on a store's pages is that store's choice.") },
+        ]) + p("The uddokta.co website uses Google Analytics and Meta Pixel cookies to measure our own ads and visits. The dashboard's sign-up page uses only the Meta Pixel. Neither runs in the dashboard once you are signed in. A pixel on a store's pages is that store's choice.") },
         { h: "8. Security", body: ul([
           "Every connection uses HTTPS. Passwords, sessions and links are stored only as hashes.",
           "Each store's data is separated in the database itself, so one store cannot reach another's. Buying prices are hidden from staff roles.",
@@ -332,7 +336,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
         { h: "9. How long we keep it", body: ul([
           "Account details: as long as the account exists.",
           "Everything in a store, files included: as long as the store exists; deleted for good 30 days after a deletion request.",
-          "Incomplete orders: 90 days. Buyer sessions: 30 days. Verification codes: 10 minutes.",
+          "Incomplete orders: 90 days. Buyer sessions: 30 days. Verification codes work for 10 minutes; sellers' codes are deleted once used or after 1 day, buyers' codes after 40 days.",
           "Email text is cleared once sent. Addresses that bounce or complain stay on a do-not-email list.",
           "Payment records: as long as accounting and the law require.",
           "Copies in backups are replaced as new backups are made.",
@@ -412,7 +416,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
     bn: {
       title: "পার্টনার প্রোগ্রামের শর্ত",
       lead: "উদ্যোক্তা কমার্সের রেফারেল ও পার্টনারশিপ প্রোগ্রামে কে যোগ দিতে পারে, কী থেকে আয় হয়, কখন টাকা পাওয়া যায় আর কী মানতে হয়।",
-      updated: "২৯ ডিসেম্বর ২০২৬",
+      updated: "৩০ ডিসেম্বর ২০২৬",
       sections: [
         { h: "১. কে যোগ দিতে পারে", body: p(
           "প্রোগ্রামে যোগ দেওয়া হয় হাতে হাতে অনুমোদনের মাধ্যমে, সাইন-আপ করে নয়। আবেদন করতে হয় ড্যাশবোর্ডের প্রোফাইল › পার্টনার থেকে। আমরা শুধু তাঁদেরই টাকা দিই, যাঁদের আমরা অনুমোদন করেছি।",
@@ -442,7 +446,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "<strong>দুটোতেই:</strong> হস্তান্তরের আগে কখনো নয়।",
           "<strong>রেফারেল:</strong> ক্লায়েন্টের পেমেন্ট আমরা রেকর্ড করামাত্র পাওনা হয়, হস্তান্তর পরে হলে হস্তান্তরের দিন। ৯০ দিনেও হস্তান্তর না হলে কমিশন বাতিল।",
           "<strong>পার্টনারশিপ:</strong> পেমেন্টের ৩০ দিন পর, তবে তখনও দোকান প্ল্যানে থাকলে, পার্টনার টিমে থাকলে, আর দোকান অন্তত একটি আসল অর্ডার পেলে (টিমের নিজের টেস্ট অর্ডার ধরা হয় না)। নইলে বাতিল, কারণসহ।",
-          "পেমেন্ট ফেরত হলে, বা অপব্যবহারের কারণে দোকান সাসপেন্ড হলে কমিশন নেই। আমাদের রিফান্ড নীতিতে সাধারণত ফেরত হয় না, তাই এটা বিরল।",
+          "পেমেন্ট ফেরত হলে, বা অপব্যবহারের কারণে দোকান সাসপেন্ড হলে কমিশন নেই। রিফান্ড শুধু আমাদের <a href=\"/refund/\">রিফান্ড নীতিতে</a> লেখা অল্প কিছু ক্ষেত্রে হয়, তাই এটা বিরল।",
           "বাতিল হলে কারণ লেখা থাকে, আর আপনি নিজের অ্যাকাউন্টে তা দেখতে পাবেন।",
         ]) },
         { h: "৬. কীভাবে টাকা পাবেন", body: p(
@@ -466,7 +470,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
     en: {
       title: "Partner programme terms",
       lead: "Who can join the Uddokta Commerce referral and partnership programme, what earns, when you are paid and what you agree to.",
-      updated: "29 December 2026",
+      updated: "30 December 2026",
       sections: [
         { h: "1. Who can join", body: p(
           "People join by approval, not by signing up. Apply from Profile › Partners in the dashboard. We pay only people we have approved.",
@@ -496,7 +500,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "<strong>Both:</strong> never before the hand-over.",
           "<strong>Referral:</strong> due as soon as we record the payment, or at the hand-over if that comes later. If the hand-over has not happened after 90 days, the commission is cancelled.",
           "<strong>Partnership:</strong> 30 days after the payment, if the store is still on the plan, you are still on its team, and it has taken at least one real order (the team's own test orders do not count). Otherwise it is cancelled, with the reason recorded.",
-          "No commission if the payment is refunded or the store is suspended for abuse. Our refund policy has no refunds, so this should be rare.",
+          "No commission if the payment is refunded or the store is suspended for abuse. We refund only in the few cases listed in our <a href=\"/en/refund/\">Refund policy</a>, so this should be rare.",
           "A cancelled commission has its reason written down, and you can see it in your account.",
         ]) },
         { h: "6. How we pay", body: p(
