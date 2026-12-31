@@ -20,6 +20,7 @@ Click any figure to show it on the chart: this period solid, the period before d
 - **Order journey**: how many were confirmed, sent, delivered; how many cancelled or returned, and how long each step usually takes.
 - **Customers**: first-time and returning buyers.
 - **Top products**: delivered sales, units, profit and returns. **All products** opens the full list.
+- **From visit to order**: how many people came to your store, how many began an order and how many placed one. See **Visits and order rate** below.
 - **Landing pages**: orders, delivered sales, profit and returns of each page.
 - **Ad campaigns**: orders, delivered sales and profit from each campaign. See **Which ad brought the order** below.
 - **Where orders are lost**: products and pages whose orders were cancelled or came back, with the reason given most.
@@ -36,6 +37,14 @@ Click any figure to show it on the chart: this period solid, the period before d
 A report shows only when it has something to show. With fewer than 10 finished orders you see the count (1 of 3) instead of a percent.
 
 **Home** also has a short summary of the last 14 days.
+
+## Visits and order rate
+Each landing page and product page shows its visits, how many began an order (or added the product to the cart), and the **order rate**: orders out of visits.
+
+- Many visits, few begin an order: look again at the price, pictures and offer.
+- Many begin, few finish: look at the delivery charge and at how much the form asks.
+
+Someone who comes back on the same day counts as one visit; on another day, as a new one. Counting began on the day this was released, so earlier days are not there. Your own visits to the live store count too; previews do not.
 
 ## Every product, and how long stock lasts
 On **Top products** press **All products**. See the list by product, option or collection, and sort it:

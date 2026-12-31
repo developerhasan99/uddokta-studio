@@ -190,7 +190,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
     bn: {
       title: "গোপনীয়তা নীতি",
       lead: "আমরা কোন তথ্য রাখি, কেন রাখি, কার সঙ্গে শেয়ার হয় আর কতদিন থাকে, এই পাতায় তা লেখা আছে।",
-      updated: "৩০ ডিসেম্বর ২০২৬",
+      updated: "১ জানুয়ারি ২০২৭",
       sections: [
         { h: "১. এই নীতি কার জন্য", body: ul([
           "<strong>সেলার ও টিম:</strong> যাঁরা উদ্যোক্তা কমার্সে অ্যাকাউন্ট খোলেন। তাঁদের তথ্যের দায়িত্ব আমাদের।",
@@ -209,6 +209,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
         { h: "৩. ক্রেতার যে তথ্য দোকানের হয়ে রাখি", body: ul([
           "অর্ডার: নাম, ফোন, ঠিকানা, পণ্য, দাম, ডেলিভারির ধরন আর নোট; অর্ডার বাতিল হলে বা ফেরত এলে দোকান চাইলে যে কারণ বেছে দেয়, সেটিও।",
           "বিজ্ঞাপনের লিংক: দোকানের বিজ্ঞাপন থেকে এসে ৭ দিনের মধ্যে অর্ডার করলে লিংকে থাকা মাধ্যম, ক্যাম্পেইন আর বিজ্ঞাপনের নাম অর্ডারের সঙ্গে থাকে, যাতে দোকান জানতে পারে কোন বিজ্ঞাপন থেকে অর্ডার এসেছে। অর্ডার না করলে এটি শুধু ক্রেতার ব্রাউজারের কুকিতে থাকে, আমাদের ডেটাবেসে নয়।",
+          "ভিজিটের সংখ্যা: দোকান, ল্যান্ডিং পেজ আর পণ্যের পাতা দিনে কতবার দেখা হয়েছে আর কতজন অর্ডার শুরু করেছেন, শুধু সেই মোট সংখ্যা। কে দেখেছেন তা রাখি না: নাম, ফোন, ইন্টারনেট ঠিকানা বা শনাক্তকারী নম্বর থাকে না।",
           "অসম্পূর্ণ অর্ডার: ফোন নম্বর সঠিক হলে অর্ডার ফর্মে যা লেখা হয়েছে তা সেভ হয়, যাতে দোকান পরে যোগাযোগ করতে পারে। ৯০ দিন পর মুছে যায়।",
           "ক্রেতার অ্যাকাউন্ট (দোকান চালু রাখলে): মোবাইল নম্বর, নাম আর ঠিকানা। লগ ইন হয় নম্বরে পাঠানো এসএমএস কোড দিয়ে; কোড শুধু হ্যাশ আকারে থাকে, ১০ মিনিটে মেয়াদ শেষ, আর দোকানের মাসিক এসএমএস হিসাবের জন্য ৪০ দিন পর মুছে যায়।",
           "পেমেন্ট: অর্ডারের পেমেন্টের পরিমাণ, মাধ্যম আর ক্রেতার দেওয়া ট্রানজেকশন আইডি।",
@@ -245,6 +246,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "ড্যাশবোর্ড: সাইন-ইন রাখার একটি কুকি।",
           "দোকান: কার্ট, ক্রেতার সাইন-ইন আর পাসওয়ার্ড দেওয়া দোকানে ঢোকার কুকি।",
           "দোকানের বিজ্ঞাপনের লিংক থেকে এলে: লিংকের মাধ্যম, ক্যাম্পেইন আর বিজ্ঞাপনের নাম মনে রাখার একটি কুকি, ৭ দিন থাকে। এতে ক্রেতার নাম, ফোন বা কোনো শনাক্তকারী নম্বর থাকে না।",
+          "দোকানের পাতা: আজ কোন কোন পাতা গোনা হয়েছে তা ব্রাউজারের লোকাল স্টোরেজে থাকে, যাতে একজনকে দিনে একবারই গোনা যায়। পরের দিন এলে তা নতুন করে শুরু হয়। তালিকাটি আমাদের কাছে আসে না।",
           "ব্রাউজারের লোকাল স্টোরেজে ছোটখাটো পছন্দ: ভাষা, নোটিফিকেশনের শব্দ, সাম্প্রতিক রং, কপি করা সেকশন।",
           "দোকানে বিক্রির (POS) পেজ: পণ্যের তালিকা, চলতি ও থামিয়ে রাখা বিক্রি, আর ইন্টারনেট ছাড়া করা বিক্রি আমাদের সার্ভারে না পাঠানো পর্যন্ত, ক্রেতার নাম আর নম্বর দিলে সেগুলোসহ, ওই ডিভাইসের ব্রাউজারে থাকে।",
         ]) + p("uddokta.co ওয়েবসাইট আমাদের নিজের বিজ্ঞাপন আর ভিজিট মাপতে Google Analytics আর Meta পিক্সেলের কুকি ব্যবহার করে। ড্যাশবোর্ডের সাইন-আপ পাতায় শুধু Meta পিক্সেল চলে। সাইন-ইন করার পর ড্যাশবোর্ডে এগুলো চলে না। দোকানের পাতায় পিক্সেল থাকলে তা দোকানের নিজের সিদ্ধান্ত।") },
@@ -258,6 +260,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "অ্যাকাউন্টের তথ্য: অ্যাকাউন্ট থাকা পর্যন্ত।",
           "দোকানের সব তথ্য ও ফাইল: দোকান থাকা পর্যন্ত। মুছে ফেলার অনুরোধের ৩০ দিন পর স্থায়ীভাবে মুছে যায়।",
           "অসম্পূর্ণ অর্ডার: ৯০ দিন। ক্রেতার সেশন: ৩০ দিন। যাচাই কোড ১০ মিনিট কাজ করে; সেলারের কোড ব্যবহারের পর বা ১ দিন পর, আর ক্রেতার কোড ৪০ দিন পর মুছে যায়।",
+          "ভিজিটের মোট সংখ্যা: ৪০০ দিন। এতে কারও পরিচয় নেই, তাই দোকান মুছে ফেললেও এই সময় পর্যন্ত থাকে।",
           "পাঠানো ইমেইলের লেখা পাঠানোর পরই মুছে যায়। যে ঠিকানায় ইমেইল ফেরত আসে বা অভিযোগ হয়, সেটি আর ইমেইল না পাঠানোর তালিকায় থাকে।",
           "পেমেন্টের রেকর্ড: হিসাব আর আইনের প্রয়োজন যতদিন।",
           "ব্যাকআপে থাকা কপি নিয়মিত নতুন ব্যাকআপে বদলে যায়।",
@@ -275,7 +278,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
     en: {
       title: "Privacy policy",
       lead: "What we keep, why we keep it, who it goes to and how long it stays.",
-      updated: "30 December 2026",
+      updated: "1 January 2027",
       sections: [
         { h: "1. Who this covers", body: ul([
           "<strong>Sellers and their teams:</strong> people with an Uddokta Commerce account. We are responsible for their data.",
@@ -294,6 +297,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
         { h: "3. What we keep about buyers, for the store", body: ul([
           "Orders: name, phone, address, products, prices, delivery option and notes, and, if the store chooses to record it, why an order was cancelled or returned.",
           "Ad links: when a buyer comes from a store's ad and orders within 7 days, the source, campaign and ad names in that link are kept with the order, so the store knows which ad brought it. If they do not order, these stay only in a cookie in the buyer's browser, not in our database.",
+          "Visit counts: how many times a day a store, landing page or product page was opened and how many began an order, as totals only. We do not keep who visited: no name, phone, internet address or identifying number.",
           "Incomplete orders: once a valid phone number is typed, what the buyer entered on the order form is saved so the store can follow up. It is deleted after 90 days.",
           "Buyer accounts (where the store offers them): mobile number, name and address. Buyers sign in with a code texted to their number; codes are kept only as a hash, expire in 10 minutes and are deleted after 40 days (they count the store's monthly texts).",
           "Payments: the amount and method of an order's payments, and the transaction ID the buyer sends.",
@@ -330,6 +334,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Dashboard: one cookie that keeps you signed in.",
           "Stores: cookies for the cart, buyer sign-in and entry to password-protected stores.",
           "Arriving from a store's ad link: one cookie that remembers the source, campaign and ad names in the link for 7 days. It holds no name, phone or identifying number.",
+          "Store pages: which pages were counted today, in the browser's local storage, so one person counts once a day. It starts afresh on the next day they visit, and the list is never sent to us.",
           "Small preferences in your browser's local storage: language, notification sound, recent colours, copied sections.",
           "Point of sale: the product list, open and held sales, and sales made without internet until they are sent to our servers, with the buyer's name and number if entered, stay in that device's browser.",
         ]) + p("The uddokta.co website uses Google Analytics and Meta Pixel cookies to measure our own ads and visits. The dashboard's sign-up page uses only the Meta Pixel. Neither runs in the dashboard once you are signed in. A pixel on a store's pages is that store's choice.") },
@@ -343,6 +348,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Account details: as long as the account exists.",
           "Everything in a store, files included: as long as the store exists; deleted for good 30 days after a deletion request.",
           "Incomplete orders: 90 days. Buyer sessions: 30 days. Verification codes work for 10 minutes; sellers' codes are deleted once used or after 1 day, buyers' codes after 40 days.",
+          "Visit totals: 400 days. They identify nobody, so they stay for that time even after a store is deleted.",
           "Email text is cleared once sent. Addresses that bounce or complain stay on a do-not-email list.",
           "Payment records: as long as accounting and the law require.",
           "Copies in backups are replaced as new backups are made.",
