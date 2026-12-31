@@ -7,6 +7,12 @@ Buyers choose a delivery option on the order form, and its charge is added to th
 4. Keep **Show on order form** on. Drag to reorder; the first shows first on the order form.
 5. **Save**.
 
+## Areas it covers
+In each option's **Areas it covers**, choose Dhaka city, any districts, or **Everywhere else**. The order form shows no delivery charge until the buyer chooses a district (and the thana, for Dhaka); then the right option is chosen for them and the others are hidden, so nobody outside Dhaka orders at the inside-Dhaka charge.
+- **Dhaka city** leaves out Savar, Keraniganj, Dhamrai, Dohar and Nawabganj. To give those their own charge, add an option with **Dhaka (whole district)**.
+- An option with no areas can be chosen by every buyer, like picking up from your shop.
+- With the plain address box, buyers choose the option themselves.
+
 ## Free delivery
 Each option can have conditions; delivery is free when any one is met:
 - **When the order reaches an amount**: like ৳2,000 or more (before any coupon).
@@ -25,6 +31,11 @@ For example, a ৳80 charge covering 1 kg with ৳20 for each extra kilogram: a 
 
 ## Products that need no delivery
 For things like a course, an e-book or a service, turn off **This product is delivered** on its page. Buyers ordering only such products see no delivery choice and pay no delivery charge. Once the order is confirmed, mark it **Delivered** straight away; no courier is needed. Bought together with other products, only those are charged for delivery.
+
+## Address box
+Under **Address box** on the same page, choose how buyers give their address:
+- **Address with suggestions**: typing a village or area brings up suggestions, and choosing one fills in the thana and district. Buyers can also choose them by hand; both are required.
+- **Plain address**: one box where buyers type the full address themselves.
 
 ## Remember
 - At least one option must stay on, so the last one cannot be turned off or deleted.

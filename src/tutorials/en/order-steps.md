@@ -29,3 +29,5 @@ Orders only move forward: new to confirmed, on hold or cancelled; on hold to con
 
 ## Cancels and returns
 When an order is cancelled or returned, exactly the stock it took comes back. A cancel cannot be undone, so be sure before you press it.
+
+The order page then asks **why**: no answer, fake order, price, changed their mind, product problem or other. It is optional, and you can add or change it later. [Analytics](/en/tutorials/analytics/) shows which reasons come up most, and for which products.

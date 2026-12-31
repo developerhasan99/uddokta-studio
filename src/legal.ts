@@ -23,7 +23,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
     bn: {
       title: "ব্যবহারের শর্তাবলী",
       lead: "উদ্যোক্তা কমার্সে অ্যাকাউন্ট খুললে বা দোকান চালালে এই শর্তগুলো মেনে নিচ্ছেন বলে ধরা হবে। সহজ ভাষায় লিখেছি, তবু কোথাও প্রশ্ন থাকলে আমাদের জানান।",
-      updated: "৩০ ডিসেম্বর ২০২৬",
+      updated: "১ জানুয়ারি ২০২৭",
       sections: [
         { h: "১. এই শর্ত কার জন্য", body: p(
           "উদ্যোক্তা কমার্স (এখানে “আমরা”) অনলাইন সেলারদের জন্য সফটওয়্যার: ড্যাশবোর্ড (admin.uddokta.co), ল্যান্ডিং পেজ, অনলাইন স্টোর, অর্ডার, কুরিয়ার বুকিং আর সংশ্লিষ্ট টুল। যিনি অ্যাকাউন্ট খোলেন, দোকানের মালিক এবং দোকানের টিমের সদস্য (এখানে “আপনি”), সবার জন্য এই শর্ত প্রযোজ্য।",
@@ -105,7 +105,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
     en: {
       title: "Terms of service",
       lead: "By creating an account or running a store on Uddokta Commerce, you agree to these terms. We have kept them plain; if anything is unclear, ask us.",
-      updated: "30 December 2026",
+      updated: "1 January 2027",
       sections: [
         { h: "1. Who these terms cover", body: p(
           "Uddokta Commerce (“we”) is software for online sellers: the dashboard (admin.uddokta.co), landing pages, online stores, orders, courier booking and related tools. These terms apply to everyone who creates an account, every store owner and every team member (“you”).",
@@ -207,7 +207,8 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "পার্টনার প্রোগ্রাম: অনুমোদিত রেফারার বা পার্টনারের পেআউটের তথ্য (মাধ্যম ও নম্বর বা ব্যাংকের তথ্য) আর কমিশনের রেকর্ড হিসাব ও পেআউটের জন্য রাখি; পুরোনো পেআউটের তথ্য কার্যক্রমের লগে ঢাকা (masked) আকারে থাকে।",
         ]) },
         { h: "৩. ক্রেতার যে তথ্য দোকানের হয়ে রাখি", body: ul([
-          "অর্ডার: নাম, ফোন, ঠিকানা, পণ্য, দাম, ডেলিভারির ধরন আর নোট।",
+          "অর্ডার: নাম, ফোন, ঠিকানা, পণ্য, দাম, ডেলিভারির ধরন আর নোট; অর্ডার বাতিল হলে বা ফেরত এলে দোকান চাইলে যে কারণ বেছে দেয়, সেটিও।",
+          "বিজ্ঞাপনের লিংক: দোকানের বিজ্ঞাপন থেকে এসে ৭ দিনের মধ্যে অর্ডার করলে লিংকে থাকা মাধ্যম, ক্যাম্পেইন আর বিজ্ঞাপনের নাম অর্ডারের সঙ্গে থাকে, যাতে দোকান জানতে পারে কোন বিজ্ঞাপন থেকে অর্ডার এসেছে। অর্ডার না করলে এটি শুধু ক্রেতার ব্রাউজারের কুকিতে থাকে, আমাদের ডেটাবেসে নয়।",
           "অসম্পূর্ণ অর্ডার: ফোন নম্বর সঠিক হলে অর্ডার ফর্মে যা লেখা হয়েছে তা সেভ হয়, যাতে দোকান পরে যোগাযোগ করতে পারে। ৯০ দিন পর মুছে যায়।",
           "ক্রেতার অ্যাকাউন্ট (দোকান চালু রাখলে): মোবাইল নম্বর, নাম আর ঠিকানা। লগ ইন হয় নম্বরে পাঠানো এসএমএস কোড দিয়ে; কোড শুধু হ্যাশ আকারে থাকে, ১০ মিনিটে মেয়াদ শেষ, আর দোকানের মাসিক এসএমএস হিসাবের জন্য ৪০ দিন পর মুছে যায়।",
           "পেমেন্ট: অর্ডারের পেমেন্টের পরিমাণ, মাধ্যম আর ক্রেতার দেওয়া ট্রানজেকশন আইডি।",
@@ -243,6 +244,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
         { h: "৭. কুকি ও ব্রাউজারে রাখা তথ্য", body: ul([
           "ড্যাশবোর্ড: সাইন-ইন রাখার একটি কুকি।",
           "দোকান: কার্ট, ক্রেতার সাইন-ইন আর পাসওয়ার্ড দেওয়া দোকানে ঢোকার কুকি।",
+          "দোকানের বিজ্ঞাপনের লিংক থেকে এলে: লিংকের মাধ্যম, ক্যাম্পেইন আর বিজ্ঞাপনের নাম মনে রাখার একটি কুকি, ৭ দিন থাকে। এতে ক্রেতার নাম, ফোন বা কোনো শনাক্তকারী নম্বর থাকে না।",
           "ব্রাউজারের লোকাল স্টোরেজে ছোটখাটো পছন্দ: ভাষা, নোটিফিকেশনের শব্দ, সাম্প্রতিক রং, কপি করা সেকশন।",
           "দোকানে বিক্রির (POS) পেজ: পণ্যের তালিকা, চলতি ও থামিয়ে রাখা বিক্রি, আর ইন্টারনেট ছাড়া করা বিক্রি আমাদের সার্ভারে না পাঠানো পর্যন্ত, ক্রেতার নাম আর নম্বর দিলে সেগুলোসহ, ওই ডিভাইসের ব্রাউজারে থাকে।",
         ]) + p("uddokta.co ওয়েবসাইট আমাদের নিজের বিজ্ঞাপন আর ভিজিট মাপতে Google Analytics আর Meta পিক্সেলের কুকি ব্যবহার করে। ড্যাশবোর্ডের সাইন-আপ পাতায় শুধু Meta পিক্সেল চলে। সাইন-ইন করার পর ড্যাশবোর্ডে এগুলো চলে না। দোকানের পাতায় পিক্সেল থাকলে তা দোকানের নিজের সিদ্ধান্ত।") },
@@ -290,7 +292,8 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Partner programme: payout details (method and number or bank details) and commission records for approved referrers and partners, kept for payment and accounting; old payout details stay in the activity log, masked.",
         ]) },
         { h: "3. What we keep about buyers, for the store", body: ul([
-          "Orders: name, phone, address, products, prices, delivery option and notes.",
+          "Orders: name, phone, address, products, prices, delivery option and notes, and, if the store chooses to record it, why an order was cancelled or returned.",
+          "Ad links: when a buyer comes from a store's ad and orders within 7 days, the source, campaign and ad names in that link are kept with the order, so the store knows which ad brought it. If they do not order, these stay only in a cookie in the buyer's browser, not in our database.",
           "Incomplete orders: once a valid phone number is typed, what the buyer entered on the order form is saved so the store can follow up. It is deleted after 90 days.",
           "Buyer accounts (where the store offers them): mobile number, name and address. Buyers sign in with a code texted to their number; codes are kept only as a hash, expire in 10 minutes and are deleted after 40 days (they count the store's monthly texts).",
           "Payments: the amount and method of an order's payments, and the transaction ID the buyer sends.",
@@ -326,6 +329,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
         { h: "7. Cookies and browser storage", body: ul([
           "Dashboard: one cookie that keeps you signed in.",
           "Stores: cookies for the cart, buyer sign-in and entry to password-protected stores.",
+          "Arriving from a store's ad link: one cookie that remembers the source, campaign and ad names in the link for 7 days. It holds no name, phone or identifying number.",
           "Small preferences in your browser's local storage: language, notification sound, recent colours, copied sections.",
           "Point of sale: the product list, open and held sales, and sales made without internet until they are sent to our servers, with the buyer's name and number if entered, stay in that device's browser.",
         ]) + p("The uddokta.co website uses Google Analytics and Meta Pixel cookies to measure our own ads and visits. The dashboard's sign-up page uses only the Meta Pixel. Neither runs in the dashboard once you are signed in. A pixel on a store's pages is that store's choice.") },

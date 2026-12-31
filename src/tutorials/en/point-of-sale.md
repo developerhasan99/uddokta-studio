@@ -37,6 +37,6 @@ Keep selling. Sales are kept on this device and sent by themselves when the inte
 POS settings (owners and admins) has four pages in its left menu. **Selling**: the warehouse every counter starts with, round off, printing on save, a sound on scan and whether clicking the empty search box lists products. **Payments**: which payment methods the counter offers and whether a sale left due needs a customer. **Staff**: whether staff may change prices and how much they may take off. **Receipt**: an editor like Settings › Invoices and labels, with a live preview beside it. Choose 80 or 58 mm paper, the Classic, Bold or Minimal design and the text size; choose what prints (logo and its width, address, phone, customer, savings, payments, note, the invoice number as a barcode); write a top line and a bottom note; then print a test receipt.
 
 ## Invoices
-POS invoices lists every counter sale with its own number (such as POS-0001), apart from online orders. Reprint a receipt there, or open an invoice to record a payment or mark it returned; a return puts the stock back.
+POS invoices lists every counter sale with its own number (such as POS-0001), apart from online orders. Reprint a receipt there, or open an invoice to record a payment or mark it returned; a return puts the stock back. Wrong customer? Press the pencil beside **Customer** on the invoice, find a past customer or type a name and mobile number, and save. Any due moves to that number.
 
 Counter sales have their own monthly limit, five times your plan's orders, and never use up your online orders.

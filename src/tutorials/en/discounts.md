@@ -16,7 +16,7 @@ Discounts come two ways: a **Code** (buyers type it in the order form, like EID1
 6. Set start and end dates and **Save**.
 
 ## Automatic offers
-The same, but choose **Automatic** and give an **Offer title**, like "Buy 2 get 1 free". Buyers see it on the order form; no code needed.
+The same, but choose **Automatic** and give an **Offer title**, like "Buy 2 get 1 free". Buyers see it on the product page and the order form, and the amount off in the cart and checkout; no code needed.
 
 ## How many apply
 Each order gets one discount: the buyer's code or the best running automatic one, whichever saves more. A code that does not apply (wrong, off, expired, conditions not met) is refused on the form. No discount adds to a pack offer.
@@ -29,28 +29,33 @@ Each order gets one discount: the buyer's code or the best running automatic one
 > Orders you record can take a coupon too: **Add coupon** on New order.
 
 ## Make a pack offer
-A pack offer sells one product in packs at their own prices, like "1 for ৳590, 2 for ৳1,050, 3 with free delivery". Buyers pick a pack as a card on the order form. Buyers who see a cheaper price per piece often take two or three, so your average order grows.
+A pack offer sells one product in packs at their own prices, like "1 for ৳590, 2 for ৳1,050, 3 with free delivery". Buyers pick a pack as a card on the product page or the order form. Buyers who see a cheaper price per piece often take two or three, so your average order grows.
 
 1. Open Discounts › Offers and press **New offer**.
-2. Name the offer (only your team sees it), like "Eid T-shirt packs".
-3. Choose the product.
-4. Under **Quick start**, press "1, 2, 3 pieces" or "Buy 2 get 1 free", or build your own with **Add pack** (up to 6).
+2. Choose the product.
+3. Name the offer (only your team sees it), like "Eid T-shirt packs".
+4. Under **Quick start**, press "1, 2, 3 pieces", "Buy 1 get 1 free" or "Buy 2 get 1 free", or build your own with **Add pack** (up to 6).
 
 ## Each pack
+Each pack is a row: change its pieces with − and +, drag it by the handle to reorder, and press its name to open the rest.
+
 - **Name (buyers see it)** and **Badge** (optional, like "Most popular").
 - **Pieces**: 1 to 10.
-- **Price** four ways: total price, percent off, taka off, or per piece.
+- **Price** five ways: total price, percent off, taka off, per piece, or free pieces (the cheapest ones picked are free).
 - **Chosen at first**: the one you most want to sell.
 - **Free delivery** for this pack.
 - **Pick size/colour for each piece**: one M and one L, for example.
 
 **What buyers see** on the right shows at once how much each pack saves.
 
-## Put it on a page
+## Where buyers see it
+While the offer is on, the product's page in your online store shows the packs by itself, in place of the quantity. The pack goes into the cart at its own price. If a product has several offers on, the newest one shows.
+
+On a landing page:
 1. In the landing page editor, select the order form.
 2. In the Content tab, under the product, choose this offer in **Offer**.
 3. Save and publish.
 
 > The order lists products at regular prices, with the pack's saving on its own "Offer" line. The store always works out the total itself. Coupons and other discounts do not add to a pack.
 
-If you delete an offer, forms that used it sell the product plainly; past orders stay as they were.
+If you delete an offer, the product's page and forms that used it sell the product plainly; past orders stay as they were.
