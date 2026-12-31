@@ -43,7 +43,7 @@ const org = {
   url: new URL(lang === "en" ? "/en/" : "/", Astro.site).href,
   logo: new URL("/favicon.png", Astro.site).href,
   email: EMAIL,
-  sameAs: SOCIAL,
+  sameAs: SOCIAL.map((s) => s.url),
   contactPoint: { "@type": "ContactPoint", telephone: PHONE_TEL, contactType: "sales", areaServed: "BD", availableLanguage: ["bn", "en"] },
 };
 ---

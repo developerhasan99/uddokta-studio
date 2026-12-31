@@ -11,8 +11,13 @@ export const EMAIL = "hello@uddokta.co";
 export type Lang = "bn" | "en";
 export const BRAND = { bn: "উদ্যোক্তা কমার্স", en: "Uddokta Commerce" };
 
-// Official social profiles (Organization "sameAs" in layouts/Layout.astro).
-export const SOCIAL = ["https://www.facebook.com/uddoktacommerce", "https://www.instagram.com/uddoktacommerce/"];
+// Official social profiles (icons in components/Footer.astro, Organization "sameAs" in layouts/Layout.astro).
+export const SOCIAL = [
+  { name: "Facebook", url: "https://www.facebook.com/uddoktacommerce" },
+  { name: "YouTube", url: "https://www.youtube.com/@uddoktacommerce" },
+  { name: "Instagram", url: "https://www.instagram.com/uddoktacommerce/" },
+  { name: "TikTok", url: "https://www.tiktok.com/@uddokta.commerce" },
+] as const;
 
 // Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = no analytics. Loads only in production builds.
 // The dashboard (admin.uddokta.co) must use the same ID so a visit and its sign-up count as one journey.
