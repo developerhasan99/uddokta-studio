@@ -12,6 +12,7 @@ type Cell = [mark: "yes" | "add" | "no" | "", answer: string, note?: string];
 const icons = { yes: "check", add: "plus", no: "close" };
 const app: Cell = ["add", x("আলাদা অ্যাপ লাগে", "Needs a separate app")];
 const plugin: Cell = ["add", x("আলাদা প্লাগইন লাগে", "Needs a plugin")];
+// The last row is the price; the tally in the head counts only the rows above it.
 const rows: [string, Cell, Cell, Cell][] = [
   [x("বিকাশ, নগদ, রকেটে অগ্রিম", "Advance by bKash, Nagad, Rocket"), ["yes", x("চেকআউটেই আছে", "Built into checkout")], app, plugin],
   [x("Steadfast আর Pathao বুকিং", "Steadfast and Pathao booking"), ["yes", x("এক ক্লিকে", "One click"), x("স্টার্টার প্ল্যান থেকে", "From the Starter plan")], app, plugin],
@@ -31,20 +32,40 @@ const rows: [string, Cell, Cell, Cell][] = [
     ["", x("প্লাগইন ফ্রি, হোস্টিং আলাদা", "Free plugin, paid hosting"), x("ওদের হিসাবে বেশিরভাগ দোকানে মাসে ২৫–৩৫০ ডলার", "$25–350 a month for most stores, by their figures")]],
 ];
 const rivals = [["shopify", "Shopify"], ["woo", "WooCommerce"]];
+// How many of the needs (every row but the price) come ready, column by column: us first, then each rival.
+const needs = rows.slice(0, -1);
+const bn = (n: number) => (lang === "en" ? String(n) : n.toLocaleString("bn-BD"));
+const tally = [0, 1, 2].map((c) => needs.filter((r) => r[c + 1][0] === "yes").length);
+const score = (n: number) => (n === needs.length
+  ? x(`${bn(n)}টির ${bn(n)}টিই শুরু থেকে`, `${n} of ${n} ready`)
+  : x(`${bn(needs.length)}টির ${bn(n)}টি শুরু থেকে`, `${n} of ${needs.length} ready`));
+// What getting the same rows costs on each rival: only what the table above says.
+const extra: Record<string, string[]> = {
+  shopify: [x("৩টি আলাদা অ্যাপ: অগ্রিম, কুরিয়ার বুকিং, কুরিয়ার রেকর্ড", "3 separate apps: advance payment, courier booking, courier record"), x("দোকানের পুরো কাউন্টারে প্রতি দোকানে মাসে আরও ৮৯ ডলার", "$89 more a month, per shop, for the full shop counter"), x("অন্য গেটওয়েতে টাকা নিলে ২% পর্যন্ত ফি", "Up to 2% on sales through another gateway")],
+  woo: [x("৩টি আলাদা প্লাগইন: অগ্রিম, কুরিয়ার বুকিং, কুরিয়ার রেকর্ড", "3 separate plugins: advance payment, courier booking, courier record"), x("সার্ভার, আপডেট আর ব্যাকআপ নিজেকেই দেখতে হয়", "Server, updates and backups are your job"), x("কাউন্টার ইন্টারনেট ছাড়া চলে না", "The shop counter doesn't work offline")],
+};
 ---
 <section id="bangladesh" class="stage bg-paper pt-24 sm:pt-32 pb-24 sm:pb-32">
   <div class="section">
-    <h2 class="display-sm max-w-[30ch] text-ink" data-split>{x("Shopify বা WooCommerce-এ যা জোড়া দিতে হয়, এখানে শুরু থেকেই আছে।", "What you add on to Shopify or WooCommerce is already here.")}</h2>
+    <h2 class="display-sm max-w-[24ch] text-ink" data-split>{x("বাংলাদেশে বিক্রির জন্য Shopify আর WooCommerce-এর চেয়ে বেশি সুবিধা, কম খরচে।", "For selling in Bangladesh, more built in than Shopify or WooCommerce, for less.")}</h2>
+    <p class="mt-5 max-w-2xl text-[18px] sm:text-[20px] leading-relaxed text-muted" data-reveal>{x("বিকাশ-নগদে অগ্রিম, এক ক্লিকে কুরিয়ার, ক্রেতার রেকর্ড আর দোকানের কাউন্টার। ওখানে এগুলোর বেশিরভাগ আলাদা অ্যাপ বা প্লাগইন জুড়ে পেতে হয়, এখানে শুরু থেকেই আছে।", "Advance by bKash and Nagad, one-click courier, the buyer's record and the shop counter. There, most of these need a separate app or plugin. Here they come built in.")}</p>
     <div class="vs" data-reveal>
       <fieldset class="vs__pick">
         <legend class="sr-only">{x("কার সাথে তুলনা", "Compare with")}</legend>
-        {rivals.map(([key, name], i) => <label><input type="radio" name="vs" value={key} checked={i === 0} /><span>{name}</span></label>)}
+        {rivals.map(([key, name], i) => <label><input type="radio" name="vs" id={`vs-${key}`} value={key} checked={i === 0} /><span>{name}</span></label>)}
       </fieldset>
-      <div class="vs__table" role="table" aria-label={x("তুলনা", "Comparison")}>
+      <div class="vs__table" role="table" aria-label={x("তুলনা", "Comparison")} data-vs>
         <div class="vs__row vs__head" role="row">
           <span class="vs__topic" role="columnheader"><span class="sr-only">{x("বিষয়", "Topic")}</span></span>
-          <span class="vs__us" role="columnheader">{BRAND[lang]}</span>
-          {rivals.map(([key, name]) => <span class={`vs__them vs__${key}`} role="columnheader">{name}</span>)}
+          <span class="vs__us" role="columnheader"><span class="vs__name">{BRAND[lang]}</span><span class="vs__score">{score(tally[0])}</span></span>
+          {rivals.map(([key, name], i) => (
+            <span class={`vs__them vs__${key}`} role="columnheader">
+              <span class="vs__name">{name}
+                <label for={`vs-${rivals[1 - i][0]}`} class="vs__swap" title={x(`${rivals[1 - i][1]}-এর সাথে দেখুন`, `Compare with ${rivals[1 - i][1]}`)}><Icon name="repeat" size={15} /><span class="sr-only">{x(`${rivals[1 - i][1]}-এর সাথে দেখুন`, `Compare with ${rivals[1 - i][1]}`)}</span></label>
+              </span>
+              <span class="vs__score">{score(tally[i + 1])}</span>
+            </span>
+          ))}
         </div>
         {rows.map(([topic, us, ...them]) => (
           <div class="vs__row" role="row">
@@ -58,6 +79,14 @@ const rivals = [["shopify", "Shopify"], ["woo", "WooCommerce"]];
           </div>
         ))}
       </div>
+      <div class="vs__extra">
+        {rivals.map(([key, name]) => (
+          <div class={`vs__${key}`}>
+            <p class="vs__extra-title">{x(`একই জিনিস ${name}-এ পেতে`, `To get the same on ${name}`)}</p>
+            <ul>{extra[key].map((line) => <li><span class="vs__mark vs__mark--add" aria-hidden="true"><Icon name="plus" size={14} /></span>{line}</li>)}</ul>
+          </div>
+        ))}
+      </div>
       <p class="mt-8 max-w-3xl text-[18px] sm:text-[20px] text-ink">{x("আগে থেকেই Shopify বা WooCommerce-এ? একটি ফাইল দিলেই ছবি, দাম আর বিবরণসহ সব পণ্য চলে আসে।", "Already on Shopify or WooCommerce? One file brings every product, with pictures, prices and descriptions.")}</p>
       <p class="mt-6 max-w-3xl text-[14px] leading-relaxed text-muted">
         {x("ডিসেম্বর ২০২৬-এ ", "Checked in December 2026 on ")}<a href="https://www.shopify.com/bd/pricing" rel="nofollow noopener" class="underline underline-offset-2">Shopify</a>{x(" আর ", " and ")}<a href="https://woocommerce.com/pricing/" rel="nofollow noopener" class="underline underline-offset-2">WooCommerce</a>{x("-এর নিজের পেজ দেখে লেখা। দাম আর নিয়ম বদলাতে পারে। Shopify আর WooCommerce তাদের নিজ নিজ মালিকের ট্রেডমার্ক, আমাদের সাথে তাদের কোনো সম্পর্ক নেই।", "'s own pages. Prices and rules can change. Shopify and WooCommerce are trademarks of their owners, who have no connection with us.")}
@@ -65,6 +94,27 @@ const rivals = [["shopify", "Shopify"], ["woo", "WooCommerce"]];
     </div>
   </div>
 </section>
+
+<script>
+  // The head row sticks under the site bar, or at the very top while the bar is tucked away (motion.ts hides it on
+  // the way down). `is-stuck` squares it off and lifts it with a shadow so rows slide cleanly underneath.
+  document.querySelectorAll<HTMLElement>("[data-vs]").forEach((table) => {
+    const head = table.querySelector<HTMLElement>(".vs__head");
+    if (!head) return;
+    let ticking = false;
+    const check = () => {
+      ticking = false;
+      if (getComputedStyle(head).position !== "sticky") return head.classList.remove("is-stuck");
+      const line = parseFloat(getComputedStyle(head).top) || 0;
+      const box = table.getBoundingClientRect();
+      head.classList.toggle("is-stuck", box.top < line - 1 && box.bottom > line + head.offsetHeight);
+    };
+    const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } };
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    check();
+  });
+</script>
 
 <style>
   .vs { margin-top: 40px; }
@@ -80,7 +130,26 @@ const rivals = [["shopify", "Shopify"], ["woo", "WooCommerce"]];
   .vs__mark--no { background: #f6d9d4; color: #8f1d12; }
   .vs__mark--none { display: none; }
   .vs__us .vs__mark { background: var(--color-mustard); color: #231a00; }
-  .vs__head > * { border-top: 0; font-size: 18px; font-weight: 500; }
+
+  /* Head: the name, and under it how many of the needs come ready. The score is the message, so it stays when stuck. */
+  .vs__head { position: sticky; top: 64px; z-index: 3; background: var(--color-paper); transition: top .45s cubic-bezier(.2,.7,.2,1); }
+  :global(html:has(.site-header.is-hidden)) .vs__head { top: 0; }
+  .vs__head > * { border-top: 0; flex-direction: column; justify-content: flex-end; gap: 4px; transition: padding .25s ease, border-radius .25s ease; }
+  .vs__name { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 500; line-height: 1.25; }
+  .vs__head .vs__us .vs__name { font-weight: 600; }
+  .vs__score { display: inline-flex; align-self: flex-start; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap; background: var(--color-paper-3); color: var(--color-ink-2); }
+  .vs__us .vs__score { background: var(--color-mustard); color: #231a00; }
+  .vs__swap { display: none; }
+  /* Stuck: a full-width white bar with a soft shadow, square corners, a little tighter. */
+  .vs__head::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: var(--color-paper); opacity: 0; box-shadow: 0 12px 24px -18px #06110c66, 0 1px 0 var(--color-rule-strong); transition: opacity .2s ease; pointer-events: none; }
+  .vs__head.is-stuck::before { opacity: 1; }
+
+  /* What the same rows take on each rival. */
+  .vs__extra { display: grid; gap: 12px; margin-top: 16px; }
+  .vs__extra > div { padding: 18px 18px 20px; border-radius: 18px; background: var(--color-paper-2); box-shadow: inset 0 0 0 1px var(--color-rule-strong); }
+  .vs__extra-title { font-size: 15px; font-weight: 600; color: var(--color-ink); }
+  .vs__extra ul { display: grid; gap: 10px; margin-top: 12px; }
+  .vs__extra li { display: flex; gap: 10px; font-size: 15.5px; line-height: 1.45; color: var(--color-ink-2); }
 
   /* Phones: two columns, us and the rival picked above; the topic sits over our green column. */
   @media (max-width: 899px) {
@@ -92,9 +161,14 @@ const rivals = [["shopify", "Shopify"], ["woo", "WooCommerce"]];
     .vs__pick input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
     .vs:has([value="shopify"]:checked) .vs__woo, .vs:has([value="woo"]:checked) .vs__shopify { display: none; }
     .vs__head .vs__topic { display: none; }
-    .vs__head { position: sticky; top: 64px; z-index: 2; background: var(--color-paper); }
-    .vs__head .vs__us, .vs__head .vs__them { padding: 14px 12px; }
+    .vs__head .vs__us, .vs__head .vs__them { padding: 14px 12px 12px; }
     .vs__head .vs__us { border-radius: 18px 18px 0 0; }
+    .vs__head.is-stuck .vs__us, .vs__head.is-stuck .vs__them { padding-block: 10px 9px; }
+    .vs__head.is-stuck .vs__us { border-radius: 0; }
+    .vs__name { font-size: 16.5px; }
+    .vs__score { height: 22px; padding: 0 9px; font-size: 12.5px; }
+    /* While stuck the picker above is off screen, so the rival's name swaps to the other one. */
+    .vs__head.is-stuck .vs__swap { display: inline-grid; place-items: center; width: 28px; height: 28px; margin: -4px 0; border-radius: 50%; background: var(--color-paper-3); color: var(--color-ink-2); cursor: pointer; }
     .vs__row:not(.vs__head) .vs__topic { grid-column: 1 / -1; padding: 10px 12px; font-size: 14.5px; font-weight: 500; line-height: 1.4; color: var(--color-ink); background: var(--color-paper-3); }
     .vs__us, .vs__them { border-top: 0; padding: 14px 12px 18px; gap: 8px; }
     .vs__row:last-child .vs__us { border-radius: 0 0 18px 18px; }
@@ -107,8 +181,14 @@ const rivals = [["shopify", "Shopify"], ["woo", "WooCommerce"]];
     .vs__us { padding: 17px 20px 17px 24px; }
     .vs__them { padding: 17px 0 17px 28px; }
     .vs__us b { font-size: 18px; }
-    .vs__head > * { padding-block: 22px; font-size: 20px; border-top: 0; }
-    .vs__head .vs__us { border-radius: 24px 24px 0 0; font-weight: 600; }
+    .vs__head > * { padding-block: 22px 18px; border-top: 0; }
+    .vs__head .vs__us { padding-left: 24px; border-radius: 24px 24px 0 0; }
+    .vs__head.is-stuck > * { padding-block: 14px 12px; }
+    .vs__head.is-stuck .vs__us { border-radius: 0; }
+    .vs__name { font-size: 20px; }
     .vs__row:last-child .vs__us { border-radius: 0 0 24px 24px; padding-bottom: 28px; }
+    .vs__extra { grid-template-columns: 25% 25% 1fr 1fr; gap: 0; margin-top: 20px; }
+    .vs__extra > div:first-child { grid-column: 3; margin-right: 12px; }
+    .vs__extra > div:last-child { grid-column: 4; margin-left: 12px; }
   }
 </style>
