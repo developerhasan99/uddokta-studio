@@ -233,6 +233,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Google, Apple, Mozilla আর Microsoft-এর পুশ সার্ভিস: সেলারের ফোন ও ব্রাউজারে নোটিফিকেশন, শুধু যে ডিভাইসে তিনি চালু করেন; আর আমাদের টিমের ডিভাইসে নতুন সাইন-আপ, স্টোর, পেমেন্ট, পার্টনার আবেদন ও সাপোর্ট মেসেজের খবর। সেলারের বার্তায় ক্রেতার নাম, পণ্য আর অর্ডারের মোট থাকতে পারে; এটি এনক্রিপ্ট করা থাকে, তাই এই সার্ভিসগুলো পড়তে পারে না।",
           "Google Fonts: ওয়েবসাইট ও দোকানের ফন্ট।",
           "Google Analytics: uddokta.co ওয়েবসাইটে ভিজিট আর বাটনে ক্লিকের হিসাব।",
+          "Microsoft Clarity: uddokta.co ওয়েবসাইটে ভিজিটর কোথায় ক্লিক করেন, কতটা স্ক্রল করেন আর কোথায় থামেন, তার রেকর্ডিং ও হিটম্যাপ, যাতে ওয়েবসাইট সহজ করতে পারি। সাইন-আপ পাতা, ড্যাশবোর্ড বা কোনো দোকানে এটি চলে না।",
           "YouTube: uddokta.co-র টিউটোরিয়াল পাতার ভিডিও। আপনি ভিডিও চালালে তবেই YouTube-এর প্লেয়ার (youtube-nocookie.com) লোড হয়, তার আগে কিছু যায় না।",
           "Meta (Facebook) পিক্সেল: আমাদের নিজের বিজ্ঞাপন মাপতে, uddokta.co ওয়েবসাইটে আর ড্যাশবোর্ডের সাইন-আপ পাতায়। অ্যাকাউন্ট খোলা, মোবাইল নম্বর নিশ্চিত করা, প্রথম দোকান খোলা বা পার্টনার হওয়ার আবেদন হলে শুধু সেই খবরটুকু যায়; আপনার নাম, ইমেইল, ফোন বা দোকানের কোনো তথ্য যায় না।",
         ]) + p(
@@ -249,7 +250,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "দোকানের পাতা: আজ কোন কোন পাতা গোনা হয়েছে তা ব্রাউজারের লোকাল স্টোরেজে থাকে, যাতে একজনকে দিনে একবারই গোনা যায়। পরের দিন এলে তা নতুন করে শুরু হয়। তালিকাটি আমাদের কাছে আসে না।",
           "ব্রাউজারের লোকাল স্টোরেজে ছোটখাটো পছন্দ: ভাষা, নোটিফিকেশনের শব্দ, সাম্প্রতিক রং, কপি করা সেকশন।",
           "দোকানে বিক্রির (POS) পেজ: পণ্যের তালিকা, চলতি ও থামিয়ে রাখা বিক্রি, আর ইন্টারনেট ছাড়া করা বিক্রি আমাদের সার্ভারে না পাঠানো পর্যন্ত, ক্রেতার নাম আর নম্বর দিলে সেগুলোসহ, ওই ডিভাইসের ব্রাউজারে থাকে।",
-        ]) + p("uddokta.co ওয়েবসাইট আমাদের নিজের বিজ্ঞাপন আর ভিজিট মাপতে Google Analytics আর Meta পিক্সেলের কুকি ব্যবহার করে। ড্যাশবোর্ডে শুধু Meta পিক্সেল চলে, আর তা কেবল সাইন-আপ পাতায় এবং শুরুর ধাপগুলো (মোবাইল নম্বর নিশ্চিত করা, প্রথম দোকান খোলা, পার্টনার হওয়ার আবেদন) শেষ হলে। ড্যাশবোর্ডের আর কোনো কাজের খবর যায় না। দোকানের পাতায় পিক্সেল থাকলে তা দোকানের নিজের সিদ্ধান্ত।") },
+        ]) + p("uddokta.co ওয়েবসাইট আমাদের নিজের বিজ্ঞাপন আর ভিজিট মাপতে Google Analytics, Microsoft Clarity আর Meta পিক্সেলের কুকি ব্যবহার করে। ড্যাশবোর্ডে শুধু Meta পিক্সেল চলে, আর তা কেবল সাইন-আপ পাতায় এবং শুরুর ধাপগুলো (মোবাইল নম্বর নিশ্চিত করা, প্রথম দোকান খোলা, পার্টনার হওয়ার আবেদন) শেষ হলে। ড্যাশবোর্ডের আর কোনো কাজের খবর যায় না। দোকানের পাতায় পিক্সেল থাকলে তা দোকানের নিজের সিদ্ধান্ত।") },
         { h: "৮. নিরাপত্তা", body: ul([
           "সব সংযোগ HTTPS-এ। পাসওয়ার্ড, সেশন আর লিংক শুধু হ্যাশ আকারে রাখা হয়।",
           "প্রতিটি দোকানের তথ্য ডেটাবেস স্তরেই আলাদা, এক দোকান অন্য দোকানের তথ্য দেখতে পারে না। স্টাফ ভূমিকায় কেনা দাম লুকানো থাকে।",
@@ -321,6 +322,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Google, Apple, Mozilla and Microsoft push services: phone and browser notifications to sellers, only on devices where they turn them on, and to our own team about new sign-ups, stores, payments, partner requests and support messages. The message, which for sellers can include a buyer's name, product and order total, is encrypted so these services cannot read it.",
           "Google Fonts: fonts on our website and stores.",
           "Google Analytics: visits and button clicks on the uddokta.co website.",
+          "Microsoft Clarity: recordings and heatmaps of how visitors use the uddokta.co website (where they click, how far they scroll, where they stop), so we can make it easier to use. It does not run on the sign-up page, in the dashboard or on any store.",
           "YouTube: the videos on the uddokta.co tutorial pages. YouTube's player (youtube-nocookie.com) loads only when you press play; nothing is sent before that.",
           "Meta (Facebook) Pixel: measuring our own ads, on the uddokta.co website and the dashboard's sign-up page. When an account is created, its mobile number is confirmed, its first store is opened or a partner application is sent, only that event is sent; never your name, email, phone or anything about your store.",
         ]) + p(
@@ -337,7 +339,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Store pages: which pages were counted today, in the browser's local storage, so one person counts once a day. It starts afresh on the next day they visit, and the list is never sent to us.",
           "Small preferences in your browser's local storage: language, notification sound, recent colours, copied sections.",
           "Point of sale: the product list, open and held sales, and sales made without internet until they are sent to our servers, with the buyer's name and number if entered, stay in that device's browser.",
-        ]) + p("The uddokta.co website uses Google Analytics and Meta Pixel cookies to measure our own ads and visits. The dashboard uses only the Meta Pixel, on the sign-up page and when a getting-started step is finished (mobile number confirmed, first store opened, partner application sent). Nothing else you do in the dashboard is sent. A pixel on a store's pages is that store's choice.") },
+        ]) + p("The uddokta.co website uses Google Analytics, Microsoft Clarity and Meta Pixel cookies to measure our own ads and visits. The dashboard uses only the Meta Pixel, on the sign-up page and when a getting-started step is finished (mobile number confirmed, first store opened, partner application sent). Nothing else you do in the dashboard is sent. A pixel on a store's pages is that store's choice.") },
         { h: "8. Security", body: ul([
           "Every connection uses HTTPS. Passwords, sessions and links are stored only as hashes.",
           "Each store's data is separated in the database itself, so one store cannot reach another's. Buying prices are hidden from staff roles.",

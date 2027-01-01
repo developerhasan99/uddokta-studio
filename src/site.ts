@@ -26,3 +26,7 @@ export const GA_ID = "G-PNHP4Z3DVH";
 // Meta (Facebook) Pixel for our own ads. Empty = no pixel. Loads only in production builds. The dashboard's sign-up
 // screen loads the same ID and sends CompleteRegistration when an account is made (apps/dashboard/src/meta-pixel.ts).
 export const META_PIXEL_ID = "1621306095970397";
+
+// Microsoft Clarity project ID (Clarity › Settings › Overview): replays and heatmaps of visits to this site. Empty = off.
+// Loads only in production builds, and never in the dashboard, where sellers' and buyers' details are on screen.
+export const CLARITY_ID = "10299soahu8";
