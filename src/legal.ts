@@ -234,7 +234,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Google Fonts: ওয়েবসাইট ও দোকানের ফন্ট।",
           "Google Analytics: uddokta.co ওয়েবসাইটে ভিজিট আর বাটনে ক্লিকের হিসাব।",
           "YouTube: uddokta.co-র টিউটোরিয়াল পাতার ভিডিও। আপনি ভিডিও চালালে তবেই YouTube-এর প্লেয়ার (youtube-nocookie.com) লোড হয়, তার আগে কিছু যায় না।",
-          "Meta (Facebook) পিক্সেল: আমাদের নিজের বিজ্ঞাপন মাপতে, uddokta.co ওয়েবসাইটে আর ড্যাশবোর্ডের সাইন-আপ পাতায়। অ্যাকাউন্ট খোলা হলে শুধু সেই খবরটুকু যায়; আপনার নাম, ইমেইল, ফোন বা দোকানের কোনো তথ্য যায় না।",
+          "Meta (Facebook) পিক্সেল: আমাদের নিজের বিজ্ঞাপন মাপতে, uddokta.co ওয়েবসাইটে আর ড্যাশবোর্ডের সাইন-আপ পাতায়। অ্যাকাউন্ট খোলা, মোবাইল নম্বর নিশ্চিত করা, প্রথম দোকান খোলা বা পার্টনার হওয়ার আবেদন হলে শুধু সেই খবরটুকু যায়; আপনার নাম, ইমেইল, ফোন বা দোকানের কোনো তথ্য যায় না।",
         ]) + p(
           "দোকান নিজে যা চালু করে: কুরিয়ারে অর্ডার বুক করলে ক্রেতার নাম, ফোন, ঠিকানা আর ক্যাশ অন ডেলিভারির টাকার পরিমাণ সেই কুরিয়ারে যায়। দোকান Meta বা TikTok পিক্সেল যোগ করলে দোকানের পাতায় ক্রেতার ব্রাউজিং তথ্য সেই প্রতিষ্ঠানে যায়, দোকানের নিজের অ্যাকাউন্টে। দোকানের মালিক বা অ্যাডমিন কোনো AI অ্যাপ (যেমন Claude বা ChatGPT) দোকানে যুক্ত করলে, সেই অ্যাপ তাঁর কথামতো যে তথ্য চায় (অর্ডার, ক্রেতার নাম, ফোন ও ঠিকানা, পণ্য, স্টক, বিক্রির হিসাব) তা সেই অ্যাপের প্রতিষ্ঠানে যায় এবং তাদের নিজস্ব নীতিতে রাখা হয়। আমরা রাখি সংযোগের রেকর্ড (কোন অ্যাপ, কে যুক্ত করেছেন, শেষ কবে ব্যবহার হয়েছে; টোকেন শুধু হ্যাশ আকারে) আর অ্যাপটি দোকানে কী বদলেছে তার হিসাব (কোন অর্ডার বা পণ্য, কখন; ক্রেতার তথ্য ছাড়া), ৯০ দিন। Settings › API keys থেকে যেকোনো সময় সংযোগ বন্ধ করা যায়।",
           "বাংলাদেশের আইন অনুযায়ী বৈধ আদেশ পেলে কর্তৃপক্ষকে প্রয়োজনীয় তথ্য দিতে পারি।",
@@ -249,7 +249,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "দোকানের পাতা: আজ কোন কোন পাতা গোনা হয়েছে তা ব্রাউজারের লোকাল স্টোরেজে থাকে, যাতে একজনকে দিনে একবারই গোনা যায়। পরের দিন এলে তা নতুন করে শুরু হয়। তালিকাটি আমাদের কাছে আসে না।",
           "ব্রাউজারের লোকাল স্টোরেজে ছোটখাটো পছন্দ: ভাষা, নোটিফিকেশনের শব্দ, সাম্প্রতিক রং, কপি করা সেকশন।",
           "দোকানে বিক্রির (POS) পেজ: পণ্যের তালিকা, চলতি ও থামিয়ে রাখা বিক্রি, আর ইন্টারনেট ছাড়া করা বিক্রি আমাদের সার্ভারে না পাঠানো পর্যন্ত, ক্রেতার নাম আর নম্বর দিলে সেগুলোসহ, ওই ডিভাইসের ব্রাউজারে থাকে।",
-        ]) + p("uddokta.co ওয়েবসাইট আমাদের নিজের বিজ্ঞাপন আর ভিজিট মাপতে Google Analytics আর Meta পিক্সেলের কুকি ব্যবহার করে। ড্যাশবোর্ডের সাইন-আপ পাতায় শুধু Meta পিক্সেল চলে। সাইন-ইন করার পর ড্যাশবোর্ডে এগুলো চলে না। দোকানের পাতায় পিক্সেল থাকলে তা দোকানের নিজের সিদ্ধান্ত।") },
+        ]) + p("uddokta.co ওয়েবসাইট আমাদের নিজের বিজ্ঞাপন আর ভিজিট মাপতে Google Analytics আর Meta পিক্সেলের কুকি ব্যবহার করে। ড্যাশবোর্ডে শুধু Meta পিক্সেল চলে, আর তা কেবল সাইন-আপ পাতায় এবং শুরুর ধাপগুলো (মোবাইল নম্বর নিশ্চিত করা, প্রথম দোকান খোলা, পার্টনার হওয়ার আবেদন) শেষ হলে। ড্যাশবোর্ডের আর কোনো কাজের খবর যায় না। দোকানের পাতায় পিক্সেল থাকলে তা দোকানের নিজের সিদ্ধান্ত।") },
         { h: "৮. নিরাপত্তা", body: ul([
           "সব সংযোগ HTTPS-এ। পাসওয়ার্ড, সেশন আর লিংক শুধু হ্যাশ আকারে রাখা হয়।",
           "প্রতিটি দোকানের তথ্য ডেটাবেস স্তরেই আলাদা, এক দোকান অন্য দোকানের তথ্য দেখতে পারে না। স্টাফ ভূমিকায় কেনা দাম লুকানো থাকে।",
@@ -322,7 +322,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Google Fonts: fonts on our website and stores.",
           "Google Analytics: visits and button clicks on the uddokta.co website.",
           "YouTube: the videos on the uddokta.co tutorial pages. YouTube's player (youtube-nocookie.com) loads only when you press play; nothing is sent before that.",
-          "Meta (Facebook) Pixel: measuring our own ads, on the uddokta.co website and the dashboard's sign-up page. When an account is created only that event is sent; never your name, email, phone or anything about your store.",
+          "Meta (Facebook) Pixel: measuring our own ads, on the uddokta.co website and the dashboard's sign-up page. When an account is created, its mobile number is confirmed, its first store is opened or a partner application is sent, only that event is sent; never your name, email, phone or anything about your store.",
         ]) + p(
           "What a store turns on itself: booking an order with a courier sends the buyer's name, phone, address and cash-on-delivery amount to that courier. A Meta or TikTok pixel added by a store sends buyers' browsing on that store's pages to that company, under the store's own account. When a store's owner or admin connects an AI app (such as Claude or ChatGPT), whatever that app asks for on their instruction (orders, buyers' names, phones and addresses, products, stock, sales figures) goes to the company behind the app and is kept under its own policy. We keep a record of the connection (which app, who connected it, when it was last used; its tokens only as a hash) and a log of what the app changed in the store (which order or product, and when; no buyer details) for 90 days. It can be disconnected any time in Settings › API keys.",
           "We may disclose what is required when we receive a valid legal order under Bangladeshi law.",
@@ -337,7 +337,7 @@ export const legal: Record<LegalKey, Record<Lang, Doc>> = {
           "Store pages: which pages were counted today, in the browser's local storage, so one person counts once a day. It starts afresh on the next day they visit, and the list is never sent to us.",
           "Small preferences in your browser's local storage: language, notification sound, recent colours, copied sections.",
           "Point of sale: the product list, open and held sales, and sales made without internet until they are sent to our servers, with the buyer's name and number if entered, stay in that device's browser.",
-        ]) + p("The uddokta.co website uses Google Analytics and Meta Pixel cookies to measure our own ads and visits. The dashboard's sign-up page uses only the Meta Pixel. Neither runs in the dashboard once you are signed in. A pixel on a store's pages is that store's choice.") },
+        ]) + p("The uddokta.co website uses Google Analytics and Meta Pixel cookies to measure our own ads and visits. The dashboard uses only the Meta Pixel, on the sign-up page and when a getting-started step is finished (mobile number confirmed, first store opened, partner application sent). Nothing else you do in the dashboard is sent. A pixel on a store's pages is that store's choice.") },
         { h: "8. Security", body: ul([
           "Every connection uses HTTPS. Passwords, sessions and links are stored only as hashes.",
           "Each store's data is separated in the database itself, so one store cannot reach another's. Buying prices are hidden from staff roles.",

@@ -7,7 +7,7 @@ import Icon from "./Icon.astro";
 import PageHero from "./PageHero.astro";
 import Cta from "./Cta.astro";
 import Faq from "./Faq.astro";
-import { APP_URL, BRAND, type Lang } from "../site";
+import { SIGNUP_URL, BRAND, type Lang } from "../site";
 import { plans, periods, periodTotal, num } from "../pricing";
 import { RATES, WAIT_DAYS, REFERRAL_HANDOVER_DAYS, commission, partnersPath } from "../partners";
 import { legalPath } from "../legal";
@@ -15,7 +15,8 @@ import { legalPath } from "../legal";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 // Applications are made in the dashboard (Profile › Partners), which asks to sign in or sign up first.
-const apply = `${APP_URL}/account/partner`;
+// Sign-up first, so a newcomer never lands on log in; someone signed in goes straight to the partner tab. Counted as a sign-up click.
+const apply = `${SIGNUP_URL}?next=/account/partner`;
 const paid = plans.filter((p) => p.price > 0);
 const taka = (n: number) => `৳${num(n, lang)}`;
 const pct = (n: number) => `${num(n, lang)}%`;
